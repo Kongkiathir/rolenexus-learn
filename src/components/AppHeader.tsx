@@ -1,0 +1,65 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { GraduationCap, Menu } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useAccount } from "@/hooks/use-account";
+import { useI18n } from "@/lib/i18n";
+
+export function AppHeader() {
+  const { t, locale, setLocale } = useI18n();
+  const { data: account } = useAccount();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
+  const links = account ? (
+    <>
+      <Link to="/dashboard" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("dashboard")}</Link>
+      <Link to="/profile" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("profile")}</Link>
+      {account.isAdmin && (
+        <Link to="/admin" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("admin")}</Link>
+      )}
+    </>
+  ) : (
+    <Link to="/preview" className="hover:text-primary">{t("try_preview")}</Link>
+  );
+
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-primary">
+          <GraduationCap className="h-6 w-6 text-accent" /> RUS-EdX
+        </Link>
+        <nav className="hidden items-center gap-6 text-sm md:flex">{links}</nav>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" onClick={() => setLocale(locale === "th" ? "en" : "th")} aria-label={t("language")}>
+            {locale === "th" ? "EN" : "ไทย"}
+          </Button>
+          {account ? (
+            <Button variant="outline" size="sm" onClick={signOut} className="hidden sm:inline-flex">{t("sign_out")}</Button>
+          ) : (
+            <Button asChild size="sm"><Link to="/auth">{t("sign_in")}</Link></Button>
+          )}
+          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="menu">
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
+      </div>
+      {open && (
+        <nav className="flex flex-col gap-3 border-t px-4 py-3 text-sm md:hidden" onClick={() => setOpen(false)}>
+          {links}
+          {account && <button className="text-left text-destructive" onClick={signOut}>{t("sign_out")}</button>}
+        </nav>
+      )}
+    </header>
+  );
+}
