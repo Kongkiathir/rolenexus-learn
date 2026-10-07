@@ -24,3 +24,7 @@
 - Course-opening request status changes only via `request_transition()` (role, faculty scope, self-approval and reason checks inside); submitted data is snapshotted in immutable `course_request_revisions`. Why: one server-side authority and diffable history.
 - Request history (requests/revisions/events) is undeletable before `retention_until` (trigger; only is_demo rows exempt). Why: retention policy must hold even for service-role code.
 - Open edX provisioning runs only through `runProvisioning` (admin) → `provisioning_claim`/`provisioning_finish` (service-role only); courses stay `lifecycle='provisioning'` and runs cannot open until success. Why: never show a course as ready before it really exists.
+- Enrollment window, prerequisites and Early Bird price are enforced in `enroll_in_run` using server `now()`; UI shows times in Asia/Bangkok only. Why: client clocks can't bypass rules.
+- Run suspend/cancel rules (reason required, cancel is final, notify enrollees, refund jobs) live in `guard_run_status`/`after_run_status` triggers, so every write path obeys them. Why: faculty admins can write runs directly.
+- Notifications go through `notification_jobs` (dedupe key, tracked status; email rows `skipped` until the adapter is connected); an hourly pg_cron `run_notification_tick` queues closing reminders and retries. Why: delivery must be traceable and honest.
+- Refund job final status may only come from a verified gateway result; `submitRefund` records failed attempts while no gateway is connected. Why: never claim a refund that didn't happen.

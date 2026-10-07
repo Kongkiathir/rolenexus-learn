@@ -64,6 +64,27 @@
       "when": 1791393725168,
       "tag": "0008_request_select_owner_direct",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791394007273,
+      "tag": "0009_run_status_suspend_cancel",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791394133293,
+      "tag": "0010_catalog_enrollment_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1791394172641,
+      "tag": "0011_restrict_enrollment_payment_column",
+      "breakpoints": true
     }
   ]
 }

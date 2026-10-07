@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
+import { RunCatalog } from "@/components/RunCatalog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { AccessBadge, FacultyMark, KindLabel, RequirementLabel } from "@/components/catalog-ui";
@@ -54,20 +53,7 @@ function useCatalog() {
 
 function Catalog() {
   const { pick, locale } = useI18n();
-  const qc = useQueryClient();
   const q = useCatalog();
-  const enroll = useMutation({
-    mutationFn: async (runId: string) => {
-      const { error } = await supabase.rpc("enroll_in_run", { _run: runId });
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      toast.success(locale === "th" ? "ลงทะเบียนเรียบร้อย" : "Enrolled");
-      qc.invalidateQueries();
-    },
-    onError: (e) => toast.error(friendlyError(e, locale)),
-  });
-
   if (q.isLoading) return <LoadingState />;
   if (q.isError) return <div className="mx-auto max-w-3xl p-6"><ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} /></div>;
   const d = q.data!;
@@ -83,43 +69,12 @@ function Catalog() {
       <h1 className="text-3xl font-bold text-primary">{locale === "th" ? "แคตตาล็อก" : "Catalog"}</h1>
       <Tabs defaultValue="runs" className="mt-6">
         <TabsList className="flex w-full flex-wrap justify-start">
-          <TabsTrigger value="runs">{locale === "th" ? "รายวิชาที่เปิดสอน" : "Open courses"}</TabsTrigger>
+          <TabsTrigger value="runs">{locale === "th" ? "รายวิชา & Coming Soon" : "Courses & Coming Soon"}</TabsTrigger>
           <TabsTrigger value="programs">{locale === "th" ? "หลักสูตร / ชุดวิชา" : "Programs"}</TabsTrigger>
           <TabsTrigger value="paths">Learning Path</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="runs">
-          {!d.runs.length ? <EmptyState message={locale === "th" ? "ยังไม่มีรายวิชาที่เปิดรับ" : "No open courses"} /> : (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {d.runs.map((r) => {
-                const c = courseById.get(r.course_id);
-                const f = c ? fac(c.faculty_id) : undefined;
-                const enrolled = d.enrolled.has(r.id);
-                return (
-                  <div key={r.id} className="flex flex-col rounded-xl border bg-card p-5 shadow-card">
-                    <div className="flex items-center gap-2">
-                      {f && <FacultyMark color={f.color} logo={f.logo_url} name={f.name_th} />}
-                      <span className="font-mono text-xs text-muted-foreground">{c?.code} · {r.term}</span>
-                      {r.is_demo && <DemoBadge className="ml-auto" />}
-                    </div>
-                    <p className="mt-3 font-semibold">{c ? pick(c.title_th, c.title_en) : "—"}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{r.starts_on} → {r.ends_on}</p>
-                    <div className="mt-3"><AccessBadge access={r.access} price={Number(r.price)} /></div>
-                    <div className="mt-auto pt-4">
-                      {enrolled ? (
-                        <Button asChild variant="outline" className="w-full"><Link to="/courses/$courseId" params={{ courseId: r.course_id }}>{locale === "th" ? "เข้าเรียน" : "Open course"}</Link></Button>
-                      ) : r.access === "paid" ? (
-                        <Button disabled className="w-full">{locale === "th" ? "ชำระเงิน (DEMO — ยังไม่เชื่อมระบบ)" : "Pay (DEMO — not connected)"}</Button>
-                      ) : (
-                        <Button className="w-full" disabled={enroll.isPending} onClick={() => enroll.mutate(r.id)}>{locale === "th" ? "ลงทะเบียนเรียน" : "Enroll"}</Button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </TabsContent>
+        <TabsContent value="runs"><RunCatalog /></TabsContent>
 
         <TabsContent value="programs">
           {!d.programs.length ? <EmptyState message={locale === "th" ? "ยังไม่มีหลักสูตรที่เผยแพร่" : "No published programs"} /> : (

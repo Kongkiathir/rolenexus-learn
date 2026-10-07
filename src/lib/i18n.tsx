@@ -188,6 +188,11 @@ export function useI18n() {
 }
 
 const errorMap: Record<string, { th: string; en: string }> = {
+  enrollment_not_open_yet: { th: "ยังไม่ถึงเวลาเปิดรับสมัคร", en: "Enrollment has not opened yet" },
+  enrollment_closed: { th: "ปิดรับสมัครแล้ว", en: "Enrollment is closed" },
+  prerequisite_not_met: { th: "ยังไม่ผ่านรายวิชาที่ต้องเรียนก่อน", en: "Prerequisites not met" },
+  run_cancelled_final: { th: "รอบที่ยกเลิกแล้วเปลี่ยนสถานะไม่ได้", en: "A cancelled run cannot change status" },
+  reopen_date_in_past: { th: "วันที่คาดว่าจะเปิดใหม่ต้องไม่ใช่วันที่ผ่านมาแล้ว", en: "Reopen date cannot be in the past" },
   "invalid_request_data: code_taken": { th: "รหัสวิชานี้มีอยู่แล้ว", en: "This course code already exists" },
   "invalid_request_data: syllabus": { th: "กรุณาแนบไฟล์ PDF แผนการสอน", en: "Please attach the syllabus PDF" },
   invalid_request_data: { th: "ข้อมูลคำขอไม่ครบหรือไม่ถูกต้อง", en: "Request data is incomplete or invalid" },

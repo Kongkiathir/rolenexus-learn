@@ -12,6 +12,7 @@ import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/st
 import { AccessBadge, FacultyMark, KindLabel, RequirementLabel } from "@/components/catalog-ui";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
+import { RunAdminPanel } from "@/components/RunAdminPanel";
 import { friendlyError, useI18n } from "@/lib/i18n";
 import { courseDefSchema, courseRunSchema, facultySchema, learningPathSchema, programSchema } from "@/lib/validation";
 import type { ZodError } from "zod";
@@ -87,11 +88,13 @@ function ManagePage() {
           <TabsTrigger value="courses">{locale === "th" ? "รายวิชา & รอบสอน" : "Courses & runs"}</TabsTrigger>
           <TabsTrigger value="programs">{locale === "th" ? "หลักสูตร/ชุดวิชา" : "Programs"}</TabsTrigger>
           <TabsTrigger value="paths">Learning Path</TabsTrigger>
+          <TabsTrigger value="enrollment">{locale === "th" ? "รับสมัคร & สถานะรอบ" : "Enrollment & status"}</TabsTrigger>
         </TabsList>
         <TabsContent value="faculties"><FacultiesTab data={q.data!} manageable={manageable.map((f) => f.id)} isAdmin={acc.data.isAdmin} /></TabsContent>
         <TabsContent value="courses"><CoursesTab data={q.data!} faculties={manageable} /></TabsContent>
         <TabsContent value="programs"><ProgramsTab data={q.data!} faculties={manageable} /></TabsContent>
         <TabsContent value="paths"><PathsTab data={q.data!} faculties={manageable} /></TabsContent>
+        <TabsContent value="enrollment"><RunAdminPanel /></TabsContent>
       </Tabs>
     </div>
   );
