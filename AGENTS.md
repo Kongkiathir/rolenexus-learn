@@ -18,3 +18,6 @@
 - Integration status (DEMO/SANDBOX/CONNECTED/VERIFIED) is changed only via server fn using `checkStatusChange`; VERIFIED requires a real health check. Why: never claim an unverified connection.
 - Demo/seed data carries `is_demo = true` and a DEMO badge; tests create `@test.invalid` users and delete them. Why: keep test data apart from live data.
 - Live permission tests: `src/test/access.integration.test.ts` (runs against the real backend; skipped without server env).
+- Catalog: `courses` = Course Definition, `course_runs` = per-term offering; enrollment only via `enroll_in_run` (checks open/paid/restricted/observer). Why: rules enforced in one server-side place.
+- Faculty admins act through `is_faculty_admin(uid, faculty)`; cross-table policy lookups use SECURITY DEFINER helpers (`program_faculty`, `path_faculty`, `course_faculty`). Why: avoids RLS recursion between programs and program_courses.
+- Program pass/progress is computed only by `program_progress()`; learning-path cycles are blocked by the `prevent_path_cycle` trigger. Why: single source of truth, safe against direct API writes.

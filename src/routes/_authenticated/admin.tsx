@@ -80,7 +80,7 @@ function UsersTab({ selfId }: { selfId: string }) {
     queryKey: ["admin-users"],
     queryFn: async () => {
       const [p, r] = await Promise.all([
-        supabase.from("profiles").select("id, email, full_name, status, status_reason, is_demo, created_at").order("created_at", { ascending: false }),
+        supabase.from("profiles").select("id, email, full_name, status, status_reason, is_demo, created_at, faculty_id").order("created_at", { ascending: false }),
         supabase.from("user_roles").select("id, user_id, role, faculty_id, course_id"),
       ]);
       if (p.error || r.error) throw p.error ?? r.error;
@@ -117,6 +117,14 @@ function UsersTab({ selfId }: { selfId: string }) {
     },
     onSuccess: () => { toast.success(t("saved")); setRoleFor(null); setErr(null); qc.invalidateQueries({ queryKey: ["admin-users"] }); },
     onError: (e) => setErr(e.message),
+  });
+  const setFaculty = useMutation({
+    mutationFn: async ({ userId, facultyId }: { userId: string; facultyId: string | null }) => {
+      const { error } = await supabase.rpc("admin_set_profile_faculty", { _target: userId, _faculty: facultyId as string });
+      if (error) throw error;
+    },
+    onSuccess: () => { toast.success(t("saved")); qc.invalidateQueries({ queryKey: ["admin-users"] }); },
+    onError: (e) => toast.error(friendlyError(e, locale)),
   });
   const revoke = useMutation({
     mutationFn: async (id: string) => {
@@ -160,6 +168,10 @@ function UsersTab({ selfId }: { selfId: string }) {
           </div>
           {u.id !== selfId && u.status !== "deleted" && (
             <div className="mt-3 flex flex-wrap gap-2">
+              <select aria-label={t("faculty")} className="h-8 rounded-md border bg-background px-2 text-xs" value={u.faculty_id ?? ""} onChange={(e) => setFaculty.mutate({ userId: u.id, facultyId: e.target.value || null })}>
+                <option value="">{t("faculty")}: —</option>
+                {scopes.data?.faculties.map((f) => <option key={f.id} value={f.id}>{f.code}</option>)}
+              </select>
               <Button size="sm" variant="outline" onClick={() => { setRoleFor(u.id); setErr(null); }}>{t("assign_role")}</Button>
               {u.status === "pending" && <Button size="sm" onClick={() => setAction({ userId: u.id, action: "approve" })}>{t("approve")}</Button>}
               {u.status === "active" && <Button size="sm" variant="outline" onClick={() => setAction({ userId: u.id, action: "suspend" })}>{t("suspend")}</Button>}
@@ -189,7 +201,7 @@ function UsersTab({ selfId }: { selfId: string }) {
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
           <Label>{t("role")}</Label>
           <select className="h-9 rounded-md border bg-background px-3 text-sm" value={roleForm.role} onChange={(e) => setRoleForm({ ...roleForm, role: e.target.value })}>
-            {["learner", "instructor", "observer", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}
+            {["learner", "instructor", "observer", "faculty_admin", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
           {roleForm.role !== "admin" && (
             <>

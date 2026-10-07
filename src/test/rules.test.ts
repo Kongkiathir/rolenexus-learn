@@ -56,3 +56,18 @@ describe("input validation", () => {
     expect(roleAssignSchema.safeParse({ userId: uuid, role: "observer", facultyId: uuid, courseId: uuid }).success).toBe(false);
   });
 });
+
+import { courseRunSchema, facultySchema, programSchema } from "@/lib/validation";
+
+describe("catalog validation", () => {
+  const run = { course_id: uuid, term: "1/2569", starts_on: "2026-06-01", ends_on: "2026-10-01", status: "open" as const, capacity: null, access: "free" as const, price: 0, restricted_faculty_id: null };
+  it("accepts a valid free run", () => expect(courseRunSchema.safeParse(run).success).toBe(true));
+  it("rejects end date before start", () => expect(courseRunSchema.safeParse({ ...run, ends_on: "2026-05-01" }).success).toBe(false));
+  it("rejects bad term format", () => expect(courseRunSchema.safeParse({ ...run, term: "2569/1" }).success).toBe(false));
+  it("paid needs a price above 0", () => expect(courseRunSchema.safeParse({ ...run, access: "paid", price: 0 }).success).toBe(false));
+  it("restricted needs an allowed faculty", () => expect(courseRunSchema.safeParse({ ...run, access: "restricted" }).success).toBe(false));
+  it("faculty color must be #RRGGBB", () =>
+    expect(facultySchema.safeParse({ code: "ENG", name_th: "วิศวะ", name_en: "Eng", unit_type: "faculty", color: "green", theme: "light" }).success).toBe(false));
+  it("program electives count cannot be negative", () =>
+    expect(programSchema.safeParse({ faculty_id: uuid, kind: "course_set", code: "SET-1", title_th: "ชุดวิชา", title_en: "", min_electives: -1, is_published: false, access: "free", price: 0, restricted_faculty_id: null }).success).toBe(false));
+});

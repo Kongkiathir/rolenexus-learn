@@ -27,12 +27,13 @@ export const accountActionSchema = z.object({
 export const roleAssignSchema = z
   .object({
     userId: z.string().uuid(),
-    role: z.enum(["admin", "instructor", "learner", "observer"]),
+    role: z.enum(["admin", "instructor", "learner", "observer", "faculty_admin"]),
     facultyId: z.string().uuid().nullable(),
     courseId: z.string().uuid().nullable(),
   })
   .refine((v) => !(v.facultyId && v.courseId), { message: "scope_one" })
-  .refine((v) => v.role === "admin" || v.facultyId || v.courseId, { message: "scope_required" });
+  .refine((v) => v.role === "admin" || v.facultyId || v.courseId, { message: "scope_required" })
+  .refine((v) => v.role !== "faculty_admin" || !!v.facultyId, { message: "faculty_scope_required" });
 
 export const lessonSchema = z.object({
   title_th: z.string().trim().min(2).max(200),
@@ -63,3 +64,76 @@ export function actionToStatus(action: AccountAction): "active" | "suspended" | 
   if (action === "delete") return "deleted";
   return "active";
 }
+
+// ===== Catalog (module 2) =====
+const hex = /^#[0-9a-fA-F]{6}$/;
+export const facultySchema = z.object({
+  code: z.string().trim().regex(/^[A-Z0-9-]{2,20}$/, "code_format"),
+  name_th: z.string().trim().min(2).max(200),
+  name_en: z.string().trim().min(2).max(200),
+  unit_type: z.enum(["faculty", "unit"]),
+  color: z.string().regex(hex, "color_format"),
+  theme: z.enum(["light", "dark"]),
+});
+
+export const courseDefSchema = z.object({
+  faculty_id: z.string().uuid(),
+  code: z.string().trim().regex(/^[A-Z0-9-]{2,20}$/, "code_format"),
+  title_th: z.string().trim().min(2).max(200),
+  title_en: z.string().trim().min(2).max(200),
+  description: z.string().trim().max(5000).default(""),
+  credits: z.number().min(0).max(30),
+});
+
+const accessFields = {
+  access: z.enum(["free", "paid", "restricted"]),
+  price: z.number().min(0).max(1_000_000),
+  restricted_faculty_id: z.string().uuid().nullable(),
+};
+function accessRules<T extends { access: string; price: number; restricted_faculty_id: string | null }>(v: T, ctx: z.RefinementCtx) {
+  if (v.access === "paid" && !(v.price > 0)) ctx.addIssue({ code: "custom", message: "price_required", path: ["price"] });
+  if (v.access !== "paid" && v.price !== 0) ctx.addIssue({ code: "custom", message: "price_must_be_zero", path: ["price"] });
+  if ((v.access === "restricted") !== !!v.restricted_faculty_id)
+    ctx.addIssue({ code: "custom", message: "restricted_group_required", path: ["restricted_faculty_id"] });
+}
+
+export const courseRunSchema = z
+  .object({
+    course_id: z.string().uuid(),
+    term: z.string().regex(/^[1-3S]\/[0-9]{4}$/, "term_format"),
+    starts_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    ends_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    status: z.enum(["draft", "open", "closed"]),
+    capacity: z.number().int().positive().nullable(),
+    ...accessFields,
+  })
+  .superRefine((v, ctx) => {
+    if (v.ends_on < v.starts_on) ctx.addIssue({ code: "custom", message: "dates_order", path: ["ends_on"] });
+    accessRules(v, ctx);
+  });
+
+export const programSchema = z
+  .object({
+    faculty_id: z.string().uuid(),
+    kind: z.enum(["curriculum", "course_set", "micro_module"]),
+    code: z.string().trim().regex(/^[A-Z0-9-]{2,30}$/, "code_format"),
+    title_th: z.string().trim().min(2).max(200),
+    title_en: z.string().trim().max(200).default(""),
+    min_electives: z.number().int().min(0).max(100),
+    is_published: z.boolean(),
+    ...accessFields,
+  })
+  .superRefine(accessRules);
+
+export const learningPathSchema = z.object({
+  faculty_id: z.string().uuid(),
+  code: z.string().trim().regex(/^[A-Z0-9-]{2,30}$/, "code_format"),
+  title_th: z.string().trim().min(2).max(200),
+  title_en: z.string().trim().max(200).default(""),
+  is_published: z.boolean(),
+});
+
+export const progressSchema = z.object({
+  progress_pct: z.number().int().min(0).max(100),
+  passed: z.boolean(),
+});

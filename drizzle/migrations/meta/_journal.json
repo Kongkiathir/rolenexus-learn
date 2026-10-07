@@ -22,6 +22,27 @@
       "when": 1791392434016,
       "tag": "0002_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791392634967,
+      "tag": "0003_catalog_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791392753781,
+      "tag": "0004_catalog_structure",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791393130094,
+      "tag": "0005_fix_catalog_policy_recursion",
+      "breakpoints": true
     }
   ]
 }

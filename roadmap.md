@@ -14,7 +14,18 @@
 - [ ] ThaID live login — blocked: needs DOPA approval + credentials (adapter ready, shown as DEMO)
 - [x] Tests: cross-faculty user, cross-course instructor, observer direct write API
 
+## Module 2 — Catalog structure (done)
+- [x] Faculties/units: name, logo, color, theme, faculty admins
+- [x] Course Definition vs Course Run (multiple terms)
+- [x] Curriculum / course set / Micro Module, many-to-many with courses
+- [x] Free / paid / restricted access
+- [x] Pass rules: all required + N electives; course + program progress
+- [x] Instructor sees programs containing their course
+- [x] Learning Path with cycle prevention
+- [ ] Paid enrollment — blocked: payment provider credentials
+- [ ] Automatic course progress from Open edX — blocked: Open edX URL + OAuth client (progress set by instructors for now)
+
 ## Later modules
-- [ ] Course catalog / Open edX adapter (needs Open edX URL + OAuth client)
+- [ ] Open edX adapter (needs Open edX URL + OAuth client)
 - [ ] Registrar, Payment, Email, LINE, AI adapters (needs credentials)
 - [ ] Reports / dashboards
