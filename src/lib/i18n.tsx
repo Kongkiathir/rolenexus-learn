@@ -188,6 +188,13 @@ export function useI18n() {
 }
 
 const errorMap: Record<string, { th: string; en: string }> = {
+  learning_path_cycle: { th: "ไม่สามารถเพิ่มได้: Learning Path จะอ้างอิงวนกลับหาตัวเอง", en: "Not allowed: this would make the learning path loop back on itself" },
+  payment_required: { th: "รายวิชานี้ต้องชำระเงิน แต่ระบบชำระเงินยังไม่เชื่อมต่อ (DEMO)", en: "Payment required, but payment is not connected yet (DEMO)" },
+  restricted_group: { th: "รายวิชานี้เปิดเฉพาะกลุ่มที่กำหนด", en: "This run is restricted to a specific group" },
+  run_not_open: { th: "รอบนี้ยังไม่เปิดรับลงทะเบียน", en: "This run is not open" },
+  run_full: { th: "รอบนี้เต็มแล้ว", en: "This run is full" },
+  observer_cannot_enroll: { th: "Observer ลงทะเบียนเรียนไม่ได้", en: "Observers cannot enroll" },
+  duplicate: { th: "รหัสนี้มีอยู่แล้ว", en: "This code already exists" },
   forbidden: { th: "คุณไม่มีสิทธิ์ทำรายการนี้", en: "You are not allowed to do this" },
   missing_secrets: { th: "ยังไม่มี credentials ของระบบนี้ จึงตั้งสถานะเชื่อมต่อไม่ได้", en: "Credentials are missing, so this status can't be set" },
   approval_required: { th: "ต้องได้รับการอนุมัติจากหน่วยงานภายนอกก่อน", en: "External approval is required first" },
@@ -201,7 +208,8 @@ const errorMap: Record<string, { th: string; en: string }> = {
 };
 
 export function friendlyError(e: unknown, locale: Locale) {
-  const msg = e instanceof Error ? e.message : String(e);
+  let msg = e instanceof Error ? e.message : typeof e === "object" && e && "message" in e ? String((e as { message: unknown }).message) : String(e);
+  if (typeof e === "object" && e && "code" in e && (e as { code: string }).code === "23505") msg = "duplicate";
   for (const [k, v] of Object.entries(errorMap)) if (msg.includes(k)) return v[locale];
   return msg || dict[locale].error_generic;
 }
