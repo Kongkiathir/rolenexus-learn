@@ -12,6 +12,7 @@ import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/st
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { lessonSchema, submissionSchema } from "@/lib/validation";
+import { CourseStructurePanel } from "@/components/CourseStructurePanel";
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -105,6 +106,8 @@ function CoursePage() {
       <h1 className="mt-1 text-3xl font-bold text-primary">{pick(course.title_th, course.title_en)}</h1>
       {readOnly && <p className="mt-4 rounded-md border border-info/40 bg-info/10 p-3 text-sm">{t("observer_note")}</p>}
       {formErr && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{formErr}</p>}
+
+      <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 
       <section className="mt-8">
         <h2 className="mb-3 text-xl font-semibold">{t("lessons")}</h2>
