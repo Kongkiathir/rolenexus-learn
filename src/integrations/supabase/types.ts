@@ -459,9 +459,18 @@ export type Database = {
       session_ok: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
+      access_type: "free" | "paid" | "restricted"
       account_status: "pending" | "active" | "suspended" | "deleted"
-      app_role: "admin" | "instructor" | "learner" | "observer"
+      app_role:
+        | "admin"
+        | "instructor"
+        | "learner"
+        | "observer"
+        | "faculty_admin"
       integration_status: "demo" | "sandbox" | "connected" | "verified"
+      program_kind: "curriculum" | "course_set" | "micro_module"
+      requirement_type: "required" | "elective"
+      run_status: "draft" | "open" | "closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -589,9 +598,13 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      access_type: ["free", "paid", "restricted"],
       account_status: ["pending", "active", "suspended", "deleted"],
-      app_role: ["admin", "instructor", "learner", "observer"],
+      app_role: ["admin", "instructor", "learner", "observer", "faculty_admin"],
       integration_status: ["demo", "sandbox", "connected", "verified"],
+      program_kind: ["curriculum", "course_set", "micro_module"],
+      requirement_type: ["required", "elective"],
+      run_status: ["draft", "open", "closed"],
     },
   },
 } as const
