@@ -259,12 +259,15 @@ export type Database = {
           min_enrollment: number | null
           preview_video_url: string | null
           price: number
+          reservation_minutes: number
           restricted_faculty_id: string | null
           starts_on: string
           status: Database["public"]["Enums"]["run_status"]
           status_changed_at: string | null
           status_reason: string | null
           term: string
+          waitlist_enabled: boolean
+          waitlist_limit: number | null
         }
         Insert: {
           access?: Database["public"]["Enums"]["access_type"]
@@ -284,12 +287,15 @@ export type Database = {
           min_enrollment?: number | null
           preview_video_url?: string | null
           price?: number
+          reservation_minutes?: number
           restricted_faculty_id?: string | null
           starts_on: string
           status?: Database["public"]["Enums"]["run_status"]
           status_changed_at?: string | null
           status_reason?: string | null
           term: string
+          waitlist_enabled?: boolean
+          waitlist_limit?: number | null
         }
         Update: {
           access?: Database["public"]["Enums"]["access_type"]
@@ -309,12 +315,15 @@ export type Database = {
           min_enrollment?: number | null
           preview_video_url?: string | null
           price?: number
+          reservation_minutes?: number
           restricted_faculty_id?: string | null
           starts_on?: string
           status?: Database["public"]["Enums"]["run_status"]
           status_changed_at?: string | null
           status_reason?: string | null
           term?: string
+          waitlist_enabled?: boolean
+          waitlist_limit?: number | null
         }
         Relationships: [
           {
@@ -379,6 +388,80 @@ export type Database = {
             columns: ["faculty_id"]
             isOneToOne: false
             referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enrollment_transfers: {
+        Row: {
+          actor_id: string
+          created_at: string
+          credit_policy: Database["public"]["Enums"]["credit_policy"]
+          from_enrollment_id: string
+          from_run_id: string
+          id: string
+          progress_after: number
+          progress_before: number
+          reason: string
+          to_enrollment_id: string
+          to_run_id: string
+          user_id: string
+        }
+        Insert: {
+          actor_id: string
+          created_at?: string
+          credit_policy: Database["public"]["Enums"]["credit_policy"]
+          from_enrollment_id: string
+          from_run_id: string
+          id?: string
+          progress_after: number
+          progress_before: number
+          reason: string
+          to_enrollment_id: string
+          to_run_id: string
+          user_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          credit_policy?: Database["public"]["Enums"]["credit_policy"]
+          from_enrollment_id?: string
+          from_run_id?: string
+          id?: string
+          progress_after?: number
+          progress_before?: number
+          reason?: string
+          to_enrollment_id?: string
+          to_run_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrollment_transfers_from_enrollment_id_fkey"
+            columns: ["from_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "run_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollment_transfers_from_run_id_fkey"
+            columns: ["from_run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollment_transfers_to_enrollment_id_fkey"
+            columns: ["to_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "run_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollment_transfers_to_run_id_fkey"
+            columns: ["to_run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
             referencedColumns: ["id"]
           },
         ]
@@ -792,6 +875,44 @@ export type Database = {
           },
         ]
       }
+      payment_events: {
+        Row: {
+          amount: number
+          detail: string | null
+          gateway_ref: string
+          id: string
+          outcome: string | null
+          received_at: string
+          reservation_id: string | null
+        }
+        Insert: {
+          amount: number
+          detail?: string | null
+          gateway_ref: string
+          id?: string
+          outcome?: string | null
+          received_at?: string
+          reservation_id?: string | null
+        }
+        Update: {
+          amount?: number
+          detail?: string | null
+          gateway_ref?: string
+          id?: string
+          outcome?: string | null
+          received_at?: string
+          reservation_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "seat_reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -1058,30 +1179,51 @@ export type Database = {
           completed_at: string | null
           created_at: string
           id: string
+          over_quota: boolean
+          override_by: string | null
+          override_reason: string | null
           passed: boolean
           progress_pct: number
           run_id: string
+          status: Database["public"]["Enums"]["enrollment_status"]
+          status_reason: string | null
+          updated_at: string
           user_id: string
+          waitlist_seq: number | null
         }
         Insert: {
           amount_paid?: number
           completed_at?: string | null
           created_at?: string
           id?: string
+          over_quota?: boolean
+          override_by?: string | null
+          override_reason?: string | null
           passed?: boolean
           progress_pct?: number
           run_id: string
+          status?: Database["public"]["Enums"]["enrollment_status"]
+          status_reason?: string | null
+          updated_at?: string
           user_id: string
+          waitlist_seq?: number | null
         }
         Update: {
           amount_paid?: number
           completed_at?: string | null
           created_at?: string
           id?: string
+          over_quota?: boolean
+          override_by?: string | null
+          override_reason?: string | null
           passed?: boolean
           progress_pct?: number
           run_id?: string
+          status?: Database["public"]["Enums"]["enrollment_status"]
+          status_reason?: string | null
+          updated_at?: string
           user_id?: string
+          waitlist_seq?: number | null
         }
         Relationships: [
           {
@@ -1112,6 +1254,57 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "run_interests_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seat_reservations: {
+        Row: {
+          amount_due: number
+          created_at: string
+          enrollment_id: string
+          expires_at: string
+          id: string
+          run_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_due: number
+          created_at?: string
+          enrollment_id: string
+          expires_at: string
+          id?: string
+          run_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_due?: number
+          created_at?: string
+          enrollment_id?: string
+          expires_at?: string
+          id?: string
+          run_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seat_reservations_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "run_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seat_reservations_run_id_fkey"
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "course_runs"
@@ -1255,7 +1448,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      enroll_in_run: { Args: { _run: string }; Returns: string }
+      enroll_in_run: { Args: { _run: string }; Returns: Json }
+      enrollment_state: { Args: { _enrollment: string }; Returns: Json }
+      expire_reservations: { Args: { _run: string }; Returns: undefined }
+      grant_seat: { Args: { _enrollment: string }; Returns: undefined }
       has_course_role: {
         Args: {
           _course: string
@@ -1277,17 +1473,31 @@ export type Database = {
         Returns: boolean
       }
       is_observer_only: { Args: { _uid: string }; Returns: boolean }
+      leave_enrollment: {
+        Args: {
+          _e: string
+          _reason: string
+          _status: Database["public"]["Enums"]["enrollment_status"]
+        }
+        Returns: undefined
+      }
+      my_enrollments: { Args: never; Returns: Json[] }
       notify_users: {
         Args: { _en: string; _request: string; _th: string; _users: string[] }
         Returns: undefined
       }
       path_faculty: { Args: { _path: string }; Returns: string }
+      payment_confirm: {
+        Args: { _amount: number; _gateway_ref: string; _reservation: string }
+        Returns: string
+      }
       program_faculty: { Args: { _program: string }; Returns: string }
       program_has_viewable_course: {
         Args: { _program: string; _uid: string }
         Returns: boolean
       }
       program_progress: { Args: { _program: string }; Returns: Json }
+      promote_waitlist: { Args: { _run: string }; Returns: number }
       provisioning_claim: { Args: { _job: string }; Returns: Json }
       provisioning_finish: {
         Args: {
@@ -1316,11 +1526,59 @@ export type Database = {
       run_course: { Args: { _run: string }; Returns: string }
       run_effective_price: { Args: { _run: string }; Returns: number }
       run_notification_tick: { Args: never; Returns: number }
+      run_roster: {
+        Args: { _run: string }
+        Returns: {
+          created_at: string
+          email: string
+          enrollment_id: string
+          full_name: string
+          over_quota: boolean
+          override_reason: string
+          progress_pct: number
+          reason: string
+          reserved_until: string
+          status: Database["public"]["Enums"]["enrollment_status"]
+          user_id: string
+          waitlist_position: number
+        }[]
+      }
       run_stats: { Args: { _run: string }; Returns: Json }
+      seats_taken: { Args: { _run: string }; Returns: number }
       session_ok: { Args: { _uid: string }; Returns: boolean }
+      staff_cancel_enrollment: {
+        Args: { _enrollment: string; _reason: string }
+        Returns: Json
+      }
+      staff_override_enroll: {
+        Args: {
+          _email: string
+          _over_quota?: boolean
+          _reason: string
+          _run: string
+        }
+        Returns: Json
+      }
+      sync_learner_role: {
+        Args: { _course: string; _user: string }
+        Returns: undefined
+      }
+      transfer_enrollment: {
+        Args: {
+          _enrollment: string
+          _policy: Database["public"]["Enums"]["credit_policy"]
+          _reason: string
+          _to_run: string
+        }
+        Returns: Json
+      }
       validate_request_data: {
         Args: { _id: string; d: Json }
         Returns: undefined
+      }
+      withdraw_enrollment: {
+        Args: { _reason?: string; _run: string }
+        Returns: Json
       }
     }
     Enums: {
@@ -1332,6 +1590,14 @@ export type Database = {
         | "learner"
         | "observer"
         | "faculty_admin"
+      credit_policy: "carry_progress" | "reset" | "review"
+      enrollment_status:
+        | "pending"
+        | "confirmed"
+        | "waitlisted"
+        | "ineligible"
+        | "withdrawn"
+        | "cancelled"
       integration_status: "demo" | "sandbox" | "connected" | "verified"
       program_kind: "curriculum" | "course_set" | "micro_module"
       provisioning_status:
@@ -1479,6 +1745,15 @@ export const Constants = {
       access_type: ["free", "paid", "restricted"],
       account_status: ["pending", "active", "suspended", "deleted"],
       app_role: ["admin", "instructor", "learner", "observer", "faculty_admin"],
+      credit_policy: ["carry_progress", "reset", "review"],
+      enrollment_status: [
+        "pending",
+        "confirmed",
+        "waitlisted",
+        "ineligible",
+        "withdrawn",
+        "cancelled",
+      ],
       integration_status: ["demo", "sandbox", "connected", "verified"],
       program_kind: ["curriculum", "course_set", "micro_module"],
       provisioning_status: [

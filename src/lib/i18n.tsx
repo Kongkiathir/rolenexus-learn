@@ -188,6 +188,12 @@ export function useI18n() {
 }
 
 const errorMap: Record<string, { th: string; en: string }> = {
+  waitlist_full: { th: "Waiting List เต็มแล้ว", en: "Waiting list is full" },
+  already_enrolled: { th: "ผู้ใช้นี้ลงทะเบียนในรอบนี้อยู่แล้ว", en: "Already enrolled in this run" },
+  user_not_found: { th: "ไม่พบผู้ใช้ที่ใช้งานอยู่ด้วยอีเมลนี้", en: "No active user with this email" },
+  target_full: { th: "รอบปลายทางเต็มแล้ว", en: "Destination run is full" },
+  only_confirmed_can_transfer: { th: "ย้ายได้เฉพาะผู้ที่ยืนยันแล้ว", en: "Only confirmed enrollments can be transferred" },
+  not_enrolled: { th: "คุณยังไม่ได้ลงทะเบียนรอบนี้", en: "You are not enrolled in this run" },
   enrollment_not_open_yet: { th: "ยังไม่ถึงเวลาเปิดรับสมัคร", en: "Enrollment has not opened yet" },
   enrollment_closed: { th: "ปิดรับสมัครแล้ว", en: "Enrollment is closed" },
   prerequisite_not_met: { th: "ยังไม่ผ่านรายวิชาที่ต้องเรียนก่อน", en: "Prerequisites not met" },

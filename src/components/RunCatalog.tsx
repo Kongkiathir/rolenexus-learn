@@ -11,6 +11,7 @@ import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/st
 import { FacultyMark } from "@/components/catalog-ui";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
+import { ENROLLMENT_STATUS_LABEL, REASON_LABEL, isActive, minutesLeft, type MyEnrollment } from "@/lib/enrollment-rules";
 import {
   LEVELS, LEVEL_LABEL, effectivePrice, enrollmentPhase, fmtBangkok, matchesFilter, videoEmbedUrl, type CatalogFilter,
 } from "@/lib/run-rules";
@@ -32,7 +33,7 @@ export function RunCatalog() {
         supabase.rpc("catalog_courses"),
         supabase.from("course_runs").select("*").in("status", ["open", "suspended"]).order("starts_on"),
         supabase.from("faculties").select("id, code, name_th, name_en, color, logo_url").order("code"),
-        supabase.from("run_enrollments").select("run_id"),
+        supabase.rpc("my_enrollments"),
         supabase.from("run_interests").select("run_id"),
         supabase.from("course_prerequisites").select("course_id, prereq_course_id"),
       ]);
@@ -40,7 +41,7 @@ export function RunCatalog() {
       if (err) throw err;
       return {
         courses: courses.data ?? [], runs: runs.data ?? [], faculties: faculties.data ?? [],
-        enrolled: new Set((mine.data ?? []).map((r) => r.run_id)),
+        mine: new Map(((mine.data ?? []) as unknown as MyEnrollment[]).map((e) => [e.run_id, e])),
         interested: new Set((interests.data ?? []).map((r) => r.run_id)),
         prereqs: prereqs.data ?? [],
       };
@@ -49,8 +50,18 @@ export function RunCatalog() {
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["run-catalog"] });
   const enroll = useMutation({
-    mutationFn: async (runId: string) => { const { error } = await supabase.rpc("enroll_in_run", { _run: runId }); if (error) throw error; },
-    onSuccess: () => { toast.success(th ? "ลงทะเบียนเรียบร้อย" : "Enrolled"); qc.invalidateQueries(); },
+    mutationFn: async (runId: string) => { const { data, error } = await supabase.rpc("enroll_in_run", { _run: runId }); if (error) throw error; return data as unknown as MyEnrollment; },
+    onSuccess: (st) => {
+      const label = ENROLLMENT_STATUS_LABEL[st.status][locale];
+      if (st.status === "ineligible") toast.error(`${label}: ${REASON_LABEL[st.reason ?? ""]?.[locale] ?? st.reason}`);
+      else toast.success(st.status === "waitlisted" ? `${label} #${st.waitlist_position}` : label);
+      qc.invalidateQueries();
+    },
+    onError: (e) => toast.error(friendlyError(e, locale)),
+  });
+  const withdraw = useMutation({
+    mutationFn: async (runId: string) => { const { error } = await supabase.rpc("withdraw_enrollment", { _run: runId }); if (error) throw error; },
+    onSuccess: () => { toast.success(th ? "ถอนการลงทะเบียนแล้ว" : "Withdrawn"); qc.invalidateQueries(); },
     onError: (e) => toast.error(friendlyError(e, locale)),
   });
   const interest = useMutation({
@@ -75,7 +86,7 @@ export function RunCatalog() {
   const now = new Date();
   const rows = d!.runs.filter((r) => {
     const ph = enrollmentPhase(r, now);
-    const inMode = mode === "coming_soon" ? ph === "coming_soon" : ph !== "coming_soon" && (ph !== "suspended" || d!.enrolled.has(r.id));
+    const inMode = mode === "coming_soon" ? ph === "coming_soon" : ph !== "coming_soon" && (ph !== "suspended" || d!.mine.get(r.id)?.status === "confirmed");
     return inMode && matchesFilter(r, courseById.get(r.course_id), f, now);
   });
   const courseName = (id: string) => { const c = courseById.get(id); return c ? c.code : th ? "(วิชาที่ไม่อยู่ในแคตตาล็อก)" : "(unlisted)"; };
@@ -123,7 +134,9 @@ export function RunCatalog() {
             const fac = c ? d!.faculties.find((x) => x.id === c.faculty_id) : undefined;
             const ph = enrollmentPhase(r, now);
             const price = effectivePrice(r, now);
-            const enrolled = d!.enrolled.has(r.id);
+            const my = d!.mine.get(r.id);
+            const active = !!my && isActive(my.status);
+            const enrolled = my?.status === "confirmed";
             const liked = d!.interested.has(r.id);
             const pre = d!.prereqs.filter((p) => p.course_id === r.course_id);
             const embed = videoEmbedUrl(r.preview_video_url);
@@ -157,18 +170,28 @@ export function RunCatalog() {
                 </div>
                 <div className="mt-auto flex flex-wrap gap-2 pt-4">
                   {embed && <Button variant="outline" size="sm" onClick={() => setVideo({ title: c?.code ?? "", url: embed })}><PlayCircle className="mr-1 h-4 w-4" />Preview</Button>}
-                  {!enrolled && ph !== "suspended" && (
+                  {!active && ph !== "suspended" && (
                     <Button variant="ghost" size="sm" aria-pressed={liked} disabled={interest.isPending} onClick={() => interest.mutate({ runId: r.id, on: !liked })}>
                       <Heart className={`mr-1 h-4 w-4 ${liked ? "fill-destructive text-destructive" : ""}`} />{liked ? (th ? "เลิกสนใจ" : "Uninterest") : (th ? "สนใจ" : "Interested")}
                     </Button>
                   )}
+                  {my && (
+                    <div className="w-full rounded-md bg-muted p-2 text-xs">
+                      <span className="font-semibold">{ENROLLMENT_STATUS_LABEL[my.status][locale]}{my.waitlist_position ? ` #${my.waitlist_position}` : ""}</span>
+                      {my.reason && my.status !== "confirmed" && <span> · {REASON_LABEL[my.reason]?.[locale] ?? my.reason}</span>}
+                      {my.status === "pending" && my.reserved_until && (
+                        <div className="mt-1">{th ? `กันที่นั่งไว้ถึง ${fmtBangkok(my.reserved_until, locale)} (อีก ${minutesLeft(my.reserved_until)} นาที) · ยอด ฿${Number(my.amount_due).toLocaleString()}` : `Seat held until ${fmtBangkok(my.reserved_until, locale)} (${minutesLeft(my.reserved_until)} min) · ฿${Number(my.amount_due).toLocaleString()}`}
+                          <Button disabled size="sm" className="mt-1 w-full">{th ? "ชำระเงิน (DEMO — ยังไม่เชื่อมระบบ)" : "Pay (DEMO — not connected)"}</Button>
+                        </div>
+                      )}
+                      {active && <Button size="sm" variant="ghost" className="mt-1 h-7 px-2 text-destructive" disabled={withdraw.isPending} onClick={() => withdraw.mutate(r.id)}>{th ? "ถอนการลงทะเบียน" : "Withdraw"}</Button>}
+                    </div>
+                  )}
                   <div className="w-full">
                     {enrolled ? (
                       <Button asChild variant="outline" className="w-full"><Link to="/courses/$courseId" params={{ courseId: r.course_id }}>{th ? "เข้าเรียน" : "Open course"}</Link></Button>
-                    ) : ph !== "open" ? null : r.access === "paid" ? (
-                      <Button disabled className="w-full">{th ? "ชำระเงิน (DEMO — ยังไม่เชื่อมระบบ)" : "Pay (DEMO — not connected)"}</Button>
-                    ) : (
-                      <Button className="w-full" disabled={enroll.isPending} onClick={() => enroll.mutate(r.id)}>{th ? "ลงทะเบียนเรียน" : "Enroll"}</Button>
+                    ) : ph !== "open" || active ? null : (
+                      <Button className="w-full" disabled={enroll.isPending} onClick={() => enroll.mutate(r.id)}>{r.access === "paid" ? (th ? "ลงทะเบียนและกันที่นั่ง" : "Enroll & hold seat") : (th ? "ลงทะเบียนเรียน" : "Enroll")}</Button>
                     )}
                   </div>
                 </div>

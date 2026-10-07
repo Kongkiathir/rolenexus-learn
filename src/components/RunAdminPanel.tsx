@@ -18,6 +18,7 @@ import {
   quotaPct, runSettingsSchema, statusChangeSchema,
 } from "@/lib/run-rules";
 import { submitRefund } from "@/lib/refund.functions";
+import { EnrollmentRoster } from "@/components/EnrollmentRoster";
 
 const sel = "h-9 w-full rounded-md border bg-background px-3 text-sm";
 const num = (v: string) => (v.trim() === "" ? null : Number(v));
@@ -249,6 +250,7 @@ export function RunAdminPanel() {
               </div>
             )}
           </section>
+          <div className="lg:col-span-2"><EnrollmentRoster runId={run.id} runs={runs} cname={cname} /></div>
         </div>
       )}
     </div>
