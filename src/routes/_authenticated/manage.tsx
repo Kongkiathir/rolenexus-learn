@@ -131,14 +131,14 @@ function FacultiesTab({ data, manageable, isAdmin }: { data: Data; manageable: s
 
   async function uploadLogo(facultyId: string, file: File) {
     if (!["image/png", "image/jpeg", "image/svg+xml", "image/webp"].includes(file.type) || file.size > 2_000_000) {
-      return toast.error(locale === "th" ? "โลโก้ต้องเป็นรูปภาพไม่เกิน 2MB" : "Logo must be an image ≤ 2MB");
+      { toast.error(locale === "th" ? "โลโก้ต้องเป็นรูปภาพไม่เกิน 2MB" : "Logo must be an image ≤ 2MB"); return; }
     }
     const path = `${facultyId}/logo-${Date.now()}.${file.name.split(".").pop()}`;
     const up = await supabase.storage.from("faculty-logos").upload(path, file, { upsert: true });
-    if (up.error) return toast.error(friendlyError(up.error, locale));
+    if (up.error) { toast.error(friendlyError(up.error, locale)); return; }
     const url = supabase.storage.from("faculty-logos").getPublicUrl(path).data.publicUrl;
     const { error } = await supabase.from("faculties").update({ logo_url: url }).eq("id", facultyId);
-    if (error) return toast.error(friendlyError(error, locale));
+    if (error) { toast.error(friendlyError(error, locale)); return; }
     toast.success(locale === "th" ? "อัปโหลดโลโก้แล้ว" : "Logo uploaded");
     save.reset();
   }
