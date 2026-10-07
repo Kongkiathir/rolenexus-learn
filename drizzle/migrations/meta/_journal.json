@@ -85,6 +85,13 @@
       "when": 1791394172641,
       "tag": "0011_restrict_enrollment_payment_column",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1791394708614,
+      "tag": "0012_transactional_enrollment",
+      "breakpoints": true
     }
   ]
 }

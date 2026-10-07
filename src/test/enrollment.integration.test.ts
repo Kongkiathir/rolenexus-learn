@@ -31,6 +31,7 @@ describe.skipIf(!run)("enrollment & notifications (live)", () => {
   const ids = {} as Record<Name, string>;
   const c = {} as Record<Name, SupabaseClient>;
   let course = "", prereqCourse = "";
+  let termN = 0;
 
   async function makeUser(name: Name, roles: Array<{ role: string; faculty_id?: string }>) {
     const email = `test-enr-${name}-${tag}@test.invalid`;
@@ -46,8 +47,8 @@ describe.skipIf(!run)("enrollment & notifications (live)", () => {
     c[name] = cl;
   }
   async function newRun(extra: Record<string, unknown>) {
-    const terms = ["1", "2", "3", "S"];
-    const term = `${terms[Math.floor(Math.random() * 4)]}/${2600 + Math.floor(Math.random() * 300)}`;
+    termN += 1;
+    const term = `2/${2600 + termN}`;
     const { data, error } = await c.fadmin.from("course_runs").insert({ course_id: course, term, starts_on: "2027-06-01", ends_on: "2027-09-30", status: "open", access: "free", price: 0, ...extra } as any).select("id").single();
     if (error) throw error;
     return data.id as string;
@@ -68,6 +69,8 @@ describe.skipIf(!run)("enrollment & notifications (live)", () => {
       const { data: runs } = await admin.from("course_runs").select("id").eq("course_id", id);
       for (const r of runs ?? []) {
         await admin.from("refund_jobs").delete().eq("run_id", r.id);
+        await admin.from("enrollment_transfers").delete().eq("from_run_id", r.id);
+        await admin.from("enrollment_transfers").delete().eq("to_run_id", r.id);
         await admin.from("run_enrollments").delete().eq("run_id", r.id);
       }
       if (id) await admin.from("courses").delete().eq("id", id);
@@ -89,7 +92,8 @@ describe.skipIf(!run)("enrollment & notifications (live)", () => {
   it("prerequisite must be passed first", async () => {
     await c.fadmin.from("course_prerequisites").insert({ course_id: course, prereq_course_id: prereqCourse });
     const r = await newRun({});
-    expect((await c.l1.rpc("enroll_in_run", { _run: r })).error?.message).toContain("prerequisite_not_met");
+    const { data } = await c.l1.rpc("enroll_in_run", { _run: r });
+    expect(data).toMatchObject({ status: "ineligible", reason: "prerequisite_not_met" });
     await c.fadmin.from("course_prerequisites").delete().eq("course_id", course);
   });
 

@@ -122,16 +122,20 @@ describe.skipIf(!run)("catalog module (live)", () => {
     const { error } = await c.learner.rpc("enroll_in_run", { _run: RUN_ENG101_DRAFT });
     expect(error?.message).toContain("run_not_open");
   });
-  it("paid run enrollment is rejected while payment is not connected", async () => {
-    const { error } = await c.learner.rpc("enroll_in_run", { _run: RUN_BUS101_PAID });
-    expect(error?.message).toContain("payment_required");
+  it("paid run gives a time-limited seat reservation, not a confirmed enrollment", async () => {
+    const { data, error } = await c.learner.rpc("enroll_in_run", { _run: RUN_BUS101_PAID });
+    expect(error).toBeNull();
+    expect((data as any).status).toBe("pending");
+    expect((data as any).reserved_until).toBeTruthy();
+    await c.learner.rpc("withdraw_enrollment", { _run: RUN_BUS101_PAID });
   });
   it("restricted run rejects users outside the allowed faculty, accepts after faculty is set", async () => {
     const no = await c.learner.rpc("enroll_in_run", { _run: RUN_ENG202_RESTRICTED });
-    expect(no.error?.message).toContain("restricted_group");
+    expect((no.data as any).status).toBe("ineligible");
+    expect((no.data as any).reason).toBe("restricted_group");
     await admin.from("profiles").update({ faculty_id: ENG }).eq("id", ids.learner);
     const yes = await c.learner.rpc("enroll_in_run", { _run: RUN_ENG202_RESTRICTED });
-    expect(yes.error).toBeNull();
+    expect((yes.data as any).status).toBe("confirmed");
   });
   it("learner cannot set own faculty to bypass restriction", async () => {
     const { error } = await c.learner.from("profiles").update({ faculty_id: BUS } as any).eq("id", ids.learner);
