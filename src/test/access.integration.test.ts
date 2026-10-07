@@ -101,6 +101,18 @@ describe.skipIf(!run)("server-side access control (live)", () => {
     const { error } = await clients.learnA.from("profiles").update({ status: "active" } as any).eq("id", ids.learnA);
     expect(error).not.toBeNull();
   });
+  it("learner can edit own name (happy path)", async () => {
+    const { error } = await clients.learnA.from("profiles").update({ full_name: "ผู้เรียน TEST" }).eq("id", ids.learnA);
+    expect(error).toBeNull();
+  });
+  it("pending user cannot self-approve", async () => {
+    const { error } = await clients.pend.from("profiles").update({ status: "active" } as any).eq("id", ids.pend);
+    expect(error).not.toBeNull();
+  });
+  it("users cannot forge audit log entries", async () => {
+    const { error } = await clients.obs.from("audit_logs").insert({ action: "FAKE", table_name: "x" } as any);
+    expect(error).not.toBeNull();
+  });
   it("learner cannot grant self admin", async () => {
     const { error } = await clients.learnA.from("user_roles").insert({ user_id: ids.learnA, role: "admin" });
     expect(error).not.toBeNull();
