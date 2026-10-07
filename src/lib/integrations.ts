@@ -1,0 +1,58 @@
+// Integration adapter registry. Pure module: safe for client and server.
+// Secrets are only ever read on the server; this file lists their NAMES only.
+
+export type IntegrationStatus = "demo" | "sandbox" | "connected" | "verified";
+
+export type AdapterKey =
+  | "openedx"
+  | "registrar"
+  | "payment"
+  | "email"
+  | "line"
+  | "ai"
+  | "thaid"
+  | "captcha";
+
+export interface AdapterSpec {
+  key: AdapterKey;
+  requiredSecrets: string[];
+  /** Needs an external approval (e.g. government) before it may leave DEMO. */
+  requiresApproval?: boolean;
+  /** A real health check exists in code; without it VERIFIED is never allowed. */
+  hasHealthCheck: boolean;
+}
+
+export const ADAPTERS: Record<AdapterKey, AdapterSpec> = {
+  openedx: { key: "openedx", requiredSecrets: ["OPENEDX_BASE_URL", "OPENEDX_CLIENT_ID", "OPENEDX_CLIENT_SECRET"], hasHealthCheck: false },
+  registrar: { key: "registrar", requiredSecrets: ["REGISTRAR_API_URL", "REGISTRAR_API_KEY"], hasHealthCheck: false },
+  payment: { key: "payment", requiredSecrets: ["PAYMENT_SECRET_KEY"], hasHealthCheck: false },
+  email: { key: "email", requiredSecrets: ["EMAIL_API_KEY"], hasHealthCheck: false },
+  line: { key: "line", requiredSecrets: ["LINE_CHANNEL_ACCESS_TOKEN"], hasHealthCheck: false },
+  ai: { key: "ai", requiredSecrets: ["LOVABLE_API_KEY"], hasHealthCheck: false },
+  thaid: { key: "thaid", requiredSecrets: ["THAID_CLIENT_ID", "THAID_CLIENT_SECRET", "THAID_REDIRECT_URI"], requiresApproval: true, hasHealthCheck: false },
+  captcha: { key: "captcha", requiredSecrets: ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY"], hasHealthCheck: false },
+};
+
+export interface StatusCheckInput {
+  key: AdapterKey;
+  requested: IntegrationStatus;
+  secretsPresent: boolean;
+  approvalRecorded: boolean;
+}
+
+/** Decide whether an admin may set this status. Never allows a claim the system can't back up. */
+export function checkStatusChange(i: StatusCheckInput): { ok: true } | { ok: false; error: string } {
+  const spec = ADAPTERS[i.key];
+  if (!spec) return { ok: false, error: "unknown_adapter" };
+  if (i.requested === "demo") return { ok: true };
+  if (!i.secretsPresent) return { ok: false, error: "missing_secrets" };
+  if (spec.requiresApproval && !i.approvalRecorded) return { ok: false, error: "approval_required" };
+  if (i.requested === "verified" && !spec.hasHealthCheck) return { ok: false, error: "no_health_check" };
+  return { ok: true };
+}
+
+/** What the UI should show: a stored status is downgraded to DEMO if its secrets disappeared. */
+export function effectiveStatus(stored: IntegrationStatus, secretsPresent: boolean): IntegrationStatus {
+  if (stored !== "demo" && !secretsPresent) return "demo";
+  return stored;
+}
