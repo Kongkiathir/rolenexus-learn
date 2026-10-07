@@ -68,6 +68,39 @@ export type Database = {
         }
         Relationships: []
       }
+      course_prerequisites: {
+        Row: {
+          course_id: string
+          created_at: string
+          prereq_course_id: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          prereq_course_id: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          prereq_course_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_prerequisites_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_prerequisites_prereq_course_id_fkey"
+            columns: ["prereq_course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_request_events: {
         Row: {
           action: string
@@ -211,43 +244,76 @@ export type Database = {
         Row: {
           access: Database["public"]["Enums"]["access_type"]
           capacity: number | null
+          category: string
           course_id: string
           created_at: string
+          early_bird_price: number | null
+          early_bird_until: string | null
           ends_on: string
+          enroll_closes_at: string | null
+          enroll_opens_at: string | null
+          expected_reopen_on: string | null
           id: string
           is_demo: boolean
+          level: string
+          min_enrollment: number | null
+          preview_video_url: string | null
           price: number
           restricted_faculty_id: string | null
           starts_on: string
           status: Database["public"]["Enums"]["run_status"]
+          status_changed_at: string | null
+          status_reason: string | null
           term: string
         }
         Insert: {
           access?: Database["public"]["Enums"]["access_type"]
           capacity?: number | null
+          category?: string
           course_id: string
           created_at?: string
+          early_bird_price?: number | null
+          early_bird_until?: string | null
           ends_on: string
+          enroll_closes_at?: string | null
+          enroll_opens_at?: string | null
+          expected_reopen_on?: string | null
           id?: string
           is_demo?: boolean
+          level?: string
+          min_enrollment?: number | null
+          preview_video_url?: string | null
           price?: number
           restricted_faculty_id?: string | null
           starts_on: string
           status?: Database["public"]["Enums"]["run_status"]
+          status_changed_at?: string | null
+          status_reason?: string | null
           term: string
         }
         Update: {
           access?: Database["public"]["Enums"]["access_type"]
           capacity?: number | null
+          category?: string
           course_id?: string
           created_at?: string
+          early_bird_price?: number | null
+          early_bird_until?: string | null
           ends_on?: string
+          enroll_closes_at?: string | null
+          enroll_opens_at?: string | null
+          expected_reopen_on?: string | null
           id?: string
           is_demo?: boolean
+          level?: string
+          min_enrollment?: number | null
+          preview_video_url?: string | null
           price?: number
           restricted_faculty_id?: string | null
           starts_on?: string
           status?: Database["public"]["Enums"]["run_status"]
+          status_changed_at?: string | null
+          status_reason?: string | null
           term?: string
         }
         Relationships: [
@@ -622,6 +688,62 @@ export type Database = {
           },
         ]
       }
+      notification_jobs: {
+        Row: {
+          attempts: number
+          channel: string
+          created_at: string
+          dedupe_key: string
+          deliver_by: string | null
+          due_at: string
+          id: string
+          kind: string
+          last_error: string | null
+          run_id: string | null
+          sent_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          attempts?: number
+          channel: string
+          created_at?: string
+          dedupe_key: string
+          deliver_by?: string | null
+          due_at?: string
+          id?: string
+          kind: string
+          last_error?: string | null
+          run_id?: string | null
+          sent_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          channel?: string
+          created_at?: string
+          dedupe_key?: string
+          deliver_by?: string | null
+          due_at?: string
+          id?: string
+          kind?: string
+          last_error?: string | null
+          run_id?: string | null
+          sent_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_jobs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string
@@ -630,6 +752,7 @@ export type Database = {
           message_th: string
           read_at: string | null
           request_id: string | null
+          run_id: string | null
           user_id: string
         }
         Insert: {
@@ -639,6 +762,7 @@ export type Database = {
           message_th: string
           read_at?: string | null
           request_id?: string | null
+          run_id?: string | null
           user_id: string
         }
         Update: {
@@ -648,6 +772,7 @@ export type Database = {
           message_th?: string
           read_at?: string | null
           request_id?: string | null
+          run_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -656,6 +781,13 @@ export type Database = {
             columns: ["request_id"]
             isOneToOne: false
             referencedRelation: "course_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
             referencedColumns: ["id"]
           },
         ]
@@ -863,8 +995,66 @@ export type Database = {
           },
         ]
       }
+      refund_jobs: {
+        Row: {
+          amount: number
+          attempts: number
+          created_at: string
+          enrollment_id: string
+          gateway_ref: string | null
+          id: string
+          last_error: string | null
+          run_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          attempts?: number
+          created_at?: string
+          enrollment_id: string
+          gateway_ref?: string | null
+          id?: string
+          last_error?: string | null
+          run_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          attempts?: number
+          created_at?: string
+          enrollment_id?: string
+          gateway_ref?: string | null
+          id?: string
+          last_error?: string | null
+          run_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refund_jobs_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: true
+            referencedRelation: "run_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refund_jobs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       run_enrollments: {
         Row: {
+          amount_paid: number
           completed_at: string | null
           created_at: string
           id: string
@@ -874,6 +1064,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          amount_paid?: number
           completed_at?: string | null
           created_at?: string
           id?: string
@@ -883,6 +1074,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          amount_paid?: number
           completed_at?: string | null
           created_at?: string
           id?: string
@@ -894,6 +1086,32 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "run_enrollments_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      run_interests: {
+        Row: {
+          created_at: string
+          run_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          run_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          run_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "run_interests_run_id_fkey"
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "course_runs"
@@ -1026,6 +1244,17 @@ export type Database = {
         }[]
       }
       course_faculty: { Args: { _course: string }; Returns: string }
+      deliver_notification_jobs: { Args: never; Returns: number }
+      enqueue_run_notification: {
+        Args: {
+          _deliver_within: string
+          _key_suffix: string
+          _kind: string
+          _run: string
+          _users: string[]
+        }
+        Returns: undefined
+      }
       enroll_in_run: { Args: { _run: string }; Returns: string }
       has_course_role: {
         Args: {
@@ -1047,6 +1276,7 @@ export type Database = {
         Args: { _faculty: string; _uid: string }
         Returns: boolean
       }
+      is_observer_only: { Args: { _uid: string }; Returns: boolean }
       notify_users: {
         Args: { _en: string; _request: string; _th: string; _users: string[] }
         Returns: undefined
@@ -1069,10 +1299,24 @@ export type Database = {
         }
         Returns: undefined
       }
+      refund_record_attempt: {
+        Args: {
+          _actor: string
+          _error: string
+          _job: string
+          _ref: string
+          _status: string
+        }
+        Returns: undefined
+      }
       request_transition: {
         Args: { _action: string; _comment?: string; _id: string }
         Returns: Database["public"]["Enums"]["request_status"]
       }
+      run_course: { Args: { _run: string }; Returns: string }
+      run_effective_price: { Args: { _run: string }; Returns: number }
+      run_notification_tick: { Args: never; Returns: number }
+      run_stats: { Args: { _run: string }; Returns: Json }
       session_ok: { Args: { _uid: string }; Returns: boolean }
       validate_request_data: {
         Args: { _id: string; d: Json }
@@ -1104,7 +1348,7 @@ export type Database = {
         | "returned"
         | "rejected"
       requirement_type: "required" | "elective"
-      run_status: "draft" | "open" | "closed"
+      run_status: "draft" | "open" | "closed" | "suspended" | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1253,7 +1497,7 @@ export const Constants = {
         "rejected",
       ],
       requirement_type: ["required", "elective"],
-      run_status: ["draft", "open", "closed"],
+      run_status: ["draft", "open", "closed", "suspended", "cancelled"],
     },
   },
 } as const
