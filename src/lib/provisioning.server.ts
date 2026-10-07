@@ -1,10 +1,10 @@
 // Open edX course creation. Server-only: reads secrets from process.env.
 export interface OpenEdxConfig {
-  lmsUrl?: string;
-  studioUrl?: string;
-  clientId?: string;
-  clientSecret?: string;
-  org?: string;
+  lmsUrl?: string | undefined;
+  studioUrl?: string | undefined;
+  clientId?: string | undefined;
+  clientSecret?: string | undefined;
+  org?: string | undefined;
 }
 
 export interface ProvisionData {

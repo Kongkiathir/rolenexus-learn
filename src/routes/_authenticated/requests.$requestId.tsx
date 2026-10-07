@@ -70,7 +70,7 @@ function RequestDetail() {
       ]);
       const err = r.error ?? rev.error ?? ev.error ?? job.error ?? fac.error;
       if (err) throw err;
-      return { req: r.data, revisions: rev.data, events: ev.data, job: job.data, faculties: fac.data };
+      return { req: r.data, revisions: rev.data ?? [], events: ev.data ?? [], job: job.data, faculties: fac.data ?? [] };
     },
   });
 
@@ -142,7 +142,7 @@ function RequestDetail() {
 
   const openPdf = async (path: string) => {
     const { data, error } = await supabase.storage.from("syllabi").createSignedUrl(path, 300);
-    if (error) return toast.error(friendlyError(error, locale));
+    if (error) { toast.error(friendlyError(error, locale)); return; }
     window.open(data.signedUrl, "_blank", "noopener");
   };
 

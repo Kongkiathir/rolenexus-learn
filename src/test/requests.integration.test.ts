@@ -102,7 +102,7 @@ describe.skipIf(!run)("course request workflow (live)", () => {
     expect(course!.lifecycle).toBe("provisioning");
     const { data: ev } = await admin.from("course_request_events").select("action, comment").eq("request_id", id).order("created_at");
     expect(ev!.map((e) => e.action)).toEqual(["submit", "start_review", "faculty_approve", "central_approve"]);
-    expect(ev![2].comment).toBe("ผ่านระดับคณะ");
+    expect(ev![2]!.comment).toBe("ผ่านระดับคณะ");
 
     // not ready: a run cannot be opened before provisioning succeeds
     const open = await admin.from("course_runs").insert({ course_id: r!.course_id, term: "2/2570", starts_on: "2027-11-01", ends_on: "2028-02-01", status: "open" });
