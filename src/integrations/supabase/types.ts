@@ -68,10 +68,72 @@ export type Database = {
         }
         Relationships: []
       }
+      course_runs: {
+        Row: {
+          access: Database["public"]["Enums"]["access_type"]
+          capacity: number | null
+          course_id: string
+          created_at: string
+          ends_on: string
+          id: string
+          is_demo: boolean
+          price: number
+          restricted_faculty_id: string | null
+          starts_on: string
+          status: Database["public"]["Enums"]["run_status"]
+          term: string
+        }
+        Insert: {
+          access?: Database["public"]["Enums"]["access_type"]
+          capacity?: number | null
+          course_id: string
+          created_at?: string
+          ends_on: string
+          id?: string
+          is_demo?: boolean
+          price?: number
+          restricted_faculty_id?: string | null
+          starts_on: string
+          status?: Database["public"]["Enums"]["run_status"]
+          term: string
+        }
+        Update: {
+          access?: Database["public"]["Enums"]["access_type"]
+          capacity?: number | null
+          course_id?: string
+          created_at?: string
+          ends_on?: string
+          id?: string
+          is_demo?: boolean
+          price?: number
+          restricted_faculty_id?: string | null
+          starts_on?: string
+          status?: Database["public"]["Enums"]["run_status"]
+          term?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_runs_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_runs_restricted_faculty_id_fkey"
+            columns: ["restricted_faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           code: string
           created_at: string
+          credits: number
+          description: string
           faculty_id: string
           id: string
           is_demo: boolean
@@ -82,6 +144,8 @@ export type Database = {
         Insert: {
           code: string
           created_at?: string
+          credits?: number
+          description?: string
           faculty_id: string
           id?: string
           is_demo?: boolean
@@ -92,6 +156,8 @@ export type Database = {
         Update: {
           code?: string
           created_at?: string
+          credits?: number
+          description?: string
           faculty_id?: string
           id?: string
           is_demo?: boolean
@@ -112,27 +178,39 @@ export type Database = {
       faculties: {
         Row: {
           code: string
+          color: string
           created_at: string
           id: string
           is_demo: boolean
+          logo_url: string | null
           name_en: string
           name_th: string
+          theme: string
+          unit_type: string
         }
         Insert: {
           code: string
+          color?: string
           created_at?: string
           id?: string
           is_demo?: boolean
+          logo_url?: string | null
           name_en: string
           name_th: string
+          theme?: string
+          unit_type?: string
         }
         Update: {
           code?: string
+          color?: string
           created_at?: string
           id?: string
           is_demo?: boolean
+          logo_url?: string | null
           name_en?: string
           name_th?: string
+          theme?: string
+          unit_type?: string
         }
         Relationships: []
       }
@@ -226,6 +304,103 @@ export type Database = {
         }
         Relationships: []
       }
+      learning_path_items: {
+        Row: {
+          child_path_id: string | null
+          course_id: string | null
+          id: string
+          path_id: string
+          position: number
+          program_id: string | null
+        }
+        Insert: {
+          child_path_id?: string | null
+          course_id?: string | null
+          id?: string
+          path_id: string
+          position?: number
+          program_id?: string | null
+        }
+        Update: {
+          child_path_id?: string | null
+          course_id?: string | null
+          id?: string
+          path_id?: string
+          position?: number
+          program_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_path_items_child_path_id_fkey"
+            columns: ["child_path_id"]
+            isOneToOne: false
+            referencedRelation: "learning_paths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_path_items_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_path_items_path_id_fkey"
+            columns: ["path_id"]
+            isOneToOne: false
+            referencedRelation: "learning_paths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_path_items_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_paths: {
+        Row: {
+          code: string
+          created_at: string
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          is_published: boolean
+          title_en: string
+          title_th: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          faculty_id: string
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          title_en?: string
+          title_th: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          faculty_id?: string
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          title_en?: string
+          title_th?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_paths_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_views: {
         Row: {
           id: string
@@ -309,6 +484,7 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
+          faculty_id: string | null
           full_name: string
           id: string
           is_demo: boolean
@@ -320,6 +496,7 @@ export type Database = {
         Insert: {
           created_at?: string
           email?: string | null
+          faculty_id?: string | null
           full_name?: string
           id: string
           is_demo?: boolean
@@ -331,6 +508,7 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string | null
+          faculty_id?: string | null
           full_name?: string
           id?: string
           is_demo?: boolean
@@ -339,7 +517,155 @@ export type Database = {
           status_reason?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      program_courses: {
+        Row: {
+          course_id: string
+          position: number
+          program_id: string
+          requirement: Database["public"]["Enums"]["requirement_type"]
+        }
+        Insert: {
+          course_id: string
+          position?: number
+          program_id: string
+          requirement?: Database["public"]["Enums"]["requirement_type"]
+        }
+        Update: {
+          course_id?: string
+          position?: number
+          program_id?: string
+          requirement?: Database["public"]["Enums"]["requirement_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "program_courses_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "program_courses_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      programs: {
+        Row: {
+          access: Database["public"]["Enums"]["access_type"]
+          code: string
+          created_at: string
+          description: string
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          is_published: boolean
+          kind: Database["public"]["Enums"]["program_kind"]
+          min_electives: number
+          price: number
+          restricted_faculty_id: string | null
+          title_en: string
+          title_th: string
+        }
+        Insert: {
+          access?: Database["public"]["Enums"]["access_type"]
+          code: string
+          created_at?: string
+          description?: string
+          faculty_id: string
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          kind: Database["public"]["Enums"]["program_kind"]
+          min_electives?: number
+          price?: number
+          restricted_faculty_id?: string | null
+          title_en?: string
+          title_th: string
+        }
+        Update: {
+          access?: Database["public"]["Enums"]["access_type"]
+          code?: string
+          created_at?: string
+          description?: string
+          faculty_id?: string
+          id?: string
+          is_demo?: boolean
+          is_published?: boolean
+          kind?: Database["public"]["Enums"]["program_kind"]
+          min_electives?: number
+          price?: number
+          restricted_faculty_id?: string | null
+          title_en?: string
+          title_th?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "programs_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "programs_restricted_faculty_id_fkey"
+            columns: ["restricted_faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      run_enrollments: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          passed: boolean
+          progress_pct: number
+          run_id: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          passed?: boolean
+          progress_pct?: number
+          run_id: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          passed?: boolean
+          progress_pct?: number
+          run_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "run_enrollments_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       submissions: {
         Row: {
@@ -428,6 +754,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_profile_faculty: {
+        Args: { _faculty: string; _target: string }
+        Returns: undefined
+      }
       can_submit_course: {
         Args: { _course: string; _uid: string }
         Returns: boolean
@@ -440,6 +770,21 @@ export type Database = {
         Args: { _course: string; _uid: string }
         Returns: boolean
       }
+      catalog_courses: {
+        Args: never
+        Returns: {
+          code: string
+          credits: number
+          description: string
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          title_en: string
+          title_th: string
+        }[]
+      }
+      course_faculty: { Args: { _course: string }; Returns: string }
+      enroll_in_run: { Args: { _run: string }; Returns: string }
       has_course_role: {
         Args: {
           _course: string
@@ -456,6 +801,11 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _uid: string }; Returns: boolean }
+      is_faculty_admin: {
+        Args: { _faculty: string; _uid: string }
+        Returns: boolean
+      }
+      program_progress: { Args: { _program: string }; Returns: Json }
       session_ok: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
