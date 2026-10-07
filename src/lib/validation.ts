@@ -27,7 +27,7 @@ export const accountActionSchema = z.object({
 export const roleAssignSchema = z
   .object({
     userId: z.string().uuid(),
-    role: z.enum(["admin", "instructor", "learner", "observer"]),
+    role: z.enum(["admin", "instructor", "learner", "observer", "faculty_admin"]),
     facultyId: z.string().uuid().nullable(),
     courseId: z.string().uuid().nullable(),
   })

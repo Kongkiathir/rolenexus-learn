@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export interface MyRole {
   id: string;
-  role: "admin" | "instructor" | "learner" | "observer";
+  role: "admin" | "instructor" | "learner" | "observer" | "faculty_admin";
   faculty_id: string | null;
   course_id: string | null;
 }
@@ -25,6 +25,7 @@ export function useAccount() {
         profile,
         roles: (roles ?? []) as MyRole[],
         isAdmin: (roles ?? []).some((r) => r.role === "admin"),
+        canManage: (roles ?? []).some((r) => r.role === "admin" || r.role === "faculty_admin"),
       };
     },
   });

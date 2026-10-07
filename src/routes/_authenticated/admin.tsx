@@ -189,7 +189,7 @@ function UsersTab({ selfId }: { selfId: string }) {
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
           <Label>{t("role")}</Label>
           <select className="h-9 rounded-md border bg-background px-3 text-sm" value={roleForm.role} onChange={(e) => setRoleForm({ ...roleForm, role: e.target.value })}>
-            {["learner", "instructor", "observer", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}
+            {["learner", "instructor", "observer", "faculty_admin", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
           {roleForm.role !== "admin" && (
             <>
