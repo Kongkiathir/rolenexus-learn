@@ -225,7 +225,7 @@ function SettingsTab() {
     queryFn: async () => {
       const { data, error } = await supabase.from("app_settings").select("key, value");
       if (error) throw error;
-      return Object.fromEntries(data.map((r) => [r.key, r.value])) as Record<string, any>;
+      return Object.fromEntries(data.map((r) => [r.key, r.value])) as any;
     },
   });
   const [mode, setMode] = useState("review");

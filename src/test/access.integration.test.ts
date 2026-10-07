@@ -7,9 +7,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const URL = process.env.SUPABASE_URL;
-const ANON = process.env.SUPABASE_PUBLISHABLE_KEY;
-const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const URL = process.env["SUPABASE_URL"];
+const ANON = process.env["SUPABASE_PUBLISHABLE_KEY"];
+const SERVICE = process.env["SUPABASE_SERVICE_ROLE_KEY"];
 const run = !!(URL && ANON && SERVICE);
 
 const ENG = "11111111-0000-0000-0000-000000000001";
@@ -32,10 +32,11 @@ describe.skipIf(!run)("server-side access control (live)", () => {
   const admin = run ? mk(SERVICE!) : (null as unknown as SupabaseClient);
   const tag = Date.now();
   const pw = "Test-" + crypto.randomUUID();
-  const ids: Record<string, string> = {};
-  const clients: Record<string, SupabaseClient> = {};
+  type Name = "admin" | "inst" | "learnA" | "learnB" | "obs" | "pend";
+  const ids = {} as Record<Name, string>;
+  const clients = {} as Record<Name, SupabaseClient>;
 
-  async function makeUser(name: string, status: "active" | "pending" | "suspended", roles: Array<{ role: string; faculty_id?: string; course_id?: string }>) {
+  async function makeUser(name: Name, status: "active" | "pending" | "suspended", roles: Array<{ role: string; faculty_id?: string; course_id?: string }>) {
     const email = `test-${name}-${tag}@test.invalid`;
     const { data, error } = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true });
     if (error) throw error;
