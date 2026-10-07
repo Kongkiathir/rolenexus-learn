@@ -23,7 +23,7 @@ export interface AdapterSpec {
 }
 
 export const ADAPTERS: Record<AdapterKey, AdapterSpec> = {
-  openedx: { key: "openedx", requiredSecrets: ["OPENEDX_BASE_URL", "OPENEDX_CLIENT_ID", "OPENEDX_CLIENT_SECRET"], hasHealthCheck: false },
+  openedx: { key: "openedx", requiredSecrets: ["OPENEDX_BASE_URL", "OPENEDX_STUDIO_URL", "OPENEDX_ORG", "OPENEDX_CLIENT_ID", "OPENEDX_CLIENT_SECRET"], hasHealthCheck: false },
   registrar: { key: "registrar", requiredSecrets: ["REGISTRAR_API_URL", "REGISTRAR_API_KEY"], hasHealthCheck: false },
   payment: { key: "payment", requiredSecrets: ["PAYMENT_SECRET_KEY"], hasHealthCheck: false },
   email: { key: "email", requiredSecrets: ["EMAIL_API_KEY"], hasHealthCheck: false },
