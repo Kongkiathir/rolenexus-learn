@@ -57,6 +57,13 @@
       "when": 1791393444700,
       "tag": "0007_request_retention_demo_exception",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791393725168,
+      "tag": "0008_request_select_owner_direct",
+      "breakpoints": true
     }
   ]
 }
