@@ -29,3 +29,4 @@
 - [ ] Open edX adapter (needs Open edX URL + OAuth client)
 - [ ] Registrar, Payment, Email, LINE, AI adapters (needs credentials)
 - [ ] Reports / dashboards
+- [x] Module 3: course-opening request workflow, provisioning jobs (Open edX credentials pending)
