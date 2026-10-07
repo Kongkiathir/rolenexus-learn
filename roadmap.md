@@ -30,3 +30,4 @@
 - [ ] Registrar, Payment, Email, LINE, AI adapters (needs credentials)
 - [ ] Reports / dashboards
 - [x] Module 3: course-opening request workflow, provisioning jobs (Open edX credentials pending)
+- [x] Module 4: catalog filters, Coming Soon, interests, enrollment rules, notifications, suspend/cancel, refund jobs (email + payment gateway pending)
