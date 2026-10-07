@@ -32,7 +32,8 @@ export const roleAssignSchema = z
     courseId: z.string().uuid().nullable(),
   })
   .refine((v) => !(v.facultyId && v.courseId), { message: "scope_one" })
-  .refine((v) => v.role === "admin" || v.facultyId || v.courseId, { message: "scope_required" });
+  .refine((v) => v.role === "admin" || v.facultyId || v.courseId, { message: "scope_required" })
+  .refine((v) => v.role !== "faculty_admin" || !!v.facultyId, { message: "faculty_scope_required" });
 
 export const lessonSchema = z.object({
   title_th: z.string().trim().min(2).max(200),
