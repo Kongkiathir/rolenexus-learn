@@ -805,6 +805,12 @@ export type Database = {
         Args: { _faculty: string; _uid: string }
         Returns: boolean
       }
+      path_faculty: { Args: { _path: string }; Returns: string }
+      program_faculty: { Args: { _program: string }; Returns: string }
+      program_has_viewable_course: {
+        Args: { _program: string; _uid: string }
+        Returns: boolean
+      }
       program_progress: { Args: { _program: string }; Returns: Json }
       session_ok: { Args: { _uid: string }; Returns: boolean }
     }
