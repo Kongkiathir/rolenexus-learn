@@ -68,6 +68,145 @@ export type Database = {
         }
         Relationships: []
       }
+      course_request_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          comment: string | null
+          created_at: string
+          from_status: Database["public"]["Enums"]["request_status"] | null
+          id: number
+          request_id: string
+          revision: number | null
+          to_status: Database["public"]["Enums"]["request_status"] | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          comment?: string | null
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["request_status"] | null
+          id?: never
+          request_id: string
+          revision?: number | null
+          to_status?: Database["public"]["Enums"]["request_status"] | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          comment?: string | null
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["request_status"] | null
+          id?: never
+          request_id?: string
+          revision?: number | null
+          to_status?: Database["public"]["Enums"]["request_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_request_events_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "course_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_request_revisions: {
+        Row: {
+          created_at: string
+          created_by: string
+          data: Json
+          id: string
+          request_id: string
+          revision: number
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          data: Json
+          id?: string
+          request_id: string
+          revision: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          data?: Json
+          id?: string
+          request_id?: string
+          revision?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_request_revisions_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "course_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_requests: {
+        Row: {
+          course_id: string | null
+          created_at: string
+          current_revision: number
+          deadline_at: string | null
+          draft: Json
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          requester_id: string
+          retention_until: string
+          status: Database["public"]["Enums"]["request_status"]
+          updated_at: string
+        }
+        Insert: {
+          course_id?: string | null
+          created_at?: string
+          current_revision?: number
+          deadline_at?: string | null
+          draft?: Json
+          faculty_id: string
+          id?: string
+          is_demo?: boolean
+          requester_id?: string
+          retention_until?: string
+          status?: Database["public"]["Enums"]["request_status"]
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string | null
+          created_at?: string
+          current_revision?: number
+          deadline_at?: string | null
+          draft?: Json
+          faculty_id?: string
+          id?: string
+          is_demo?: boolean
+          requester_id?: string
+          retention_until?: string
+          status?: Database["public"]["Enums"]["request_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_requests_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_requests_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_runs: {
         Row: {
           access: Database["public"]["Enums"]["access_type"]
@@ -138,6 +277,7 @@ export type Database = {
           id: string
           is_demo: boolean
           is_public_preview: boolean
+          lifecycle: string
           title_en: string
           title_th: string
         }
@@ -150,6 +290,7 @@ export type Database = {
           id?: string
           is_demo?: boolean
           is_public_preview?: boolean
+          lifecycle?: string
           title_en: string
           title_th: string
         }
@@ -162,6 +303,7 @@ export type Database = {
           id?: string
           is_demo?: boolean
           is_public_preview?: boolean
+          lifecycle?: string
           title_en?: string
           title_th?: string
         }
@@ -480,6 +622,44 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          message_en: string
+          message_th: string
+          read_at: string | null
+          request_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message_en: string
+          message_th: string
+          read_at?: string | null
+          request_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message_en?: string
+          message_th?: string
+          read_at?: string | null
+          request_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "course_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -629,6 +809,60 @@ export type Database = {
           },
         ]
       }
+      provisioning_jobs: {
+        Row: {
+          attempts: number
+          course_id: string
+          created_at: string
+          external_id: string | null
+          id: string
+          last_error: string | null
+          request_id: string
+          status: Database["public"]["Enums"]["provisioning_status"]
+          target: string
+          updated_at: string
+        }
+        Insert: {
+          attempts?: number
+          course_id: string
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          last_error?: string | null
+          request_id: string
+          status?: Database["public"]["Enums"]["provisioning_status"]
+          target?: string
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          course_id?: string
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          last_error?: string | null
+          request_id?: string
+          status?: Database["public"]["Enums"]["provisioning_status"]
+          target?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provisioning_jobs_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "provisioning_jobs_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "course_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       run_enrollments: {
         Row: {
           completed_at: string | null
@@ -758,6 +992,14 @@ export type Database = {
         Args: { _faculty: string; _target: string }
         Returns: undefined
       }
+      can_read_request: {
+        Args: { _request: string; _uid: string }
+        Returns: boolean
+      }
+      can_request_for: {
+        Args: { _faculty: string; _uid: string }
+        Returns: boolean
+      }
       can_submit_course: {
         Args: { _course: string; _uid: string }
         Returns: boolean
@@ -805,6 +1047,10 @@ export type Database = {
         Args: { _faculty: string; _uid: string }
         Returns: boolean
       }
+      notify_users: {
+        Args: { _en: string; _request: string; _th: string; _users: string[] }
+        Returns: undefined
+      }
       path_faculty: { Args: { _path: string }; Returns: string }
       program_faculty: { Args: { _program: string }; Returns: string }
       program_has_viewable_course: {
@@ -812,7 +1058,26 @@ export type Database = {
         Returns: boolean
       }
       program_progress: { Args: { _program: string }; Returns: Json }
+      provisioning_claim: { Args: { _job: string }; Returns: Json }
+      provisioning_finish: {
+        Args: {
+          _actor: string
+          _error: string
+          _external: string
+          _job: string
+          _ok: boolean
+        }
+        Returns: undefined
+      }
+      request_transition: {
+        Args: { _action: string; _comment?: string; _id: string }
+        Returns: Database["public"]["Enums"]["request_status"]
+      }
       session_ok: { Args: { _uid: string }; Returns: boolean }
+      validate_request_data: {
+        Args: { _id: string; d: Json }
+        Returns: undefined
+      }
     }
     Enums: {
       access_type: "free" | "paid" | "restricted"
@@ -825,6 +1090,19 @@ export type Database = {
         | "faculty_admin"
       integration_status: "demo" | "sandbox" | "connected" | "verified"
       program_kind: "curriculum" | "course_set" | "micro_module"
+      provisioning_status:
+        | "pending"
+        | "running"
+        | "succeeded"
+        | "provisioning_failed"
+      request_status:
+        | "draft"
+        | "submitted"
+        | "faculty_review"
+        | "central_review"
+        | "approved"
+        | "returned"
+        | "rejected"
       requirement_type: "required" | "elective"
       run_status: "draft" | "open" | "closed"
     }
@@ -959,6 +1237,21 @@ export const Constants = {
       app_role: ["admin", "instructor", "learner", "observer", "faculty_admin"],
       integration_status: ["demo", "sandbox", "connected", "verified"],
       program_kind: ["curriculum", "course_set", "micro_module"],
+      provisioning_status: [
+        "pending",
+        "running",
+        "succeeded",
+        "provisioning_failed",
+      ],
+      request_status: [
+        "draft",
+        "submitted",
+        "faculty_review",
+        "central_review",
+        "approved",
+        "returned",
+        "rejected",
+      ],
       requirement_type: ["required", "elective"],
       run_status: ["draft", "open", "closed"],
     },

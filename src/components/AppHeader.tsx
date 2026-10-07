@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { useI18n } from "@/lib/i18n";
+import { NotificationBell } from "@/components/request-ui";
 
 export function AppHeader() {
   const { t, locale, setLocale } = useI18n();
@@ -28,6 +29,7 @@ export function AppHeader() {
       {account.canManage && (
         <Link to="/manage" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
       )}
+      <Link to="/requests" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
       <Link to="/profile" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("profile")}</Link>
       {account.isAdmin && (
         <Link to="/admin" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("admin")}</Link>
@@ -48,6 +50,7 @@ export function AppHeader() {
           <Button variant="ghost" size="sm" onClick={() => setLocale(locale === "th" ? "en" : "th")} aria-label={t("language")}>
             {locale === "th" ? "EN" : "ไทย"}
           </Button>
+          {account && <NotificationBell />}
           {account ? (
             <Button variant="outline" size="sm" onClick={signOut} className="hidden sm:inline-flex">{t("sign_out")}</Button>
           ) : (

@@ -188,6 +188,14 @@ export function useI18n() {
 }
 
 const errorMap: Record<string, { th: string; en: string }> = {
+  "invalid_request_data: code_taken": { th: "รหัสวิชานี้มีอยู่แล้ว", en: "This course code already exists" },
+  "invalid_request_data: syllabus": { th: "กรุณาแนบไฟล์ PDF แผนการสอน", en: "Please attach the syllabus PDF" },
+  invalid_request_data: { th: "ข้อมูลคำขอไม่ครบหรือไม่ถูกต้อง", en: "Request data is incomplete or invalid" },
+  reason_required: { th: "กรุณาระบุเหตุผลอย่างน้อย 5 ตัวอักษร", en: "A reason of at least 5 characters is required" },
+  invalid_transition: { th: "ไม่สามารถดำเนินการในสถานะปัจจุบันได้", en: "Not allowed in the current status" },
+  course_not_provisioned: { th: "เปิดรอบสอนไม่ได้: รายวิชายังไม่ถูกสร้างบน Open edX สำเร็จ", en: "Cannot open: course not yet provisioned on Open edX" },
+  retention_policy: { th: "ลบไม่ได้: อยู่ในระยะเก็บประวัติตามนโยบาย", en: "Cannot delete: within retention period" },
+  "row-level security": { th: "คุณไม่มีสิทธิ์ดำเนินการนี้", en: "You don't have permission for this" },
   learning_path_cycle: { th: "ไม่สามารถเพิ่มได้: Learning Path จะอ้างอิงวนกลับหาตัวเอง", en: "Not allowed: this would make the learning path loop back on itself" },
   payment_required: { th: "รายวิชานี้ต้องชำระเงิน แต่ระบบชำระเงินยังไม่เชื่อมต่อ (DEMO)", en: "Payment required, but payment is not connected yet (DEMO)" },
   restricted_group: { th: "รายวิชานี้เปิดเฉพาะกลุ่มที่กำหนด", en: "This run is restricted to a specific group" },
