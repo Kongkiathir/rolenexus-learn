@@ -1,20 +1,20 @@
 # RUS-EdX Roadmap
 
-## Module 1 — Identity & Access (in progress)
-- [ ] Sign up / sign in / email verification / password reset (real auth)
-- [ ] Profile page
-- [ ] MFA (TOTP)
-- [ ] Roles: Admin, Instructor, Learner, Observer — scoped by faculty and course
-- [ ] Instructor sees only own courses; learner only enrolled courses; observer read-only granted scope
-- [ ] Signup approval: auto / manual review; CAPTCHA adapter
-- [ ] Suspend / restore / delete account with reason + audit log
-- [ ] Guest Preview: admin-set public content + session limits
-- [ ] Migrate verified-owner guest history on signup (never other sessions)
-- [ ] ThaID adapter (DEMO until approval + credentials)
-- [ ] Tests: cross-faculty user, cross-course instructor, observer direct write API
+## Module 1 — Identity & Access (done)
+- [x] Sign up / sign in / email verification / password reset (real auth)
+- [x] Profile page
+- [x] MFA (TOTP), enforced server-side once enrolled
+- [x] Roles: Admin, Instructor, Learner, Observer — scoped by faculty and course
+- [x] Instructor own courses only; learner enrolled courses only; observer read-only
+- [x] Signup approval: auto / manual review setting
+- [ ] CAPTCHA enforcement — blocked: needs Turnstile site key + secret key
+- [x] Suspend / restore / delete account with reason + audit log
+- [x] Guest Preview: admin-set public content + session limits
+- [x] Merge verified-owner guest history on sign-in (never other sessions)
+- [ ] ThaID live login — blocked: needs DOPA approval + credentials (adapter ready, shown as DEMO)
+- [x] Tests: cross-faculty user, cross-course instructor, observer direct write API
 
 ## Later modules
-- [ ] Course catalog / Open edX adapter
-- [ ] Registrar, Payment, Email, LINE, AI adapters (DEMO/SANDBOX/CONNECTED/VERIFIED)
+- [ ] Course catalog / Open edX adapter (needs Open edX URL + OAuth client)
+- [ ] Registrar, Payment, Email, LINE, AI adapters (needs credentials)
 - [ ] Reports / dashboards
-- [ ] Thai primary + English, responsive

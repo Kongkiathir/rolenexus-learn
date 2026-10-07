@@ -8,3 +8,13 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Authorization lives in Postgres RLS + SECURITY DEFINER helpers (`session_ok`, `can_view_course`, `can_teach_course`, `can_submit_course`); UI checks are cosmetic only. Why: direct API calls must be blocked.
+- Roles live in `user_roles` with optional faculty_id OR course_id scope; faculty scope covers all its courses. Why: one table, no privilege data on profiles.
+- Account status changes go only through `admin_set_account_status` (reason required) plus auth ban in `setAccountStatus`. Why: consistent audit + sign-in block.
+- Audit rows are written by triggers using `auth.uid()`; service-role writes must insert their own audit row with actor_id. Why: no user can forge audit entries.
+- Guest tables have no RLS policies and are reached only via server functions; ownership = httpOnly cookie token (hashed in DB). Why: never merge another session's history.
+- Integration status (DEMO/SANDBOX/CONNECTED/VERIFIED) is changed only via server fn using `checkStatusChange`; VERIFIED requires a real health check. Why: never claim an unverified connection.
+- Demo/seed data carries `is_demo = true` and a DEMO badge; tests create `@test.invalid` users and delete them. Why: keep test data apart from live data.
+- Live permission tests: `src/test/access.integration.test.ts` (runs against the real backend; skipped without server env).

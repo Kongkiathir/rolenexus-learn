@@ -39,7 +39,7 @@ async function viewedIds(sessionId: string) {
   return (data ?? []).map((r) => r.lesson_id);
 }
 
-export const getGuestPreview = createServerFn({ method: "GET" }).handler(async () => {
+export const getGuestPreview = createServerFn({ method: "POST" }).handler(async () => {
   const settings = await loadSettings();
   if (!settings.enabled) return { settings, courses: [], session: null };
   const db = await admin();
