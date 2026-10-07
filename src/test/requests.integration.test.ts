@@ -119,7 +119,7 @@ describe.skipIf(!run)("course request workflow (live)", () => {
     expect(after!.lifecycle).toBe("active");
     const { data: runs } = await admin.from("course_runs").select("status").eq("course_id", r!.course_id);
     expect(runs).toEqual([{ status: "draft" }]);
-  });
+  }, 30_000);
 
   it("incomplete request cannot be submitted", async () => {
     const id = await newRequest(`T${tag}B`, { hours: 0 });
