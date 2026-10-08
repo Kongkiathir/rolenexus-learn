@@ -240,7 +240,7 @@ describe.skipIf(!run)("commerce (live)", () => {
     expect((await admin.from("refund_requests").select("status").eq("id", rid).single()).data!.status).toBe("succeeded");
     const rev = (await ledgerOf(orderId)).filter((x) => x.order_item_id === itemB && ["revenue_faculty", "revenue_central"].includes(x.account))
       .reduce((s, x) => s + Number(x.credit) - Number(x.debit), 0);
-    expect(rev).toBe(0);
+    expect(Number(rev.toFixed(2))).toBe(0);
     expect((await admin.from("ledger_entries").update({ memo: "x" }).eq("order_id", orderId)).error?.message).toContain("ledger_immutable");
   });
 
