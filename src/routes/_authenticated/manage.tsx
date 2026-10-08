@@ -120,7 +120,7 @@ function useSave(fn: () => Promise<void>, reset?: () => void) {
 // ---------------- Faculties ----------------
 function FacultiesTab({ data, manageable, isAdmin }: { data: Data; manageable: string[]; isAdmin: boolean }) {
   const { locale, pick } = useI18n();
-  const empty = { code: "", name_th: "", name_en: "", unit_type: "faculty" as const, color: "#1f5c45", theme: "light" as const };
+  const empty = { code: "", name_th: "", name_en: "", unit_type: "faculty" as const, color: "#D4A017", theme: "light" as const };
   const [form, setForm] = useState<typeof empty | (Omit<typeof empty, "unit_type" | "theme"> & { unit_type: "faculty" | "unit"; theme: "light" | "dark" })>(empty);
   const [editId, setEditId] = useState<string | null>(null);
   const save = useSave(async () => {

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -129,7 +130,12 @@ function AuthPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12">
       <div className="rounded-2xl border bg-card p-6 shadow-card sm:p-8">
-        <h1 className="mb-6 text-2xl font-bold text-brand-ink">RUS-EdX</h1>
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={50} height={90} className="mb-3 h-24 w-auto object-contain" />
+          <p className="font-bold leading-snug">{BRAND.nameTh}</p>
+          <p className="text-xs text-muted-foreground">{BRAND.nameEn}</p>
+          <h1 className="mt-2 text-xl font-bold text-gold-hover">{BRAND.system}</h1>
+        </div>
         {error && <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
         {info && <p role="status" className="mb-4 rounded-md bg-success/10 p-3 text-sm text-success">{info}</p>}
 

@@ -161,7 +161,7 @@ function Collections() {
 }
 
 type Signer = { name: string; position: string; signature_path: string | null };
-const blank = { id: "", kind: "course_certificate", faculty_id: "", course_id: "", program_id: "", name: "", title_th: "ประกาศนียบัตร", title_en: "Certificate of Completion", body_th: "ได้ผ่านการเรียนรายวิชา", primary_color: "#1f4d3a", accent_color: "#b8912f", number_prefix: "RUS", public_name_mode: "full", active: true, logo_path: null as string | null, signers: [] as Signer[] };
+const blank = { id: "", kind: "course_certificate", faculty_id: "", course_id: "", program_id: "", name: "", title_th: "ประกาศนียบัตร", title_en: "Certificate of Completion", body_th: "ได้ผ่านการเรียนรายวิชา", primary_color: "#1F2937", accent_color: "#D4A017", number_prefix: "RUS", public_name_mode: "full", active: true, logo_path: null as string | null, signers: [] as Signer[] };
 
 function Templates() {
   const { locale } = useI18n();

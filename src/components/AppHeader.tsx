@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { GraduationCap, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -62,12 +63,17 @@ export function AppHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-brand-ink">
-          <GraduationCap className="h-6 w-6 text-accent" /> RUS-EdX
+    <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
+      <div className="mx-auto flex min-h-16 py-2 max-w-[1800px] items-center justify-between gap-4 px-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5" title={`${BRAND.nameTh} — ${BRAND.system}`}>
+          <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={28} height={50} className="h-11 w-auto shrink-0 object-contain" />
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-bold text-brand-ink sm:text-base"><span className="sm:hidden">{BRAND.shortTh}</span><span className="hidden sm:inline">{BRAND.nameTh}</span></span>
+            <span className="hidden truncate text-[11px] text-muted-foreground md:block">{BRAND.nameEn}</span>
+            <span className="block text-xs font-semibold text-gold-hover">{BRAND.system}</span>
+          </span>
         </Link>
-        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
+        <nav className="hidden items-center gap-1 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setLocale(locale === "th" ? "en" : "th")} aria-label={t("language")}>
             {locale === "th" ? "EN" : "ไทย"}

@@ -56,7 +56,7 @@ export function reportPrint(d: ReportData) {
   const w = window.open("", "_blank");
   if (!w) return false;
   w.document.write(`<!doctype html><html lang="th"><head><meta charset="utf-8"><title>${html(d.title ?? "report")}</title>
-<style>body{font-family:"IBM Plex Sans Thai",sans-serif;padding:24px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #999;padding:4px 6px;text-align:left}h1{font-size:18px}.k{font-size:12px;margin:2px 0}</style></head><body>
+<style>body{font-family:"Sarabun","Noto Sans Thai",sans-serif;padding:24px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #999;padding:4px 6px;text-align:left}h1{font-size:18px}.k{font-size:12px;margin:2px 0}</style></head><body>
 <h1>${html(d.title ?? "")}</h1><p class="k">computed_at: ${html(d.computed_at ?? "")}</p>
 ${kpiLines(d.kpis).map((k) => `<p class="k"><b>${html(k.name)}</b>: ${html(k.value)} <small>${html(k.detail)}</small></p>`).join("")}
 <table><thead><tr>${cols.map((c) => `<th>${html(c)}</th>`).join("")}</tr></thead><tbody>
