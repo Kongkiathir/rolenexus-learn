@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "RUS-EdX — พอร์ทัลการเรียนรู้ มทร.สุวรรณภูมิ" },
-      { name: "description", content: "เรียนออนไลน์กับ RUS-EdX พอร์ทัลและส่วนต่อขยาย Open edX ของมหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ" },
+      { name: "description", content: "เรียนออนไลน์กับ RUS-EdX พอร์ทัลการเรียนรู้ของมหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ" },
       { property: "og:title", content: "RUS-EdX — พอร์ทัลการเรียนรู้ มทร.สุวรรณภูมิ" },
       { property: "og:description", content: "พอร์ทัลการเรียนรู้ออนไลน์ พร้อมสิทธิ์ตามคณะและรายวิชา" },
       { property: "og:type", content: "website" },
@@ -24,7 +24,7 @@ function Index() {
     { icon: ShieldCheck, th: "สิทธิ์ตรวจฝั่งเซิร์ฟเวอร์ ตามคณะและรายวิชา", en: "Server-enforced access by faculty and course" },
     { icon: Users, th: "Admin · Instructor · Learner · Observer", en: "Admin · Instructor · Learner · Observer" },
     { icon: BookOpen, th: "ทดลองเรียนแบบ Guest ก่อนสมัคร", en: "Guest preview before signing up" },
-    { icon: PlugZap, th: "เตรียมเชื่อม Open edX ทะเบียน ThaID และอื่น ๆ", en: "Adapters for Open edX, Registrar, ThaID and more" },
+    { icon: PlugZap, th: "เตรียมเชื่อมระบบทะเบียน ThaID และอื่น ๆ", en: "Adapters for Registrar, ThaID and more" },
   ];
   return (
     <div>
