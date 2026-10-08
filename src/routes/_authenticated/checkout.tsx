@@ -123,7 +123,7 @@ function CheckoutPage() {
             <h2 className="font-semibold">{th ? "ช่องทางชำระเงิน" : "Payment channel"}</h2>
             <div className="grid gap-2 sm:grid-cols-3">
               {(["promptpay", "card", "mobile_banking"] as Channel[]).map((ch) => (
-                <Button key={ch} type="button" variant={channel === ch ? "default" : "outline"} onClick={() => setChannel(ch)}>{CHANNEL_LABEL[ch][locale]}</Button>
+                <Button key={ch} type="button" variant={channel === ch ? "default" : "outline"} onClick={() => setChannel(ch)}>{CHANNEL_LABEL[ch]?.[locale]}</Button>
               ))}
             </div>
             <p className="text-xs text-muted-foreground">{th ? "Payment Gateway จริงยังไม่ได้เชื่อมต่อ (DEMO) — คำสั่งซื้อจะถูกสร้างและกันที่นั่งไว้ แต่ยังรับเงินจริงไม่ได้" : "No real payment gateway is connected yet (DEMO) — the order holds your seat but real money cannot be taken."}</p>

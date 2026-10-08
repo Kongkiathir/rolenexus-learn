@@ -335,7 +335,7 @@ export function FinanceSettingsPanel() {
   const save = useMutation({
     mutationFn: async (key: string) => {
       let value: unknown;
-      try { value = JSON.parse(drafts[key]); } catch { throw new Error(th ? "รูปแบบ JSON ไม่ถูกต้อง" : "Invalid JSON"); }
+      try { value = JSON.parse(drafts[key] ?? ""); } catch { throw new Error(th ? "รูปแบบ JSON ไม่ถูกต้อง" : "Invalid JSON"); }
       if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error(th ? "ต้องเป็น object" : "Must be an object");
       const { error } = await supabase.from("app_settings").update({ value: value as never }).eq("key", key);
       if (error) throw error;
