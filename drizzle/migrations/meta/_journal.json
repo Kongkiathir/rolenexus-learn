@@ -204,6 +204,13 @@
       "when": 1791430594224,
       "tag": "0028_forum_protected_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1791430677078,
+      "tag": "0029_fix_exec_dashboard_forum_guard",
+      "breakpoints": true
     }
   ]
 }
