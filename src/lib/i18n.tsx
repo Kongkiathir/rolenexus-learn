@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { platformLabel } from "@/lib/presentation-labels";
 
 export type Locale = "th" | "en";
 
@@ -323,5 +324,5 @@ export function friendlyError(e: unknown, locale: Locale) {
   let msg = e instanceof Error ? e.message : typeof e === "object" && e && "message" in e ? String((e as { message: unknown }).message) : String(e);
   if (typeof e === "object" && e && "code" in e && (e as { code: string }).code === "23505") msg = "duplicate";
   for (const [k, v] of Object.entries(errorMap)) if (msg.includes(k)) return v[locale];
-  return msg.replace(/open[\s_-]*edx/gi, locale === "th" ? "ระบบการเรียนรู้" : "Learning platform") || dict[locale].error_generic;
+  return platformLabel(msg, locale) || dict[locale].error_generic;
 }

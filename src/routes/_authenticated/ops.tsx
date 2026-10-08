@@ -198,7 +198,7 @@ function Drills() {
   const s = useSettings();
   const q = useQuery({ queryKey: ["ops-drills"], queryFn: async () => (await supabase.from("restore_drills").select("*").order("started_at", { ascending: false })).data ?? [] });
   const backups = useQuery({ queryKey: ["ops-backups-ok"], queryFn: async () => (await supabase.from("backup_jobs").select("id, target, started_at").eq("status", "succeeded").order("started_at", { ascending: false }).limit(50)).data ?? [] });
-  const [f, setF] = useState({ backup: "", target: "portal_db", env: "", started: "", finished: "", incident: "", result: "passed", verification: "" });
+  const [f, setF] = useState({ backup: "", target: "openedx_mysql", env: "", started: "", finished: "", incident: "", result: "passed", verification: "" });
   const [files, setFiles] = useState<FileList | null>(null);
   const save = useMutation({
     mutationFn: async () => {
@@ -225,7 +225,7 @@ function Drills() {
       <form className="space-y-2 rounded-xl border bg-card p-4 text-sm" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <h2 className="font-semibold">บันทึกผลซ้อมกู้คืน</h2>
         <label className="block">Backup ที่ใช้<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.backup} onChange={(e) => setF({ ...f, backup: e.target.value })}><option value="">— ไม่ได้มาจาก backup ที่รายงานเข้าระบบ —</option>{backups.data?.map((b) => <option key={b.id} value={b.id}>{platformLabel(b.target)} · {fmtBangkok(b.started_at, "th")}</option>)}</select></label>
-        {!f.backup && <label className="block">ระบบ<Input value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></label>}
+        {!f.backup && <label className="block">ระบบ<Input value={platformLabel(f.target)} onChange={(e) => setF({ ...f, target: e.target.value })} /></label>}
         <label className="block">สภาพแวดล้อมที่กู้คืน<Input required value={f.env} placeholder="เช่น staging-restore-01" onChange={(e) => setF({ ...f, env: e.target.value })} /></label>
         <label className="block">เวลาสมมติเกิดเหตุ<Input type="datetime-local" value={f.incident} onChange={(e) => setF({ ...f, incident: e.target.value })} /></label>
         <label className="block">เริ่มกู้คืน<Input type="datetime-local" required value={f.started} onChange={(e) => setF({ ...f, started: e.target.value })} /></label>

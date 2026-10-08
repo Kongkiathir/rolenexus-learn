@@ -1,8 +1,9 @@
 # RUS-EdX Roadmap
 
 ## Remove external learning-platform name from presentation
-- [ ] Replace Thai/English visible references, metadata, help text and dynamic service labels without changing integrations or permissions.
-- [ ] Check public and authenticated screens and relevant regression tests.
+- [x] Replace Thai/English visible references, metadata, help text and dynamic service labels without changing integrations or permissions.
+- [x] Check public screens and help tabs, inspect authenticated presentation paths, and run relevant regression tests.
+- [ ] Verify authenticated pages in the browser — blocked: no session; requesting user's account could not be matched for sign-in.
 
 ## Complete Thai DOCX user manual
 - [x] Inventory all roles and screens from actual project code; distinguish external blockers and provisional policies.
