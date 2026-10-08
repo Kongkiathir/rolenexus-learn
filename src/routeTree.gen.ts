@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
 import { Route as AuthenticatedCatalogRouteImport } from './routes/_authenticated/catalog'
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -22,6 +23,7 @@ import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedMyGradesRouteImport } from './routes/_authenticated/my-grades'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedAssessCourseIdRouteImport } from './routes/_authenticated/assess.$courseId'
 import { Route as AuthenticatedAssignmentAssignmentIdRouteImport } from './routes/_authenticated/assignment.$assignmentId'
 import { Route as AuthenticatedAttemptAttemptIdRouteImport } from './routes/_authenticated/attempt.$attemptId'
@@ -69,6 +71,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCatalogRoute = AuthenticatedCatalogRouteImport.update({
   id: '/catalog',
   path: '/catalog',
@@ -102,6 +109,11 @@ const AuthenticatedMyGradesRoute = AuthenticatedMyGradesRouteImport.update({
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAssessCourseIdRoute =
@@ -212,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/preview': typeof PreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/catalog': typeof AuthenticatedCatalogRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -219,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/reports': typeof AuthenticatedReportsRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -243,6 +257,7 @@ export interface FileRoutesByTo {
   '/preview': typeof PreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/catalog': typeof AuthenticatedCatalogRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -250,6 +265,7 @@ export interface FileRoutesByTo {
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/reports': typeof AuthenticatedReportsRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -276,6 +292,7 @@ export interface FileRoutesById {
   '/preview': typeof PreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/catalog': typeof AuthenticatedCatalogRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -283,6 +300,7 @@ export interface FileRoutesById {
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/my-grades': typeof AuthenticatedMyGradesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/_authenticated/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/_authenticated/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -309,6 +327,7 @@ export interface FileRouteTypes {
     | '/preview'
     | '/reset-password'
     | '/admin'
+    | '/analytics'
     | '/catalog'
     | '/checkout'
     | '/dashboard'
@@ -316,6 +335,7 @@ export interface FileRouteTypes {
     | '/manage'
     | '/my-grades'
     | '/profile'
+    | '/reports'
     | '/assess/$courseId'
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
@@ -340,6 +360,7 @@ export interface FileRouteTypes {
     | '/preview'
     | '/reset-password'
     | '/admin'
+    | '/analytics'
     | '/catalog'
     | '/checkout'
     | '/dashboard'
@@ -347,6 +368,7 @@ export interface FileRouteTypes {
     | '/manage'
     | '/my-grades'
     | '/profile'
+    | '/reports'
     | '/assess/$courseId'
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
@@ -372,6 +394,7 @@ export interface FileRouteTypes {
     | '/preview'
     | '/reset-password'
     | '/_authenticated/admin'
+    | '/_authenticated/analytics'
     | '/_authenticated/catalog'
     | '/_authenticated/checkout'
     | '/_authenticated/dashboard'
@@ -379,6 +402,7 @@ export interface FileRouteTypes {
     | '/_authenticated/manage'
     | '/_authenticated/my-grades'
     | '/_authenticated/profile'
+    | '/_authenticated/reports'
     | '/_authenticated/assess/$courseId'
     | '/_authenticated/assignment/$assignmentId'
     | '/_authenticated/attempt/$attemptId'
@@ -453,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/analytics': {
+      id: '/_authenticated/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/catalog': {
       id: '/_authenticated/catalog'
       path: '/catalog'
@@ -500,6 +531,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/assess/$courseId': {
@@ -626,6 +664,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
   AuthenticatedCatalogRoute: typeof AuthenticatedCatalogRoute
   AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -633,6 +672,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedMyGradesRoute: typeof AuthenticatedMyGradesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedAssessCourseIdRoute: typeof AuthenticatedAssessCourseIdRoute
   AuthenticatedAssignmentAssignmentIdRoute: typeof AuthenticatedAssignmentAssignmentIdRoute
   AuthenticatedAttemptAttemptIdRoute: typeof AuthenticatedAttemptAttemptIdRoute
@@ -651,6 +691,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
   AuthenticatedCatalogRoute: AuthenticatedCatalogRoute,
   AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
@@ -658,6 +699,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedMyGradesRoute: AuthenticatedMyGradesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedAssessCourseIdRoute: AuthenticatedAssessCourseIdRoute,
   AuthenticatedAssignmentAssignmentIdRoute:
     AuthenticatedAssignmentAssignmentIdRoute,
