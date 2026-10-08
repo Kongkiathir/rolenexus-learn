@@ -75,23 +75,14 @@ export const updateIntegrationStatus = createServerFn({ method: "POST" })
       approvalRecorded: false,
     });
     if (!check.ok) throw new Error(check.error);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: before } = await supabaseAdmin.from("integration_adapters").select("*").eq("key", data.key).single();
     const patch: { status: IntegrationStatus; updated_at: string; notes?: string } = {
       status: data.status,
       updated_at: new Date().toISOString(),
     };
     if (data.notes !== undefined) patch.notes = data.notes;
-    const { error } = await supabaseAdmin.from("integration_adapters").update(patch).eq("key", data.key);
+    // Keep the verified actor JWT: RLS and the audit trigger share this transaction.
+    const { error } = await context.supabase.from("integration_adapters").update(patch).eq("key", data.key);
     if (error) throw new Error("update_failed");
-    await supabaseAdmin.from("audit_logs").insert({
-      actor_id: context.userId,
-      action: "UPDATE",
-      table_name: "integration_adapters",
-      record_id: data.key,
-      old_data: before,
-      new_data: patch,
-    });
     return { ok: true };
   });
 
