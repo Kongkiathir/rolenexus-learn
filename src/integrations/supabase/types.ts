@@ -14,6 +14,413 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_chunks: {
+        Row: {
+          content: string
+          course_id: string
+          created_at: string
+          embedding: string
+          id: string
+          lesson_id: string | null
+          ord: number
+          page: number | null
+          source_id: string
+        }
+        Insert: {
+          content: string
+          course_id: string
+          created_at?: string
+          embedding: string
+          id?: string
+          lesson_id?: string | null
+          ord: number
+          page?: number | null
+          source_id: string
+        }
+        Update: {
+          content?: string
+          course_id?: string
+          created_at?: string
+          embedding?: string
+          id?: string
+          lesson_id?: string | null
+          ord?: number
+          page?: number | null
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_chunks_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_chunks_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_chunks_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "ai_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_conversations: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          last_at: string
+          mode: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          last_at?: string
+          mode: string
+          title?: string
+          user_id: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          last_at?: string
+          mode?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_conversations_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_course_settings: {
+        Row: {
+          course_id: string
+          enabled: boolean
+          min_similarity: number
+          monthly_token_budget: number
+          price_in_per_m: number | null
+          price_out_per_m: number | null
+          retention_days: number
+          updated_at: string
+          updated_by: string | null
+          user_hourly_limit: number
+        }
+        Insert: {
+          course_id: string
+          enabled?: boolean
+          min_similarity?: number
+          monthly_token_budget?: number
+          price_in_per_m?: number | null
+          price_out_per_m?: number | null
+          retention_days?: number
+          updated_at?: string
+          updated_by?: string | null
+          user_hourly_limit?: number
+        }
+        Update: {
+          course_id?: string
+          enabled?: boolean
+          min_similarity?: number
+          monthly_token_budget?: number
+          price_in_per_m?: number | null
+          price_out_per_m?: number | null
+          retention_days?: number
+          updated_at?: string
+          updated_by?: string | null
+          user_hourly_limit?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_course_settings_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: true
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_drafts: {
+        Row: {
+          citations: Json
+          course_id: string
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          kind: string
+          note: string | null
+          payload: Json
+          published_ref: string | null
+          status: string
+          topic: string
+        }
+        Insert: {
+          citations?: Json
+          course_id: string
+          created_at?: string
+          created_by: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          kind: string
+          note?: string | null
+          payload: Json
+          published_ref?: string | null
+          status?: string
+          topic: string
+        }
+        Update: {
+          citations?: Json
+          course_id?: string
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          kind?: string
+          note?: string | null
+          payload?: Json
+          published_ref?: string | null
+          status?: string
+          topic?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_drafts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_faq_reports: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string
+          data: Json
+          id: string
+          period_days: number
+          sample_size: number
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by: string
+          data: Json
+          id?: string
+          period_days: number
+          sample_size: number
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string
+          data?: Json
+          id?: string
+          period_days?: number
+          sample_size?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_faq_reports_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_messages: {
+        Row: {
+          citations: Json
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          refusal_reason: string | null
+          refused: boolean
+          role: string
+          tokens_in: number
+          tokens_out: number
+        }
+        Insert: {
+          citations?: Json
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          refusal_reason?: string | null
+          refused?: boolean
+          role: string
+          tokens_in?: number
+          tokens_out?: number
+        }
+        Update: {
+          citations?: Json
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          refusal_reason?: string | null
+          refused?: boolean
+          role?: string
+          tokens_in?: number
+          tokens_out?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "ai_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_sources: {
+        Row: {
+          approved_at: string
+          approved_by: string | null
+          asset_id: string | null
+          body: string | null
+          chunk_count: number
+          course_id: string
+          created_at: string
+          error: string | null
+          id: string
+          ingested_at: string | null
+          is_demo: boolean
+          kind: string
+          lesson_id: string | null
+          page_count: number | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string
+          approved_by?: string | null
+          asset_id?: string | null
+          body?: string | null
+          chunk_count?: number
+          course_id: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          ingested_at?: string | null
+          is_demo?: boolean
+          kind: string
+          lesson_id?: string | null
+          page_count?: number | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string | null
+          asset_id?: string | null
+          body?: string | null
+          chunk_count?: number
+          course_id?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          ingested_at?: string | null
+          is_demo?: boolean
+          kind?: string
+          lesson_id?: string | null
+          page_count?: number | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_sources_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_sources_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_sources_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_usage: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          kind: string
+          model: string
+          tokens_in: number
+          tokens_out: number
+          user_id: string | null
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          model: string
+          tokens_in?: number
+          tokens_out?: number
+          user_id?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          model?: string
+          tokens_in?: number
+          tokens_out?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       announcements: {
         Row: {
           audience: string
@@ -4260,6 +4667,34 @@ export type Database = {
         Args: { _at: string; _uid: string }
         Returns: string
       }
+      ai_course_questions: {
+        Args: { _course: string; _days: number }
+        Returns: {
+          content: string
+          created_at: string
+          refused: boolean
+        }[]
+      }
+      ai_decide_draft: {
+        Args: { _approve: boolean; _draft: string; _note: string }
+        Returns: string
+      }
+      ai_gate: { Args: { _course: string }; Returns: Json }
+      ai_match: {
+        Args: { _course: string; _embedding: string; _k?: number }
+        Returns: {
+          chunk_id: string
+          content: string
+          lesson_id: string
+          lesson_title: string
+          page: number
+          similarity: number
+          source_id: string
+          source_title: string
+        }[]
+      }
+      ai_purge_expired: { Args: never; Returns: number }
+      ai_usage_summary: { Args: { _course: string }; Returns: Json }
       announcement_recipients: { Args: { _a: string }; Returns: string[] }
       assignment_course: { Args: { _a: string }; Returns: string }
       attempt_state: { Args: { _attempt: string }; Returns: Json }
