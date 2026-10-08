@@ -7,6 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { useI18n } from "@/lib/i18n";
 import { NotificationBell } from "@/components/request-ui";
+import { SyncStatus } from "@/components/offline/SyncStatus";
+import { clearUserData } from "@/lib/offline/store";
 
 export function AppHeader() {
   const { t, locale, setLocale } = useI18n();
@@ -18,6 +20,9 @@ export function AppHeader() {
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
+    // delete this account's offline lessons, media and queue from the device
+    const uid = (await supabase.auth.getSession()).data.session?.user.id;
+    if (uid) await clearUserData(uid).catch(() => undefined);
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
@@ -50,28 +55,29 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4">
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-primary">
           <GraduationCap className="h-6 w-6 text-accent" /> RUS-EdX
         </Link>
-        <nav className="hidden items-center gap-6 text-sm md:flex">{links}</nav>
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setLocale(locale === "th" ? "en" : "th")} aria-label={t("language")}>
             {locale === "th" ? "EN" : "ไทย"}
           </Button>
+          {account && <SyncStatus />}
           {account && <NotificationBell />}
           {account ? (
             <Button variant="outline" size="sm" onClick={signOut} className="hidden sm:inline-flex">{t("sign_out")}</Button>
           ) : (
             <Button asChild size="sm"><Link to="/auth">{t("sign_in")}</Link></Button>
           )}
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="menu">
+          <Button variant="ghost" size="icon" className="2xl:hidden" onClick={() => setOpen((o) => !o)} aria-label="menu">
             <Menu className="h-5 w-5" />
           </Button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-3 border-t px-4 py-3 text-sm md:hidden" onClick={() => setOpen(false)}>
+        <nav className="grid grid-cols-1 gap-3 border-t px-4 py-3 text-sm sm:grid-cols-3 2xl:hidden" onClick={() => setOpen(false)}>
           {links}
           {account && <button className="text-left text-destructive" onClick={signOut}>{t("sign_out")}</button>}
         </nav>

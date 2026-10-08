@@ -308,6 +308,11 @@ const errorMap: Record<string, { th: string; en: string }> = {
   scope_mismatch: { th: "รายวิชา/ชุดวิชาไม่อยู่ในคณะที่เลือก", en: "Course/program not in this faculty" },
   micro_module_needs_badge: { th: "Micro Module ต้องใช้ประเภท Badge", en: "Micro modules use badges" },
   invalid_signers: { th: "ข้อมูลผู้ลงนามไม่ครบหรือไม่ถูกต้อง (ชื่อและตำแหน่ง, สูงสุด 3 คน)", en: "Invalid signers" },
+  offline_not_allowed: { th: "ผู้สอนไม่ได้อนุญาตให้เก็บบทเรียนนี้ไว้ในเครื่อง", en: "Offline copies not allowed" },
+  offline_not_supported: { th: "บทเรียนประเภทนี้เก็บออฟไลน์ไม่ได้", en: "This lesson type can't be saved offline" },
+  offline_media_unavailable: { th: "สื่อของบทเรียนนี้ยังไม่พร้อมให้ดาวน์โหลด", en: "Media not available for download" },
+  offline_too_large: { th: "ไฟล์ใหญ่เกิน 300MB เก็บออฟไลน์ไม่ได้", en: "File too large (>300MB)" },
+  offline_no_space: { th: "พื้นที่ในเครื่องไม่พอ", en: "Not enough device storage" },
   protected_fields: { th: "ไม่สามารถแก้ไขข้อมูลส่วนนี้โดยตรง", en: "These fields can't be edited directly" },
 };
 

@@ -15,6 +15,7 @@ import { fmtBangkok } from "@/lib/run-rules";
 import { LOCK_LABEL, MEDIA_STATUS_LABEL } from "@/lib/content-rules";
 import { recordXapi } from "@/lib/content.functions";
 import { TRACKING, useLearningTracker } from "@/lib/learning-tracker";
+import { OfflineSave } from "@/components/offline/OfflineSave";
 
 export const Route = createFileRoute("/_authenticated/learn/$lessonId")({
   head: () => ({
@@ -95,6 +96,7 @@ function LearnPage() {
         {l.block_id && <span className="font-mono text-xs">{l.block_id}</span>}
       </div>
       <h1 className="font-display text-2xl font-bold text-primary">{th ? l.title_th : l.title_en || l.title_th}</h1>
+      <OfflineSave lessonId={l.id} courseId={c.id} kind={l.kind} allowOffline={!!l.allow_offline} uid={q.data!.uid} onChanged={() => q.refetch()} />
       {l.status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง (เห็นเฉพาะผู้สอน)" : "Draft (staff only)"}</Badge>}
 
       {l.kind === "video" && (
