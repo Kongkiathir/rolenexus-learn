@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/requests/$requestId")({
   head: () => ({
     meta: [
       { title: "รายละเอียดคำขอเปิดรายวิชา — RUS-EdX" },
-      { name: "description", content: "แบบฟอร์ม การพิจารณา timeline และสถานะการสร้างรายวิชาบน Open edX" },
+      { name: "description", content: "แบบฟอร์ม การพิจารณา timeline และสถานะการเตรียมรายวิชา" },
       { property: "og:title", content: "รายละเอียดคำขอเปิดรายวิชา — RUS-EdX" },
       { property: "og:description", content: "ติดตามคำขอเปิดรายวิชา" },
       { property: "og:type", content: "website" },
@@ -136,7 +136,7 @@ function RequestDetail() {
 
   const retry = useMutation({
     mutationFn: async (jobId: string) => provision({ data: { jobId } }),
-    onSuccess: (r) => { r.status === "succeeded" ? toast.success("Open edX ✓") : toast.error(r.error); refresh(); },
+    onSuccess: (r) => { r.status === "succeeded" ? toast.success(th ? "เตรียมรายวิชาสำเร็จ ✓" : "Course prepared ✓") : toast.error(friendlyError(r.error, locale)); refresh(); },
     onError: (e) => toast.error(friendlyError(e, locale)),
   });
 
@@ -243,7 +243,7 @@ function RequestDetail() {
             </section>
           )}
           <section className="space-y-2 rounded-lg border bg-card p-4">
-            <h2 className="font-semibold">{th ? "การสร้างรายวิชาบน Open edX" : "Open edX provisioning"}</h2>
+            <h2 className="font-semibold">{th ? "การเตรียมรายวิชา" : "Course preparation"}</h2>
             {!job ? (
               <p className="text-sm text-muted-foreground">{th ? "จะสร้างงานหลังได้รับอนุมัติขั้นสุดท้าย" : "Created after final approval"}</p>
             ) : (
@@ -254,7 +254,7 @@ function RequestDetail() {
                     ? (th ? `สร้างสำเร็จ (${job.external_id}) รอบสอนถูกสร้างเป็นฉบับร่าง` : `Created (${job.external_id}); run created as draft`)
                     : (th ? "รายวิชายังไม่พร้อมเรียน" : "Course is not ready yet")}
                 </p>
-                {job.last_error && <p className="break-words text-xs text-destructive">{job.last_error}</p>}
+                {job.last_error && <p className="break-words text-xs text-destructive">{friendlyError(job.last_error, locale)}</p>}
                 <p className="text-xs text-muted-foreground">{th ? "จำนวนครั้งที่พยายาม: " : "Attempts: "}{job.attempts}</p>
                 {account.isAdmin && (job.status === "provisioning_failed" || job.status === "pending") && (
                   <Button size="sm" variant="outline" disabled={retry.isPending} onClick={() => retry.mutate(job.id)}><RefreshCw className="mr-1 h-4 w-4" />{th ? "ลองใหม่" : "Retry"}</Button>
@@ -283,7 +283,7 @@ function RequestDetail() {
                     <span className="text-xs text-muted-foreground">{new Date(e.created_at).toLocaleString(th ? "th-TH" : "en-GB")}</span>
                     {e.actor_id === account.user.id && <Badge variant="outline">{th ? "คุณ" : "You"}</Badge>}
                   </div>
-                  {e.comment && <p className="mt-1 whitespace-pre-wrap rounded bg-muted p-2 text-sm">{e.comment}</p>}
+                  {e.comment && <p className="mt-1 whitespace-pre-wrap rounded bg-muted p-2 text-sm">{friendlyError(e.comment, locale)}</p>}
                   {changes.length > 0 && (
                     <div className="mt-2 overflow-x-auto">
                       <p className="text-xs font-medium">{th ? `เปลี่ยนแปลงจากฉบับที่ ${rev!.revision - 1}` : `Changes since revision ${rev!.revision - 1}`}</p>

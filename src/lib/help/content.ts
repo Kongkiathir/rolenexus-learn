@@ -24,7 +24,7 @@ export const HELP: Record<HelpRole, RoleHelp> = {
       ] },
       { title: l("คำขอเปิดรายวิชา", "Course requests"), body: [
         l("ลำดับ: ร่าง → ส่ง → คณะพิจารณา → ส่วนกลางพิจารณา → อนุมัติ", "Flow: Draft → Submitted → Faculty review → Central review → Approved"),
-        l("เมื่ออนุมัติ ระบบสร้างงานสร้างวิชาใน Open edX วิชาจะขึ้นแคตตาล็อกเมื่อสร้างสำเร็จจริงเท่านั้น", "Approval creates an Open edX provisioning job; the course appears in the catalog only after it really succeeds"),
+        l("เมื่ออนุมัติ ระบบสร้างงานเตรียมรายวิชา วิชาจะขึ้นแคตตาล็อกเมื่อเตรียมสำเร็จจริงเท่านั้น", "Approval creates a course preparation job; the course appears in the catalog only after it really succeeds"),
         l("ประวัติคำขอเก็บ 5 ปีและลบไม่ได้", "Request history is retained for 5 years and cannot be deleted"),
       ] },
       { title: l("การเงิน", "Finance"), body: [
@@ -41,7 +41,7 @@ export const HELP: Record<HelpRole, RoleHelp> = {
       ] },
     ],
     faq: [
-      { q: l("ทำไมวิชาที่อนุมัติแล้วไม่ขึ้นแคตตาล็อก", "Why is an approved course missing from the catalog?"), a: l("งานสร้างวิชาใน Open edX ยังไม่สำเร็จ ดูสถานะและกดลองใหม่ในหน้าคำขอ", "Open edX provisioning has not succeeded yet; check status and retry on the request page") },
+      { q: l("ทำไมวิชาที่อนุมัติแล้วไม่ขึ้นแคตตาล็อก", "Why is an approved course missing from the catalog?"), a: l("งานเตรียมรายวิชายังไม่สำเร็จ ดูสถานะและกดลองใหม่ในหน้าคำขอ", "Course preparation has not succeeded yet; check status and retry on the request page") },
       { q: l("ทำไมอีเมลแจ้งเตือนเป็น 'skipped'", "Why are emails marked 'skipped'?"), a: l("ยังไม่ได้เชื่อมผู้ให้บริการอีเมล ระบบจึงไม่อ้างว่าส่งแล้ว", "No email provider is connected yet, so the system does not claim delivery") },
       { q: l("ทำไม Ops แสดง 'ไม่ทราบ'", "Why does Ops show 'unknown'?"), a: l("ยังไม่มี agent บนแม่ข่ายส่งข้อมูล หรือข้อมูลเก่ากว่า 15 นาที", "No server agent is reporting, or data is older than 15 minutes") },
     ],
@@ -58,7 +58,7 @@ export const HELP: Record<HelpRole, RoleHelp> = {
     manual: [
       { title: l("เนื้อหา", "Content"), body: [
         l("บทเรียนมีสถานะ ร่าง/เผยแพร่ ตั้งเวลาเปิดและบทเรียนก่อนหน้าได้", "Lessons are Draft/Published with release time and prerequisites"),
-        l("ถ้าวิชาใช้ Open edX Studio เป็นต้นทาง ให้แก้โครงสร้างใน Studio แล้ว sync", "If Studio owns the course, edit structure there and sync"),
+        l("ถ้าวิชาใช้ระบบจัดการเนื้อหาเป็นต้นทาง ให้แก้โครงสร้างที่ต้นทางแล้วซิงก์", "If an external content system owns the course, edit structure there and sync"),
         l("เลือกได้ว่าบทเรียนใดอนุญาตให้เก็บไว้เรียนออฟไลน์", "Choose which lessons may be saved for offline study"),
       ] },
       { title: l("การสอบ", "Exams"), body: [
@@ -71,7 +71,7 @@ export const HELP: Record<HelpRole, RoleHelp> = {
       ] },
     ],
     faq: [
-      { q: l("ทำไมแก้บทเรียนไม่ได้", "Why can't I edit a lesson?"), a: l("วิชานี้ใช้ Studio เป็นต้นทาง หรือคุณไม่ได้รับสิทธิ์สอนวิชานี้", "Studio owns this course, or you are not assigned to teach it") },
+      { q: l("ทำไมแก้บทเรียนไม่ได้", "Why can't I edit a lesson?"), a: l("วิชานี้ใช้ระบบจัดการเนื้อหาเป็นต้นทาง หรือคุณไม่ได้รับสิทธิ์สอนวิชานี้", "An external content system owns this course, or you are not assigned to teach it") },
       { q: l("AI ตอบว่า 'ไม่มีข้อมูล'", "The AI says it has no information"), a: l("AI ตอบเฉพาะจากเอกสารที่อนุมัติ ตรวจว่าเอกสารประมวลผลเสร็จแล้ว", "It only answers from approved sources; check ingestion finished") },
     ],
   },
@@ -126,14 +126,14 @@ export const TECH: Section[] = [
   { title: l("สถาปัตยกรรม", "Architecture"), body: [
     l("Portal: TanStack Start (React 19, SSR) บน Edge Worker; Backend: Lovable Cloud (Postgres + Auth + Storage)", "Portal: TanStack Start (React 19, SSR) on an edge worker; backend: Lovable Cloud (Postgres, Auth, Storage)"),
     l("การอนุญาตทั้งหมดใช้ Row Level Security และฟังก์ชัน SECURITY DEFINER ในฐานข้อมูล การซ่อนปุ่มเป็นเพียงความสะดวก", "All authorization is Row Level Security plus SECURITY DEFINER functions; hidden buttons are cosmetic"),
-    l("Open edX: Studio เป็นต้นทางโครงสร้าง ซิงก์ทางเดียวเข้าพอร์ทัล การสร้างวิชาผ่าน provisioning jobs", "Open edX: Studio owns structure, one-way sync; course creation via provisioning jobs"),
-    l("Integration adapters: Open edX, ทะเบียน, Payment, Email, LINE, AI แต่ละตัวมีสถานะ DEMO/SANDBOX/CONNECTED/VERIFIED", "Adapters: Open edX, registrar, payment, email, LINE, AI, each DEMO/SANDBOX/CONNECTED/VERIFIED"),
+    l("เนื้อหาจากระบบต้นทางซิงก์ทางเดียวเข้าพอร์ทัล การเตรียมรายวิชาผ่านงานที่ติดตามสถานะได้", "External course content syncs one-way into the portal; course preparation uses tracked jobs"),
+    l("Integration adapters: ระบบการเรียนรู้, ทะเบียน, Payment, Email, LINE, AI แต่ละตัวมีสถานะ DEMO/SANDBOX/CONNECTED/VERIFIED", "Adapters: learning platform, registrar, payment, email, LINE, AI, each DEMO/SANDBOX/CONNECTED/VERIFIED"),
     l("AI รายวิชาเป็น RAG (ค้นเนื้อหาแยกตามวิชา) ไม่ใช่ Fine-tuning", "Course AI is RAG (per-course retrieval), not fine-tuning"),
     l("PWA: service worker แคชเฉพาะหน้าสาธารณะ บทเรียนออฟไลน์เก็บใน IndexedDB แยกตามบัญชี", "PWA: the service worker caches public shell only; offline lessons live in per-account IndexedDB"),
   ] },
   { title: l("Runbook", "Runbook"), body: [
     l("Webhook ชำระเงินล้มเหลว: ตรวจ payment_webhook_events ยอดผิด/ซ้ำจะเข้า suspense ห้ามแก้สถานะคำสั่งซื้อด้วยมือ", "Payment webhook failures: check payment_webhook_events; mismatches go to suspense — never hand-edit order status"),
-    l("Provisioning ล้มเหลว: ดู error ในหน้าคำขอ แก้ credentials ของ Open edX แล้วกด Retry", "Provisioning failed: read the error on the request page, fix Open edX credentials, press Retry"),
+    l("เตรียมรายวิชาล้มเหลว: ดูข้อผิดพลาดในหน้าคำขอ แก้ข้อมูลการเชื่อมต่อแล้วกดลองใหม่", "Course preparation failed: read the error on the request page, fix connection credentials, press Retry"),
     l("แม่ข่ายไม่ส่งข้อมูล: ตรวจ rusedx-agent.sh (systemd timer) และ token ในแท็บ Agent ของ Ops", "Agent silent: check rusedx-agent.sh (systemd timer) and the token in Ops → Agent"),
     l("กู้คืนข้อมูล: ทำตามขั้นตอนของผู้ให้บริการ จากนั้นบันทึก Restore drill พร้อมหลักฐานเพื่อวัด RTO/RPO", "Restore: follow the provider procedure, then log a restore drill with evidence to measure RTO/RPO"),
     l("Load test: รัน k6-rusedx.js บนเครื่องภายนอก แล้วอัปโหลด summary JSON ในแท็บ Load test", "Load test: run k6-rusedx.js externally, then upload the summary JSON in Ops → Load test"),
@@ -144,7 +144,7 @@ export const TECH: Section[] = [
 export const WALKTHROUGH: { step: L; where: string }[] = [
   { step: l("สมัครสมาชิกและยืนยันอีเมล", "Sign up and verify email"), where: "/auth" },
   { step: l("ผู้สอนยื่นคำขอเปิดรายวิชา (กรณีส่งคืน: แก้ไขแล้วส่งใหม่)", "Instructor submits a course request (returned case: revise and resubmit)"), where: "/requests" },
-  { step: l("คณะและส่วนกลางอนุมัติ → สร้างวิชาใน Open edX", "Faculty and central approve → Open edX provisioning"), where: "/requests" },
+  { step: l("คณะและส่วนกลางอนุมัติ → เตรียมรายวิชา", "Faculty and central approve → course preparation"), where: "/requests" },
   { step: l("เปิดรอบเรียนและรับสมัคร (ราคา โควตา)", "Open the run for enrolment (price, quota)"), where: "/manage" },
   { step: l("ผู้เรียนชำระเงิน (ที่นั่งเต็ม → Waiting List)", "Learner pays (full → waiting list)"), where: "/catalog" },
   { step: l("ยืนยันการลงทะเบียน (ถอน → คิวถัดไปได้ที่นั่ง, ขอคืนเงิน)", "Enrolment confirmed (withdraw → next in queue promoted; refund)"), where: "/orders" },
