@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/workspace/$courseId")({
   head: () => ({
     meta: [
       { title: "Course Workspace — RUS-EdX" },
-      { name: "description", content: "จัดโครงสร้างบทเรียน สื่อ วิดีโอ PDF SCORM สอนสด และการเชื่อม Open edX Studio" },
+      { name: "description", content: "จัดโครงสร้างบทเรียน สื่อ วิดีโอ PDF SCORM สอนสด และการเชื่อมระบบจัดการเนื้อหา" },
       { property: "og:title", content: "Course Workspace — RUS-EdX" },
       { property: "og:description", content: "พื้นที่จัดการเนื้อหารายวิชาสำหรับผู้สอน" },
       { property: "og:type", content: "website" },
@@ -61,9 +61,9 @@ function WorkspacePage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:text-brand-ink">{c.code}</Link>
           <h1 className="font-display text-2xl font-bold text-brand-ink">Course Workspace · {th ? c.title_th : c.title_en}</h1></div>
-        <div className="flex items-center gap-2 text-sm">{studio ? <Badge>Open edX Studio</Badge> : <><DemoBadge /> Demo Content Adapter</>}</div>
+        <div className="flex items-center gap-2 text-sm">{studio ? <Badge>{th ? "ระบบจัดการเนื้อหา" : "Content system"}</Badge> : <><DemoBadge /> Demo Content Adapter</>}</div>
       </div>
-      {studio && <p className="rounded-md border bg-muted p-3 text-sm">{th ? "โครงสร้างและเนื้อหาเป็นของ Open edX Studio (sync ทางเดียว Studio → พอร์ทัล) แก้ไขที่ Studio แล้วกดซิงก์ใหม่ พอร์ทัลเก็บเฉพาะข้อมูลของผู้เรียน (โน้ต bookmark annotation ความก้าวหน้า)" : "Structure and content are owned by Open edX Studio (one-way Studio → portal). Edit in Studio and re-sync; the portal owns only learner data."}</p>}
+      {studio && <p className="rounded-md border bg-muted p-3 text-sm">{th ? "โครงสร้างและเนื้อหาเป็นของระบบต้นทาง (ซิงก์ทางเดียวเข้าพอร์ทัล) แก้ไขที่ต้นทางแล้วกดซิงก์ใหม่ พอร์ทัลเก็บเฉพาะข้อมูลของผู้เรียน (โน้ต bookmark annotation ความก้าวหน้า)" : "Structure and content are owned by the source system (one-way sync into the portal). Edit at the source and re-sync; the portal owns only learner data."}</p>}
       <Tabs defaultValue="structure">
         <TabsList className="flex h-auto flex-wrap">
           <TabsTrigger value="structure">{th ? "โครงสร้างบทเรียน" : "Structure"}</TabsTrigger>
@@ -375,14 +375,14 @@ function SettingsTab({ course, adapters }: { course: { id: string; external_cour
   return (
     <div className="space-y-4">
       <div className="space-y-2 rounded-lg border bg-card p-4">
-        <div className="flex items-center justify-between"><h3 className="font-semibold">Open edX Studio</h3><IntegrationBadge status={adapters?.openedx ? "sandbox" : "demo"} /></div>
+        <div className="flex items-center justify-between"><h3 className="font-semibold">{th ? "ระบบจัดการเนื้อหา" : "Content system"}</h3><IntegrationBadge status={adapters?.openedx ? "sandbox" : "demo"} /></div>
         <Label htmlFor="ek">External course key</Label>
         <div className="flex gap-2"><Input id="ek" className="font-mono" placeholder="course-v1:RUS+CS101+2026_T1" value={key} onChange={(e) => setKey(e.target.value.trim())} /><Button onClick={() => saveKey.mutate()} disabled={saveKey.isPending}>{th ? "บันทึก" : "Save"}</Button></div>
-        <p className="text-xs text-muted-foreground">{th ? "บทและบทเรียนใช้ content block identifier รูปแบบ block-v1:… เมื่อซิงก์จาก Studio และ portal:<uuid> สำหรับเนื้อหา DEMO" : "Chapters/lessons use block-v1:… identifiers when synced from Studio and portal:<uuid> for DEMO content."}</p>
-        <Button variant="outline" disabled={!adapters?.openedx || !course.external_course_key || doSync.isPending} onClick={() => doSync.mutate()}>{th ? "ซิงก์จาก Studio (ทางเดียว)" : "Sync from Studio (one-way)"}</Button>
-        {!adapters?.openedx && <p className="text-xs text-muted-foreground">{th ? "ยังไม่เชื่อม Open edX — ต้องมี LMS URL และ OAuth client (ใช้ Demo Content Adapter ไปก่อน)" : "Open edX not connected — needs LMS URL and OAuth client (Demo Content Adapter in use)."}</p>}
+        <p className="text-xs text-muted-foreground">{th ? "บทและบทเรียนใช้ content block identifier รูปแบบ block-v1:… เมื่อซิงก์จากระบบต้นทาง และ portal:<uuid> สำหรับเนื้อหา DEMO" : "Chapters/lessons use block-v1:… identifiers when synced from the source system and portal:<uuid> for DEMO content."}</p>
+        <Button variant="outline" disabled={!adapters?.openedx || !course.external_course_key || doSync.isPending} onClick={() => doSync.mutate()}>{th ? "ซิงก์จากระบบต้นทาง (ทางเดียว)" : "Sync from source system (one-way)"}</Button>
+        {!adapters?.openedx && <p className="text-xs text-muted-foreground">{th ? "ยังไม่เชื่อมระบบจัดการเนื้อหา — ต้องมี LMS URL และ OAuth client (ใช้ Demo Content Adapter ไปก่อน)" : "Content system not connected — needs LMS URL and OAuth client (Demo Content Adapter in use)."}</p>}
         {course.last_synced_at && <p className="text-xs">{th ? "ซิงก์ล่าสุด" : "Last sync"} {fmtBangkok(course.last_synced_at, locale)}</p>}
-        {course.sync_error && <p className="text-xs text-destructive">{course.sync_error}</p>}
+        {course.sync_error && <p className="text-xs text-destructive">{friendlyError(course.sync_error, locale)}</p>}
       </div>
       <div className="space-y-2 rounded-lg border bg-card p-4">
         <h3 className="font-semibold">{th ? "อายุสิทธิ์เข้าเรียนต่อรอบ (วัน นับจากวันยืนยันลงทะเบียน)" : "Access duration per run (days from confirmation)"}</h3>

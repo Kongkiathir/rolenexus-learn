@@ -15,6 +15,7 @@ import { DemoBadge, EmptyState, ErrorState, IntegrationBadge, LoadingState } fro
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { friendlyError, useI18n } from "@/lib/i18n";
+import { platformLabel } from "@/lib/presentation-labels";
 import { listIntegrations, setAccountStatus, updateIntegrationStatus } from "@/lib/admin.functions";
 import { guestSettingsSchema, reasonSchema, roleAssignSchema, type AccountAction } from "@/lib/validation";
 import type { IntegrationStatus } from "@/lib/integrations";
@@ -335,9 +336,9 @@ function IntegrationsTab() {
       {q.data?.map((a) => (
         <div key={a.key} className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2"><span className="font-medium">{pick(a.name_th, a.name_en)}</span><IntegrationBadge status={a.effective} /></div>
-            <p className="text-xs text-muted-foreground">{a.notes}</p>
-            <p className="text-xs text-muted-foreground">credentials: {a.secretsPresent ? "✓" : "✗"} ({a.requiredSecrets.join(", ")}){a.requiresApproval ? (locale === "th" ? " · ต้องได้รับอนุมัติ" : " · approval required") : ""}</p>
+            <div className="flex items-center gap-2"><span className="font-medium">{platformLabel(pick(a.name_th, a.name_en), locale)}</span><IntegrationBadge status={a.effective} /></div>
+            <p className="text-xs text-muted-foreground">{platformLabel(a.notes ?? "", locale)}</p>
+            <p className="text-xs text-muted-foreground">credentials: {a.secretsPresent ? "✓" : "✗"} ({a.key === "openedx" ? (locale === "th" ? "ข้อมูลการเชื่อมต่อระบบการเรียนรู้" : "Learning platform connection settings") : a.requiredSecrets.join(", ")}){a.requiresApproval ? (locale === "th" ? " · ต้องได้รับอนุมัติ" : " · approval required") : ""}</p>
           </div>
           <select className="h-9 rounded-md border bg-background px-3 text-sm" value={a.status} disabled={upd.isPending} onChange={(e) => upd.mutate({ key: a.key, status: e.target.value as IntegrationStatus })}>
             {["demo", "sandbox", "connected", "verified"].map((s) => <option key={s} value={s}>{s.toUpperCase()}</option>)}
@@ -373,7 +374,7 @@ function AuditTab() {
               <td className="p-2">{r.action}</td>
               <td className="p-2">{r.table_name}</td>
               <td className="max-w-32 truncate p-2 font-mono text-xs">{r.record_id}</td>
-              <td className="p-2">{r.reason}</td>
+              <td className="p-2">{platformLabel(r.reason ?? "", locale)}</td>
               <td className="max-w-24 truncate p-2 font-mono text-xs">{r.actor_id ?? "system"}</td>
             </tr>
           ))}
