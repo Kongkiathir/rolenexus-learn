@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## Complete Thai DOCX user manual
+- [x] Inventory all roles and screens from actual project code; distinguish external blockers and provisional policies.
+- [x] Generate branded, detailed Word manual with procedures, permissions, troubleshooting and technical appendices.
+- [x] Render and inspect all 59 pages; validate DOCX and deliver `RUS-EdX_User_Manual_All_Roles_v1.docx` in Files.
+
 ## Remaining-page WCAG AA role audit
 - [x] Check previously unaudited content pages and populated detail states with isolated Admin, Instructor, Learner and Observer accounts (235 axe-core runs, including public states).
 - [x] Check for reproduced contrast failures (zero failing/incomplete nodes; no additional color changes needed).
