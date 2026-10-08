@@ -302,6 +302,13 @@
       "when": 1791461084404,
       "tag": "0042_test_account_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1791461206897,
+      "tag": "0043_capture_test_auth_sessions",
+      "breakpoints": true
     }
   ]
 }
