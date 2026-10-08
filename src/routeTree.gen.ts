@@ -29,6 +29,7 @@ import { Route as AuthenticatedProgramsProgramIdRouteImport } from './routes/_au
 import { Route as AuthenticatedReceiptsReceiptIdRouteImport } from './routes/_authenticated/receipts.$receiptId'
 import { Route as AuthenticatedRequestsIndexRouteImport } from './routes/_authenticated/requests.index'
 import { Route as AuthenticatedRequestsRequestIdRouteImport } from './routes/_authenticated/requests.$requestId'
+import { Route as AuthenticatedWorkspaceCourseIdRouteImport } from './routes/_authenticated/workspace.$courseId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicPaymentsOrdersGatewayRouteImport } from './routes/api/public/payments/orders/$gateway'
 import { Route as ApiPublicScormTokenSplatRouteImport } from './routes/api/public/scorm/$token/$'
@@ -140,6 +141,12 @@ const AuthenticatedRequestsRequestIdRoute =
     path: '/requests/$requestId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedWorkspaceCourseIdRoute =
+  AuthenticatedWorkspaceCourseIdRouteImport.update({
+    id: '/workspace/$courseId',
+    path: '/workspace/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -177,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
   '/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -201,6 +209,7 @@ export interface FileRoutesByTo {
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
   '/requests': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -227,6 +236,7 @@ export interface FileRoutesById {
   '/_authenticated/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/_authenticated/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/_authenticated/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/_authenticated/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
   '/_authenticated/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/programs/$programId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
+    | '/workspace/$courseId'
     | '/orders/'
     | '/requests/'
     | '/api/public/payments/webhook'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/programs/$programId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
+    | '/workspace/$courseId'
     | '/orders'
     | '/requests'
     | '/api/public/payments/webhook'
@@ -302,6 +314,7 @@ export interface FileRouteTypes {
     | '/_authenticated/programs/$programId'
     | '/_authenticated/receipts/$receiptId'
     | '/_authenticated/requests/$requestId'
+    | '/_authenticated/workspace/$courseId'
     | '/_authenticated/orders/'
     | '/_authenticated/requests/'
     | '/api/public/payments/webhook'
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRequestsRequestIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/workspace/$courseId': {
+      id: '/_authenticated/workspace/$courseId'
+      path: '/workspace/$courseId'
+      fullPath: '/workspace/$courseId'
+      preLoaderRoute: typeof AuthenticatedWorkspaceCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -500,6 +520,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProgramsProgramIdRoute: typeof AuthenticatedProgramsProgramIdRoute
   AuthenticatedReceiptsReceiptIdRoute: typeof AuthenticatedReceiptsReceiptIdRoute
   AuthenticatedRequestsRequestIdRoute: typeof AuthenticatedRequestsRequestIdRoute
+  AuthenticatedWorkspaceCourseIdRoute: typeof AuthenticatedWorkspaceCourseIdRoute
   AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
   AuthenticatedRequestsIndexRoute: typeof AuthenticatedRequestsIndexRoute
 }
@@ -518,6 +539,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProgramsProgramIdRoute: AuthenticatedProgramsProgramIdRoute,
   AuthenticatedReceiptsReceiptIdRoute: AuthenticatedReceiptsReceiptIdRoute,
   AuthenticatedRequestsRequestIdRoute: AuthenticatedRequestsRequestIdRoute,
+  AuthenticatedWorkspaceCourseIdRoute: AuthenticatedWorkspaceCourseIdRoute,
   AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
   AuthenticatedRequestsIndexRoute: AuthenticatedRequestsIndexRoute,
 }
