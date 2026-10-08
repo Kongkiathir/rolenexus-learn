@@ -61,7 +61,7 @@ function GradebookPage() {
     refresh: () => qc.invalidateQueries({ queryKey: ["gb", runId] }).then(() => qc.invalidateQueries({ queryKey: ["gbx", runId] })),
   };
   return (
-    <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
+    <div className="mx-auto min-w-0 max-w-6xl space-y-4 px-4 py-8 [overflow-wrap:anywhere]">
       <Link to="/assess/$courseId" params={{ courseId: d.run.course_id }} className="text-sm text-muted-foreground hover:underline">← {course?.code}</Link>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-bold text-brand-ink">{th ? "สมุดคะแนน" : "Gradebook"} · {course?.code} ({d.run.term})</h1>

@@ -118,7 +118,7 @@ export function ComponentsPanel({ ctx }: { ctx: GbCtx }) {
 
 function CutoffInputs({ value, onChange, step, disabled }: { value: Cutoffs; onChange: (c: Cutoffs) => void; step: string; disabled: boolean }) {
   return (
-    <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
       {LETTERS.map((k) => (
         <div key={k}><Label className="text-xs">{k} ≥</Label>
           <Input type="number" step={step} disabled={disabled} value={String(value[k])} onChange={(e) => onChange({ ...value, [k]: e.target.value === "" ? NaN : Number(e.target.value) })} /></div>
