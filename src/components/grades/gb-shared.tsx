@@ -11,7 +11,7 @@ export const GB_STATUS: Record<string, { th: string; en: string; variant: "defau
 };
 
 export function GbStatusBadge({ status, th }: { status: string; th: boolean }) {
-  const s = GB_STATUS[status] ?? GB_STATUS.draft;
+  const s = GB_STATUS[status] ?? GB_STATUS["draft"]!;
   return <Badge variant={s.variant}>{th ? s.th : s.en}</Badge>;
 }
 
@@ -49,7 +49,7 @@ export function WorkflowSteps({ status, th }: { status: string; th: boolean }) {
     <ol className="flex flex-wrap items-center gap-2 text-xs">
       {order.map((s, i) => (
         <li key={s} className={`rounded-full border px-3 py-1 ${i <= idx ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
-          {i + 1}. {th ? GB_STATUS[s].th : GB_STATUS[s].en}
+          {i + 1}. {th ? GB_STATUS[s]!.th : GB_STATUS[s]!.en}
           {s === "draft" && status === "returned" ? (th ? " (ส่งกลับ)" : " (returned)") : ""}
         </li>
       ))}

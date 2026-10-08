@@ -49,7 +49,7 @@ describe("grade rules", () => {
       { email: "c@x.th", component_id: "f", score: "70" },
     ]);
     expect(p.issues.map((i) => [i.row, i.code])).toEqual([[1, "unknown_column"], [3, "invalid_number"], [3, "out_of_range"], [4, "not_enrolled"], [5, "duplicate"], [6, "missing_email"]]);
-    expect(parseScoreSheet([["name"]], comps, []).issues[0].code).toBe("no_header");
+    expect(parseScoreSheet([["name"]], comps, []).issues[0]?.code).toBe("no_header");
   });
   it("registrar CSV has BOM, header and neutralises formula injection", () => {
     const csv = registrarCsv([{ term: "1/2569", course_code: "ENG101", email: "a@x.th", full_name: "=cmd", total: 84, grade: "A", version: 1 }]);

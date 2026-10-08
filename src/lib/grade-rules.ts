@@ -75,7 +75,7 @@ export function parseScoreSheet(sheet: SheetCell[][], components: Component[], e
   const issues: ImportIssue[] = [];
   const rows: ParsedImport["rows"] = [];
   if (!sheet.length) return { rows, issues: [{ row: 0, code: "no_header" }], matched: [] };
-  const header = sheet[0].map((h) => String(h ?? "").trim());
+  const header = (sheet[0] ?? []).map((h) => String(h ?? "").trim());
   const emailCol = header.findIndex((h) => h.toLowerCase() === "email" || h === "อีเมล");
   if (emailCol < 0) return { rows, issues: [{ row: 1, code: "no_header", detail: "email" }], matched: [] };
   const byName = new Map(components.map((c) => [c.name.trim().toLowerCase(), c]));
