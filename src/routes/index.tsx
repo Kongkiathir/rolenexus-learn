@@ -3,6 +3,7 @@ import { ShieldCheck, Users, BookOpen, PlugZap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { BRAND } from "@/lib/brand";
+import socialImage from "@/assets/brand/rus-social.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,7 +13,14 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "RUS-EdX — พอร์ทัลการเรียนรู้ มทร.สุวรรณภูมิ" },
       { property: "og:description", content: "พอร์ทัลการเรียนรู้ออนไลน์ พร้อมสิทธิ์ตามคณะและรายวิชา" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `https://rolenexus-learn.lovable.app${socialImage.url}` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:alt", content: "มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ — RUS-EdX ระบบการเรียนรู้ออนไลน์" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `https://rolenexus-learn.lovable.app${socialImage.url}` },
+      { name: "twitter:image:alt", content: "มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ — RUS-EdX" },
     ],
   }),
   component: Index,

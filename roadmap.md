@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## Social share image and browser icon
+- [ ] Compose a 1200×630 university-branded OG image with unchanged official emblem and Sarabun; wire homepage social metadata and refresh browser icons.
+- [ ] Inspect image clarity, verify delivered metadata/assets in the browser and note publishing requirement.
+
 ## Test-account audit log
 - [x] Persist verified sign-in sessions and label test-account mutations server-side, including tables without existing audit coverage (service-role attribution limits documented in docs/test-account-audit.md).
 - [x] Add admin filters/details; verify real sign-in and data-change readback, unauthorized access and immutability tests (60/60 targeted tests passed; committee-account browser verification passed).
