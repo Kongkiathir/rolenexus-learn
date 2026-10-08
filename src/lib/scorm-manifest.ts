@@ -6,7 +6,7 @@ const attr = (tag: string, name: string) => new RegExp(`${name}\\s*=\\s*["']([^"
 export function parseManifest(xml: string): ScormManifest {
   if (!/<manifest[\s>]/i.test(xml)) throw new Error("invalid_manifest");
   const schemaVersion = /<schemaversion>\s*([^<]+)\s*<\/schemaversion>/i.exec(xml)?.[1]?.trim() ?? "";
-  const version: "1.2" | "2004" = /2004|CAM\s*1\.3/i.test(schemaVersion) || /adlcp_v1p3|imscp_v1p1.*2004/i.test(xml) && !/1\.2/.test(schemaVersion) ? "2004" : "1.2";
+  const version: "1.2" | "2004" = /2004|CAM\s*1\.3/i.test(schemaVersion) || (!schemaVersion && /adlcp_v1p3/i.test(xml)) ? "2004" : "1.2";
   const orgTitle = /<organization[\s\S]*?<title>\s*([^<]+?)\s*<\/title>/i.exec(xml)?.[1];
   const resources = [...xml.matchAll(/<resource\b[^>]*>/gi)].map((m) => m[0]);
   const sco = resources.find((r) => /scormtype\s*=\s*["']sco["']/i.test(r) && attr(r, "href")) ?? resources.find((r) => attr(r, "href"));
