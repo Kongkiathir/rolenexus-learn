@@ -181,7 +181,7 @@ export function RunCatalog() {
                       {my.reason && my.status !== "confirmed" && <span> · {REASON_LABEL[my.reason]?.[locale] ?? my.reason}</span>}
                       {my.status === "pending" && my.reserved_until && (
                         <div className="mt-1">{th ? `กันที่นั่งไว้ถึง ${fmtBangkok(my.reserved_until, locale)} (อีก ${minutesLeft(my.reserved_until)} นาที) · ยอด ฿${Number(my.amount_due).toLocaleString()}` : `Seat held until ${fmtBangkok(my.reserved_until, locale)} (${minutesLeft(my.reserved_until)} min) · ฿${Number(my.amount_due).toLocaleString()}`}
-                          <Button disabled size="sm" className="mt-1 w-full">{th ? "ชำระเงิน (DEMO — ยังไม่เชื่อมระบบ)" : "Pay (DEMO — not connected)"}</Button>
+                          <Button asChild size="sm" className="mt-1 w-full"><Link to="/checkout" search={{ runs: r.id }}>{th ? "ชำระเงิน" : "Pay now"}</Link></Button>
                         </div>
                       )}
                       {active && <Button size="sm" variant="ghost" className="mt-1 h-7 px-2 text-destructive" disabled={withdraw.isPending} onClick={() => withdraw.mutate(r.id)}>{th ? "ถอนการลงทะเบียน" : "Withdraw"}</Button>}
@@ -191,7 +191,11 @@ export function RunCatalog() {
                     {enrolled ? (
                       <Button asChild variant="outline" className="w-full"><Link to="/courses/$courseId" params={{ courseId: r.course_id }}>{th ? "เข้าเรียน" : "Open course"}</Link></Button>
                     ) : ph !== "open" || active ? null : (
-                      <Button className="w-full" disabled={enroll.isPending} onClick={() => enroll.mutate(r.id)}>{r.access === "paid" ? (th ? "ลงทะเบียนและกันที่นั่ง" : "Enroll & hold seat") : (th ? "ลงทะเบียนเรียน" : "Enroll")}</Button>
+                      r.access === "paid" ? (
+                        <Button asChild className="w-full"><Link to="/checkout" search={{ runs: r.id }}>{th ? "ซื้อและลงทะเบียน" : "Buy & enroll"}</Link></Button>
+                      ) : (
+                        <Button className="w-full" disabled={enroll.isPending} onClick={() => enroll.mutate(r.id)}>{th ? "ลงทะเบียนเรียน" : "Enroll"}</Button>
+                      )
                     )}
                   </div>
                 </div>

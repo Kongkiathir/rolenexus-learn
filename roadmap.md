@@ -31,4 +31,8 @@
 - [ ] Reports / dashboards
 - [x] Module 3: course-opening request workflow, provisioning jobs (Open edX credentials pending)
 - [x] Module 4: catalog filters, Coming Soon, interests, enrollment rules, notifications, suspend/cancel, refund jobs (email + payment gateway pending)
+- [x] Module 6: orders, pricing/coupons/bundles, verified-webhook payments, tax-invoice receipts, refunds, ledger, reconciliation, revenue dashboard
+- [ ] Real payment gateway (PromptPay/card) — blocked: university to choose provider + sandbox keys
+- [ ] Receipt email — blocked: email sending not enabled yet (in-app notice works)
+- [ ] Seller tax ID/address on tax invoices — blocked: university to supply real values
 - [x] Module 5: transactional enrollment, waitlist, reservations, late-payment policy, overrides, transfers (payment gateway webhook secret pending)

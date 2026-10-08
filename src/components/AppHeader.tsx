@@ -30,6 +30,10 @@ export function AppHeader() {
         <Link to="/manage" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
       )}
       <Link to="/requests" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
+      <Link to="/orders" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "คำสั่งซื้อ" : "Orders"}</Link>
+      {account.canManage && (
+        <Link to="/finance" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "การเงิน" : "Finance"}</Link>
+      )}
       <Link to="/profile" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("profile")}</Link>
       {account.isAdmin && (
         <Link to="/admin" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("admin")}</Link>

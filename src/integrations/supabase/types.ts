@@ -68,6 +68,108 @@ export type Database = {
         }
         Relationships: []
       }
+      bundle_rules: {
+        Row: {
+          created_at: string
+          discount_pct: number
+          id: string
+          is_active: boolean
+          is_demo: boolean
+          min_items: number
+          name_en: string
+          name_th: string
+        }
+        Insert: {
+          created_at?: string
+          discount_pct: number
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          min_items: number
+          name_en?: string
+          name_th: string
+        }
+        Update: {
+          created_at?: string
+          discount_pct?: number
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          min_items?: number
+          name_en?: string
+          name_th?: string
+        }
+        Relationships: []
+      }
+      coupons: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          faculty_id: string | null
+          id: string
+          is_active: boolean
+          is_demo: boolean
+          kind: string
+          max_uses: number | null
+          min_subtotal: number
+          per_user_limit: number
+          run_id: string | null
+          valid_from: string | null
+          valid_until: string | null
+          value: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id?: string | null
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          kind: string
+          max_uses?: number | null
+          min_subtotal?: number
+          per_user_limit?: number
+          run_id?: string | null
+          valid_from?: string | null
+          valid_until?: string | null
+          value: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id?: string | null
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          kind?: string
+          max_uses?: number | null
+          min_subtotal?: number
+          per_user_limit?: number
+          run_id?: string | null
+          valid_from?: string | null
+          valid_until?: string | null
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupons_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupons_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_prerequisites: {
         Row: {
           course_id: string
@@ -692,6 +794,119 @@ export type Database = {
           },
         ]
       }
+      ledger_entries: {
+        Row: {
+          account: string
+          channel: string | null
+          course_id: string | null
+          credit: number
+          debit: number
+          entry_group: string
+          entry_type: string
+          faculty_id: string | null
+          gateway: string | null
+          id: number
+          is_demo: boolean
+          memo: string | null
+          occurred_at: string
+          order_id: string | null
+          order_item_id: string | null
+          payment_id: string | null
+          refund_job_id: string | null
+          run_id: string | null
+        }
+        Insert: {
+          account: string
+          channel?: string | null
+          course_id?: string | null
+          credit?: number
+          debit?: number
+          entry_group: string
+          entry_type: string
+          faculty_id?: string | null
+          gateway?: string | null
+          id?: number
+          is_demo?: boolean
+          memo?: string | null
+          occurred_at?: string
+          order_id?: string | null
+          order_item_id?: string | null
+          payment_id?: string | null
+          refund_job_id?: string | null
+          run_id?: string | null
+        }
+        Update: {
+          account?: string
+          channel?: string | null
+          course_id?: string | null
+          credit?: number
+          debit?: number
+          entry_group?: string
+          entry_type?: string
+          faculty_id?: string | null
+          gateway?: string | null
+          id?: number
+          is_demo?: boolean
+          memo?: string | null
+          occurred_at?: string
+          order_id?: string | null
+          order_item_id?: string | null
+          payment_id?: string | null
+          refund_job_id?: string | null
+          run_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_entries_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_refund_job_id_fkey"
+            columns: ["refund_job_id"]
+            isOneToOne: false
+            referencedRelation: "refund_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_views: {
         Row: {
           id: string
@@ -875,6 +1090,193 @@ export type Database = {
           },
         ]
       }
+      order_items: {
+        Row: {
+          bundle_discount: number
+          coupon_discount: number
+          course_id: string
+          created_at: string
+          enrollment_id: string
+          faculty_id: string
+          id: string
+          net_amount: number
+          order_id: string
+          outcome: string | null
+          refunded_amount: number
+          reservation_id: string
+          run_id: string
+          unit_price: number
+          vat_amount: number
+        }
+        Insert: {
+          bundle_discount?: number
+          coupon_discount?: number
+          course_id: string
+          created_at?: string
+          enrollment_id: string
+          faculty_id: string
+          id?: string
+          net_amount: number
+          order_id: string
+          outcome?: string | null
+          refunded_amount?: number
+          reservation_id: string
+          run_id: string
+          unit_price: number
+          vat_amount?: number
+        }
+        Update: {
+          bundle_discount?: number
+          coupon_discount?: number
+          course_id?: string
+          created_at?: string
+          enrollment_id?: string
+          faculty_id?: string
+          id?: string
+          net_amount?: number
+          order_id?: string
+          outcome?: string | null
+          refunded_amount?: number
+          reservation_id?: string
+          run_id?: string
+          unit_price?: number
+          vat_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "run_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "seat_reservations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          bundle_discount: number
+          bundle_rule_id: string | null
+          buyer: Json
+          channel: string
+          coupon_discount: number
+          coupon_id: string | null
+          created_at: string
+          currency: string
+          expires_at: string
+          fee_estimate: number
+          id: string
+          is_demo: boolean
+          order_no: string
+          paid_at: string | null
+          refunded_amount: number
+          status: string
+          subtotal: number
+          total: number
+          updated_at: string
+          user_id: string
+          vat_amount: number
+          vat_rate: number
+        }
+        Insert: {
+          bundle_discount?: number
+          bundle_rule_id?: string | null
+          buyer?: Json
+          channel: string
+          coupon_discount?: number
+          coupon_id?: string | null
+          created_at?: string
+          currency?: string
+          expires_at: string
+          fee_estimate?: number
+          id?: string
+          is_demo?: boolean
+          order_no: string
+          paid_at?: string | null
+          refunded_amount?: number
+          status?: string
+          subtotal: number
+          total: number
+          updated_at?: string
+          user_id: string
+          vat_amount?: number
+          vat_rate?: number
+        }
+        Update: {
+          bundle_discount?: number
+          bundle_rule_id?: string | null
+          buyer?: Json
+          channel?: string
+          coupon_discount?: number
+          coupon_id?: string | null
+          created_at?: string
+          currency?: string
+          expires_at?: string
+          fee_estimate?: number
+          id?: string
+          is_demo?: boolean
+          order_no?: string
+          paid_at?: string | null
+          refunded_amount?: number
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          user_id?: string
+          vat_amount?: number
+          vat_rate?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_bundle_rule_id_fkey"
+            columns: ["bundle_rule_id"]
+            isOneToOne: false
+            referencedRelation: "bundle_rules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_events: {
         Row: {
           amount: number
@@ -909,6 +1311,92 @@ export type Database = {
             columns: ["reservation_id"]
             isOneToOne: false
             referencedRelation: "seat_reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          gateway: string
+          id: string
+          received_at: string
+          result: Json | null
+          signature_valid: boolean
+        }
+        Insert: {
+          event_id: string
+          event_type: string
+          gateway: string
+          id?: string
+          received_at?: string
+          result?: Json | null
+          signature_valid: boolean
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          gateway?: string
+          id?: string
+          received_at?: string
+          result?: Json | null
+          signature_valid?: boolean
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          channel: string | null
+          currency: string
+          environment: string
+          fee: number
+          gateway: string
+          gateway_ref: string
+          id: string
+          is_demo: boolean
+          order_id: string | null
+          raw: Json
+          received_at: string
+          status: string
+        }
+        Insert: {
+          amount: number
+          channel?: string | null
+          currency: string
+          environment: string
+          fee?: number
+          gateway: string
+          gateway_ref: string
+          id?: string
+          is_demo?: boolean
+          order_id?: string | null
+          raw?: Json
+          received_at?: string
+          status: string
+        }
+        Update: {
+          amount?: number
+          channel?: string | null
+          currency?: string
+          environment?: string
+          fee?: number
+          gateway?: string
+          gateway_ref?: string
+          id?: string
+          is_demo?: boolean
+          order_id?: string | null
+          raw?: Json
+          received_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
             referencedColumns: ["id"]
           },
         ]
@@ -1116,6 +1604,149 @@ export type Database = {
           },
         ]
       }
+      receipt_counters: {
+        Row: {
+          fiscal_year: number
+          last: number
+          series: string
+        }
+        Insert: {
+          fiscal_year: number
+          last?: number
+          series: string
+        }
+        Update: {
+          fiscal_year?: number
+          last?: number
+          series?: string
+        }
+        Relationships: []
+      }
+      receipts: {
+        Row: {
+          amount_before_vat: number
+          buyer: Json
+          channel: string | null
+          discount: number
+          fiscal_year: number
+          id: string
+          is_demo: boolean
+          issued_at: string
+          lines: Json
+          order_id: string
+          receipt_no: string
+          seller: Json
+          seq: number
+          series: string
+          subtotal: number
+          total: number
+          vat_amount: number
+          vat_rate: number
+        }
+        Insert: {
+          amount_before_vat: number
+          buyer: Json
+          channel?: string | null
+          discount: number
+          fiscal_year: number
+          id?: string
+          is_demo?: boolean
+          issued_at?: string
+          lines: Json
+          order_id: string
+          receipt_no: string
+          seller: Json
+          seq: number
+          series: string
+          subtotal: number
+          total: number
+          vat_amount: number
+          vat_rate: number
+        }
+        Update: {
+          amount_before_vat?: number
+          buyer?: Json
+          channel?: string | null
+          discount?: number
+          fiscal_year?: number
+          id?: string
+          is_demo?: boolean
+          issued_at?: string
+          lines?: Json
+          order_id?: string
+          receipt_no?: string
+          seller?: Json
+          seq?: number
+          series?: string
+          subtotal?: number
+          total?: number
+          vat_amount?: number
+          vat_rate?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receipts_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reconciliation_runs: {
+        Row: {
+          created_at: string
+          created_by: string
+          difference: number
+          environment: string
+          gateway: string
+          id: string
+          ledger_count: number
+          ledger_fee: number
+          ledger_total: number
+          note: string | null
+          settle_date: string
+          statement_count: number
+          statement_fee: number
+          statement_total: number
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          difference: number
+          environment: string
+          gateway: string
+          id?: string
+          ledger_count: number
+          ledger_fee: number
+          ledger_total: number
+          note?: string | null
+          settle_date: string
+          statement_count: number
+          statement_fee?: number
+          statement_total: number
+          status: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          difference?: number
+          environment?: string
+          gateway?: string
+          id?: string
+          ledger_count?: number
+          ledger_fee?: number
+          ledger_total?: number
+          note?: string | null
+          settle_date?: string
+          statement_count?: number
+          statement_fee?: number
+          statement_total?: number
+          status?: string
+        }
+        Relationships: []
+      }
       refund_jobs: {
         Row: {
           amount: number
@@ -1125,6 +1756,8 @@ export type Database = {
           gateway_ref: string | null
           id: string
           last_error: string | null
+          order_item_id: string | null
+          refund_request_id: string | null
           run_id: string
           status: string
           updated_at: string
@@ -1138,6 +1771,8 @@ export type Database = {
           gateway_ref?: string | null
           id?: string
           last_error?: string | null
+          order_item_id?: string | null
+          refund_request_id?: string | null
           run_id: string
           status?: string
           updated_at?: string
@@ -1151,6 +1786,8 @@ export type Database = {
           gateway_ref?: string | null
           id?: string
           last_error?: string | null
+          order_item_id?: string | null
+          refund_request_id?: string | null
           run_id?: string
           status?: string
           updated_at?: string
@@ -1165,10 +1802,119 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "refund_jobs_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "refund_jobs_run_id_fkey"
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      refund_requests: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          order_id: string
+          order_item_id: string
+          policy: Json
+          reason: string
+          refund_job_id: string | null
+          review_note: string | null
+          reviewer_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          order_id: string
+          order_item_id: string
+          policy: Json
+          reason: string
+          refund_job_id?: string | null
+          review_note?: string | null
+          reviewer_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          order_id?: string
+          order_item_id?: string
+          policy?: Json
+          reason?: string
+          refund_job_id?: string | null
+          review_note?: string | null
+          reviewer_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refund_requests_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refund_requests_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refund_requests_refund_job_id_fkey"
+            columns: ["refund_job_id"]
+            isOneToOne: false
+            referencedRelation: "refund_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revenue_allocation_rules: {
+        Row: {
+          course_id: string
+          faculty_pct: number
+          note: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          course_id: string
+          faculty_pct: number
+          note?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          course_id?: string
+          faculty_pct?: number
+          note?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_allocation_rules_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: true
+            referencedRelation: "courses"
             referencedColumns: ["id"]
           },
         ]
@@ -1423,6 +2169,7 @@ export type Database = {
         Args: { _course: string; _uid: string }
         Returns: boolean
       }
+      cancel_order: { Args: { _order: string }; Returns: undefined }
       catalog_courses: {
         Args: never
         Returns: {
@@ -1436,7 +2183,20 @@ export type Database = {
           title_th: string
         }[]
       }
+      compute_pricing: {
+        Args: { _channel: string; _coupon: string; _items: Json; _uid: string }
+        Returns: Json
+      }
       course_faculty: { Args: { _course: string }; Returns: string }
+      create_order: {
+        Args: {
+          _buyer: Json
+          _channel: string
+          _coupon: string
+          _run_ids: string[]
+        }
+        Returns: Json
+      }
       deliver_notification_jobs: { Args: never; Returns: number }
       enqueue_run_notification: {
         Args: {
@@ -1450,6 +2210,7 @@ export type Database = {
       }
       enroll_in_run: { Args: { _run: string }; Returns: Json }
       enrollment_state: { Args: { _enrollment: string }; Returns: Json }
+      expire_orders: { Args: never; Returns: number }
       expire_reservations: { Args: { _run: string }; Returns: undefined }
       grant_seat: { Args: { _enrollment: string }; Returns: undefined }
       has_course_role: {
@@ -1473,6 +2234,7 @@ export type Database = {
         Returns: boolean
       }
       is_observer_only: { Args: { _uid: string }; Returns: boolean }
+      issue_receipt: { Args: { _order: string }; Returns: string }
       leave_enrollment: {
         Args: {
           _e: string
@@ -1481,15 +2243,74 @@ export type Database = {
         }
         Returns: undefined
       }
+      ledger_add: {
+        Args: {
+          _account: string
+          _channel: string
+          _course: string
+          _credit: number
+          _debit: number
+          _demo: boolean
+          _faculty: string
+          _gateway: string
+          _group: string
+          _item: string
+          _memo: string
+          _order: string
+          _payment: string
+          _refund: string
+          _run: string
+          _type: string
+        }
+        Returns: undefined
+      }
+      ledger_assert_balanced: { Args: { _group: string }; Returns: undefined }
       my_enrollments: { Args: never; Returns: Json[] }
       notify_users: {
         Args: { _en: string; _request: string; _th: string; _users: string[] }
         Returns: undefined
       }
+      order_owner: { Args: { _order: string }; Returns: string }
+      order_payment_confirm: {
+        Args: {
+          _amount: number
+          _channel: string
+          _currency: string
+          _environment: string
+          _event_id: string
+          _event_type: string
+          _fee: number
+          _gateway: string
+          _gateway_ref: string
+          _order_no: string
+          _raw: Json
+        }
+        Returns: Json
+      }
+      order_refund_result: {
+        Args: {
+          _amount: number
+          _error: string
+          _event_id: string
+          _gateway: string
+          _gateway_ref: string
+          _job: string
+          _status: string
+        }
+        Returns: Json
+      }
+      order_staff_visible: {
+        Args: { _order: string; _uid: string }
+        Returns: boolean
+      }
       path_faculty: { Args: { _path: string }; Returns: string }
       payment_confirm: {
         Args: { _amount: number; _gateway_ref: string; _reservation: string }
         Returns: string
+      }
+      preview_order: {
+        Args: { _channel: string; _coupon: string; _run_ids: string[] }
+        Returns: Json
       }
       program_faculty: { Args: { _program: string }; Returns: string }
       program_has_viewable_course: {
@@ -1509,6 +2330,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      reconcile_day: {
+        Args: {
+          _date: string
+          _environment: string
+          _gateway: string
+          _note: string
+          _statement_count: number
+          _statement_fee: number
+          _statement_total: number
+        }
+        Returns: Json
+      }
+      refund_quote: { Args: { _item: string }; Returns: Json }
       refund_record_attempt: {
         Args: {
           _actor: string
@@ -1519,9 +2353,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      request_refund: {
+        Args: { _item: string; _reason: string }
+        Returns: string
+      }
       request_transition: {
         Args: { _action: string; _comment?: string; _id: string }
         Returns: Database["public"]["Enums"]["request_status"]
+      }
+      revenue_report: {
+        Args: {
+          _faculty?: string
+          _from: string
+          _grain: string
+          _include_demo?: boolean
+          _to: string
+        }
+        Returns: Json
+      }
+      review_refund: {
+        Args: { _approve: boolean; _note: string; _request: string }
+        Returns: Json
       }
       run_course: { Args: { _run: string }; Returns: string }
       run_effective_price: { Args: { _run: string }; Returns: number }
