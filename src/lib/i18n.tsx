@@ -304,7 +304,6 @@ const errorMap: Record<string, { th: string; en: string }> = {
   not_eligible: { th: "ยังไม่ผ่านเกณฑ์ (ต้องมีผลเรียนผ่านที่รับรองและประกาศแล้ว)", en: "Not eligible (needs a published passing grade)" },
   no_template: { th: "คณะยังไม่ได้ตั้ง Template ใบรับรอง", en: "No certificate template yet" },
   recipient_name_required: { th: "กรุณากรอกชื่อ-นามสกุลในโปรไฟล์ก่อนขอรับใบรับรอง", en: "Add your full name in your profile first" },
-  reason_required: { th: "กรุณาระบุเหตุผลอย่างน้อย 5 ตัวอักษร", en: "Reason (≥5 chars) required" },
   not_valid: { th: "ใบรับรองนี้ไม่อยู่ในสถานะใช้ได้แล้ว", en: "Certificate is no longer valid" },
   scope_mismatch: { th: "รายวิชา/ชุดวิชาไม่อยู่ในคณะที่เลือก", en: "Course/program not in this faculty" },
   micro_module_needs_badge: { th: "Micro Module ต้องใช้ประเภท Badge", en: "Micro modules use badges" },
