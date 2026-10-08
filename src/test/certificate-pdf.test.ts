@@ -28,8 +28,9 @@ describe("certificate PDF", () => {
     expect(doc.getPageCount()).toBe(1);
     expect(doc.getSubject()).toContain("https://rus-edx.site/verify/abc");
     expect(doc.getKeywords()).toContain("no-cryptographic-signature");
-    expect(Buffer.from(bytes).toString("latin1")).toMatch(/FontFile2/);
-    expect(Buffer.from(bytes).toString("latin1")).toMatch(/Sarabun/);
+    const objs = doc.context.enumerateIndirectObjects().map(([, o]) => String(o)).join("\n");
+    expect(objs).toContain("/FontFile2");
+    expect(objs).toMatch(/Sarabun/);
   });
   it("badges use a square page", async () => {
     const doc = await PDFDocument.load(await renderCertificatePdf({ cert: cert({ kind: "micro_badge" }), verifyUrl: "https://rus-edx.site/verify/x", logoUrl: null, signatureUrls: [] }));
