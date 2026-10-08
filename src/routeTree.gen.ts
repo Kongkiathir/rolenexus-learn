@@ -29,6 +29,7 @@ import { Route as AuthenticatedMyGradesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedOpsRouteImport } from './routes/_authenticated/ops'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedTrainingRouteImport } from './routes/_authenticated/training'
 import { Route as CSlugRouteImport } from './routes/c.$slug'
 import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
 import { Route as AuthenticatedAssessCourseIdRouteImport } from './routes/_authenticated/assess.$courseId'
@@ -150,6 +151,11 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
 const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTrainingRoute = AuthenticatedTrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const CSlugRoute = CSlugRouteImport.update({
@@ -295,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/training': typeof AuthenticatedTrainingRoute
   '/c/$slug': typeof CSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
@@ -337,6 +344,7 @@ export interface FileRoutesByTo {
   '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/training': typeof AuthenticatedTrainingRoute
   '/c/$slug': typeof CSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
@@ -381,6 +389,7 @@ export interface FileRoutesById {
   '/_authenticated/ops': typeof AuthenticatedOpsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/training': typeof AuthenticatedTrainingRoute
   '/c/$slug': typeof CSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/_authenticated/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
@@ -425,6 +434,7 @@ export interface FileRouteTypes {
     | '/ops'
     | '/profile'
     | '/reports'
+    | '/training'
     | '/c/$slug'
     | '/verify/$code'
     | '/assess/$courseId'
@@ -467,6 +477,7 @@ export interface FileRouteTypes {
     | '/ops'
     | '/profile'
     | '/reports'
+    | '/training'
     | '/c/$slug'
     | '/verify/$code'
     | '/assess/$courseId'
@@ -510,6 +521,7 @@ export interface FileRouteTypes {
     | '/_authenticated/ops'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
+    | '/_authenticated/training'
     | '/c/$slug'
     | '/verify/$code'
     | '/_authenticated/assess/$courseId'
@@ -691,6 +703,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/training': {
+      id: '/_authenticated/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof AuthenticatedTrainingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/c/$slug': {
       id: '/c/$slug'
       path: '/c/$slug'
@@ -855,6 +874,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOpsRoute: typeof AuthenticatedOpsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedTrainingRoute: typeof AuthenticatedTrainingRoute
   AuthenticatedAssessCourseIdRoute: typeof AuthenticatedAssessCourseIdRoute
   AuthenticatedAssignmentAssignmentIdRoute: typeof AuthenticatedAssignmentAssignmentIdRoute
   AuthenticatedAttemptAttemptIdRoute: typeof AuthenticatedAttemptAttemptIdRoute
@@ -886,6 +906,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOpsRoute: AuthenticatedOpsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedTrainingRoute: AuthenticatedTrainingRoute,
   AuthenticatedAssessCourseIdRoute: AuthenticatedAssessCourseIdRoute,
   AuthenticatedAssignmentAssignmentIdRoute:
     AuthenticatedAssignmentAssignmentIdRoute,

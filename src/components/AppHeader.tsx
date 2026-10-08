@@ -45,15 +45,20 @@ export function AppHeader() {
       <Link to="/reports" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "รายงาน" : "Reports"}</Link>
       <Link to="/certificates" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
       <Link to="/profile" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("profile")}</Link>
+      <Link to="/help" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
       {account.isAdmin && (
         <>
           <Link to="/admin" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("admin")}</Link>
           <Link to="/ops" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>Ops</Link>
+          <Link to="/training" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "อบรม/TOR" : "Training/TOR"}</Link>
         </>
       )}
     </>
   ) : (
-    <Link to="/preview" className="hover:text-primary">{t("try_preview")}</Link>
+    <>
+      <Link to="/preview" className="hover:text-primary">{t("try_preview")}</Link>
+      <Link to="/help" className="hover:text-primary">{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+    </>
   );
 
   return (
