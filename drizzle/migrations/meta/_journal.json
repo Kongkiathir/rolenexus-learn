@@ -113,6 +113,13 @@
       "when": 1791424573402,
       "tag": "0015_ledger_demo_cleanup_exception",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1791424724681,
+      "tag": "0016_demo_payments_use_demo_receipt_series",
+      "breakpoints": true
     }
   ]
 }
