@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## Authenticated system-name role audit
+- [x] Inspect all 29 protected content-route patterns in Thai/English for Admin, Instructor, Learner and Observer using isolated test accounts (386 recorded page/tab/menu states; zero prohibited-name matches).
+- [x] Record coverage and limits in docs/system-name-role-audit.md; no presentation issues reproduced; temporary test-data cleanup confirmed.
+
 ## Committee test admin account
 - [x] Create a dedicated DEMO root admin account with a generated password using the existing authorization model; record provisioning audit.
 - [x] Verify real password sign-in, admin access, sign-out and invalid-password rejection; provide private credentials.
