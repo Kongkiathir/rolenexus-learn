@@ -2728,6 +2728,10 @@ export type Database = {
         Args: { _faculty: string; _target: string }
         Returns: undefined
       }
+      can_read_media_path: {
+        Args: { _path: string; _uid: string }
+        Returns: boolean
+      }
       can_read_request: {
         Args: { _request: string; _uid: string }
         Returns: boolean

@@ -127,6 +127,13 @@
       "when": 1791425568727,
       "tag": "0017_course_workspace_content",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1791425601762,
+      "tag": "0018_course_media_storage_policies",
+      "breakpoints": true
     }
   ]
 }
