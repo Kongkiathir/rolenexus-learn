@@ -41,7 +41,7 @@ export function AuditLog() {
     </div>
     {q.isLoading ? <LoadingState /> : q.isError ? <ErrorState onRetry={() => q.refetch()} /> : !q.data?.rows.length ? <EmptyState message={th ? "ไม่พบประวัติในเงื่อนไขนี้" : "No matching events"} /> : <>
       <div className="overflow-x-auto border">
-        <table className="w-full text-sm"><thead className="bg-muted text-left"><tr>{(th ? ["เวลา (กรุงเทพฯ)", "ผู้กระทำ", "เหตุการณ์", "ข้อมูล", "รายละเอียด"] : ["Time (Bangkok)", "Actor", "Event", "Record", "Details"]).map(h => <th key={h} className="p-3">{h}</th>)}</tr></thead>
+        <table className="w-full text-sm"><thead className="bg-muted text-left"><tr>{(th ? ["เวลา (กรุงเทพฯ)", "ผู้กระทำ", "เหตุการณ์", "ข้อมูล", "รายละเอียด"] : ["Time (Bangkok)", "Actor", "Event", "Record", "Details"]).map(h => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
           <tbody>{q.data.rows.map(r => <tr key={r.id} className="border-t align-top">
             <td className="whitespace-nowrap p-3">{new Date(r.created_at).toLocaleString(th ? "th-TH" : "en-GB", { timeZone: "Asia/Bangkok" })}</td>
             <td className="min-w-48 p-3"><p>{r.actor_label ?? (th ? "ระบบ" : "System")}</p>{r.actor_is_test && <DemoBadge />}<p className="mt-1 break-all text-xs text-muted-foreground">{r.actor_id}</p></td>
