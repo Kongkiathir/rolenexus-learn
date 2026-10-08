@@ -125,13 +125,16 @@ describe.skipIf(!run)("operations console (live)", () => {
     expect(d).toEqual({ rto_minutes: 95, rpo_minutes: 60 });
   });
 
-  it("system logs cannot be edited or deleted within retention", async () => {
-    const { data } = await admin.from("system_logs").insert({ source: "test", level: "info", message: "retention probe", agent_id: agentId }).select("id").single();
+  it("system logs cannot be edited or deleted within retention (180 days default, min 90)", async () => {
+    const days = (await admin.from("ops_settings").select("log_retention_days").single()).data!.log_retention_days;
+    const at = new Date(Date.now() - days * 86400_000 + 20_000).toISOString(); // 20 s inside the window
+    const { data } = await admin.from("system_logs").insert({ source: "test", level: "info", message: "retention probe", created_at: at }).select("id").single();
     expect((await admin.from("system_logs").update({ message: "x" }).eq("id", data!.id)).error?.message).toContain("immutable");
     expect((await admin.from("system_logs").delete().eq("id", data!.id)).error?.message).toContain("retention_hold");
     expect((await admin.from("ops_settings").update({ log_retention_days: 30 }).eq("id", true)).error).not.toBeNull();
-    // the probe row stays (that's the rule); unlink it from the test agent so cleanup can remove the agent
-  });
+    await new Promise((r) => setTimeout(r, 25_000)); // now past the window -> deletable
+    expect((await admin.from("system_logs").delete().eq("id", data!.id)).error).toBeNull();
+  }, 60_000);
 
   it("revoked agents are refused", async () => {
     await admin.from("ops_agents").update({ revoked_at: new Date().toISOString() }).eq("id", agentId);
