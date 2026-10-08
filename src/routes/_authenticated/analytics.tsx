@@ -97,19 +97,19 @@ function TeacherTab({ roles, isAdmin, locale }: { roles: Role[]; isAdmin: boolea
       {!run ? <EmptyState message={th ? "เลือกรอบการสอนเพื่อดูข้อมูล" : "Pick a run"} /> : d.isLoading ? <LoadingState /> : d.error ? <ErrorState message={friendlyError(d.error, locale)} onRetry={() => d.refetch()} /> : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard label={th ? "ผู้ลงทะเบียน" : "Enrolled"} kpi={d.data!.dash.enrolled as Kpi} locale={locale} />
-            <KpiCard label="Completion Rate" kpi={d.data!.dash.completion_rate as Kpi} unit="%" locale={locale} />
-            <KpiCard label={th ? "ความก้าวหน้าเฉลี่ย" : "Avg progress"} kpi={d.data!.dash.avg_progress as Kpi} unit="%" locale={locale} />
-            <KpiCard label={th ? "ผู้เรียน active 7 วัน" : "Active 7d"} kpi={d.data!.dash.active_7d as Kpi} unit="%" locale={locale} />
-            <KpiCard label={th ? "เวลาเรียนจริง 7 วัน (นาที)" : "Active minutes 7d"} kpi={d.data!.dash.active_minutes_7d as Kpi} locale={locale} />
-            <KpiCard label={th ? "เฉลี่ยต่อผู้เรียน active (นาที)" : "Avg min / active learner"} kpi={d.data!.dash.avg_active_minutes_7d as Kpi} locale={locale} />
-            <KpiCard label={th ? "ไม่เข้าเรียนเกิน 7 วัน" : "Inactive > 7 days"} kpi={d.data!.dash.inactive_7d as Kpi} locale={locale} />
+            <KpiCard label={th ? "ผู้ลงทะเบียน" : "Enrolled"} kpi={d.data!.dash['enrolled'] as Kpi} locale={locale} />
+            <KpiCard label="Completion Rate" kpi={d.data!.dash['completion_rate'] as Kpi} unit="%" locale={locale} />
+            <KpiCard label={th ? "ความก้าวหน้าเฉลี่ย" : "Avg progress"} kpi={d.data!.dash['avg_progress'] as Kpi} unit="%" locale={locale} />
+            <KpiCard label={th ? "ผู้เรียน active 7 วัน" : "Active 7d"} kpi={d.data!.dash['active_7d'] as Kpi} unit="%" locale={locale} />
+            <KpiCard label={th ? "เวลาเรียนจริง 7 วัน (นาที)" : "Active minutes 7d"} kpi={d.data!.dash['active_minutes_7d'] as Kpi} locale={locale} />
+            <KpiCard label={th ? "เฉลี่ยต่อผู้เรียน active (นาที)" : "Avg min / active learner"} kpi={d.data!.dash['avg_active_minutes_7d'] as Kpi} locale={locale} />
+            <KpiCard label={th ? "ไม่เข้าเรียนเกิน 7 วัน" : "Inactive > 7 days"} kpi={d.data!.dash['inactive_7d'] as Kpi} locale={locale} />
           </div>
           <section className="rounded-xl border bg-card p-4">
             <h2 className="mb-2 font-semibold">{th ? "อัตราผ่านรายบทเรียน" : "Per-lesson completion"}</h2>
-            {!(d.data!.dash.lessons as any[]).length ? <EmptyState message={th ? "ยังไม่มีบทเรียนที่เผยแพร่" : "No published lessons"} /> : (
-              <ul className="space-y-1 text-sm">{(d.data!.dash.lessons as Array<{ lesson_id: string; title: string; kind: string; completed: number }>).map((l) => {
-                const n = Number((d.data!.dash.enrolled as Kpi).value ?? 0); const pct = n ? Math.round((100 * l.completed) / n) : 0;
+            {!(d.data!.dash['lessons'] as any[]).length ? <EmptyState message={th ? "ยังไม่มีบทเรียนที่เผยแพร่" : "No published lessons"} /> : (
+              <ul className="space-y-1 text-sm">{(d.data!.dash['lessons'] as Array<{ lesson_id: string; title: string; kind: string; completed: number }>).map((l) => {
+                const n = Number((d.data!.dash['enrolled'] as Kpi).value ?? 0); const pct = n ? Math.round((100 * l.completed) / n) : 0;
                 return <li key={l.lesson_id} className="flex items-center gap-2"><span className="w-56 truncate">{l.title}</span><div className="h-2 flex-1 rounded bg-muted"><div className="h-2 rounded bg-primary" style={{ width: `${pct}%` }} /></div><span className="w-20 text-right">{l.completed}/{n}</span></li>;
               })}</ul>
             )}
@@ -191,7 +191,7 @@ function ExecTab({ roles, isAdmin, locale }: { roles: Role[]; isAdmin: boolean; 
     enabled: isAdmin || !!s.faculty,
     queryFn: async () => { const { data, error } = await supabase.rpc("exec_dashboard", { _faculty: (s.faculty || null) as string, _from: s.from, _to: s.to }); if (error) throw error; return data as Record<string, any>; },
   });
-  const rev = q.data?.revenue as { series?: Array<{ period: string; revenue: number; refunds: number }> } | null | undefined;
+  const rev = q.data?.['revenue'] as { series?: Array<{ period: string; revenue: number; refunds: number }> } | null | undefined;
   const revTotal = useMemo(() => (rev?.series ?? []).reduce((a, x) => a + Number(x['revenue'] ?? 0), 0), [rev]);
   return (
     <div className="space-y-4">
