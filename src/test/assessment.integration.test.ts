@@ -235,5 +235,5 @@ describe.skipIf(!run)("assessments (live)", () => {
     expect((await b.c.from("assignment_submissions").select("id").eq("assignment_id", asg)).data).toHaveLength(0);
     expect((await a.c.rpc("submit_assignment", { _assignment: asg, _body: "ใหม่", _files: [] })).error?.message).toContain("already_graded");
     await admin.storage.from("assignment-files").remove([own]);
-  });
+  }, 60_000);
 });
