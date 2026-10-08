@@ -50,7 +50,7 @@ function OpsPage() {
       </p>
       <Tabs defaultValue="overview">
         <TabsList className="flex h-auto flex-wrap">
-          {[["overview", "ภาพรวม"], ["alerts", "การแจ้งเตือน"], ["logs", "System log"], ["backups", "Backup"], ["drills", "Restore drill"], ["load", "Load test"], ["agents", "Agent"], ["settings", "ตั้งค่า"]].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
+          {[["overview", "ภาพรวม"], ["alerts", "การแจ้งเตือน"], ["logs", "System log"], ["backups", "Backup"], ["drills", "Restore drill"], ["load", "Load test"], ["agents", "Agent"], ["settings", "ตั้งค่า"]].map(([v, l]) => <TabsTrigger key={v} value={v!}>{l}</TabsTrigger>)}
         </TabsList>
         <TabsContent value="overview"><Overview /></TabsContent>
         <TabsContent value="alerts"><Alerts /></TabsContent>
@@ -72,7 +72,7 @@ function useSettings() {
 function Spark({ rows, k }: { rows: MetricRow[]; k: keyof MetricRow }) {
   const pts = rows.filter((r) => r[k] != null);
   if (pts.length < 2) return <span className="text-xs text-muted-foreground">ยังไม่มีข้อมูลพอสำหรับกราฟ</span>;
-  const t0 = Date.parse(pts[0].collected_at), t1 = Date.parse(pts[pts.length - 1].collected_at) || t0 + 1;
+  const t0 = Date.parse(pts[0]!.collected_at), t1 = Date.parse(pts[pts.length - 1]!.collected_at) || t0 + 1;
   const d = pts.map((r, i) => `${i ? "L" : "M"}${(((Date.parse(r.collected_at) - t0) / Math.max(1, t1 - t0)) * 200).toFixed(1)},${(40 - (Number(r[k]) / 100) * 40).toFixed(1)}`).join(" ");
   return <svg viewBox="0 0 200 40" className="h-10 w-full" role="img" aria-label={`${String(k)} 24h`}><path d={d} fill="none" className="stroke-primary" strokeWidth="1.5" /></svg>;
 }
