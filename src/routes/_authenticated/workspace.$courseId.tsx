@@ -256,7 +256,7 @@ function MediaTab({ courseId, transcoder }: { courseId: string; transcoder: bool
     try {
       const uid = (await supabase.auth.getUser()).data.user!.id;
       const path = `${courseId}/${crypto.randomUUID()}.${file.name.split(".").pop()!.toLowerCase()}`;
-      const up = await supabase.storage.from("course-media").upload(path, file, { contentType: file.type || undefined });
+      const up = await supabase.storage.from("course-media").upload(path, file, { contentType: file.type || "application/octet-stream" });
       if (up.error) throw up.error;
       const { data, error } = await supabase.from("media_assets").insert({ course_id: courseId, kind: c.kind, storage_path: path, original_name: file.name.slice(0, 300), mime: file.type || "application/octet-stream", size_bytes: file.size, uploaded_by: uid, status: c.kind === "scorm" ? "uploaded" : "ready" }).select("id").single();
       if (error) throw error;
@@ -339,7 +339,7 @@ function LiveTab({ courseId, zoom, gmeet }: { courseId: string; zoom: boolean; g
 }
 
 // ---------------- settings ----------------
-function SettingsTab({ course, adapters }: { course: { id: string; external_course_key: string | null; content_source: string; last_synced_at: string | null; sync_error: string | null }; adapters?: { openedx: boolean; lrs: boolean; scorm: boolean } }) {
+function SettingsTab({ course, adapters }: { course: { id: string; external_course_key: string | null; content_source: string; last_synced_at: string | null; sync_error: string | null }; adapters?: { openedx: boolean; lrs: boolean; scorm: boolean } | undefined }) {
   const { locale } = useI18n();
   const th = locale === "th";
   const qc = useQueryClient();
