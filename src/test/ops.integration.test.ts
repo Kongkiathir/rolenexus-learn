@@ -111,8 +111,9 @@ describe.skipIf(!run)("operations console (live)", () => {
   });
 
   it("restore drill needs evidence; RTO/RPO computed from times and the linked backup", async () => {
-    const b = (await admin.from("backup_jobs").select("id, data_point_at, started_at").eq("agent_id", agentId).eq("status", "succeeded").single()).data!;
-    const base = Date.parse(b.data_point_at ?? b.started_at);
+    const b = (await admin.from("backup_jobs").select("id").eq("agent_id", agentId).eq("status", "succeeded").single()).data!;
+    const base = Date.now() - 86400_000; // drill rehearses a backup taken yesterday
+    await admin.from("backup_jobs").update({ data_point_at: new Date(base).toISOString() }).eq("id", b.id);
     const args = { _backup: b.id, _target: "other", _env: "staging-restore", _incident: new Date(base + 60 * 60_000).toISOString(), _started: new Date(base + 70 * 60_000).toISOString(), _finished: new Date(base + 70 * 60_000 + 95 * 60_000).toISOString(), _result: "passed", _verification: "checked file content and size" };
     expect((await sysadmin.rpc("record_restore_drill", { ...args, _evidence: [] })).error?.message).toContain("evidence_required");
     expect((await sysadmin.rpc("record_restore_drill", { ...args, _evidence: ["drills/someone-else/x.png"] })).error?.message).toContain("not_authorized");
