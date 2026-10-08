@@ -82,7 +82,7 @@ function CoursePage() {
   const readOnly = !canTeach && !canSubmit;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto min-w-0 max-w-5xl px-4 py-10 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm text-muted-foreground">{course.code}</span>
         {course.is_demo && <DemoBadge />}

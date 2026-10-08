@@ -99,7 +99,7 @@ export function PreviewPanel({ ctx }: { ctx: GbCtx }) {
 
       {!p.rows.length ? <EmptyState message={th ? "ยังไม่มีผู้ลงทะเบียนที่ต้องมีผลเรียน" : "No graded enrollments"} /> : (
         <div className="overflow-x-auto rounded-xl border">
-          <table className="w-full text-sm">
+           <table className="w-full min-w-[420px] text-sm">
             <thead className="bg-muted/50"><tr>
               <th className="p-2 text-left">{th ? "ผู้เรียน" : "Learner"}</th><th className="p-2 text-right">{th ? "รวม" : "Total"}</th>
               {p.mode === "curve" && <th className="p-2 text-right">z</th>}<th className="p-2">{th ? "เกรด" : "Grade"}</th><th className="p-2 text-left">{th ? "ขาด" : "Missing"}</th>
@@ -107,7 +107,7 @@ export function PreviewPanel({ ctx }: { ctx: GbCtx }) {
             <tbody>{p.rows.map((r) => (
               <tr key={r.user_id} className="border-t">
                 <td className="p-2">{r.name ?? "—"}<div className="text-xs text-muted-foreground">{r.email}</div></td>
-                <td className="p-2 text-right">{Number(r.total).toFixed(2)}</td>
+                 <td className="whitespace-nowrap p-2 text-right">{Number(r.total).toFixed(2)}</td>
                 {p.mode === "curve" && <td className="p-2 text-right">{r.z ?? "—"}</td>}
                 <td className="p-2 text-center font-bold">{r.letter ?? "—"}</td>
                 <td className="p-2 text-destructive">{r.missing.join(", ")}</td>

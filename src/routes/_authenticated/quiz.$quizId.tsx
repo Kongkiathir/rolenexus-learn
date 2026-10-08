@@ -73,7 +73,7 @@ function QuizPage() {
   const closed = quiz.status !== "published" || (quiz.closes_at && new Date(quiz.closes_at).getTime() <= now);
   const canStart = q.data!.mine.can_take && (open || (!notOpen && !closed && used < quiz.max_attempts));
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+    <div className="mx-auto min-w-0 max-w-3xl space-y-6 px-4 py-8 [overflow-wrap:anywhere]">
       <div>
         <Link to="/courses/$courseId" params={{ courseId: quiz.course_id }} className="text-sm text-muted-foreground hover:underline">← {th ? "กลับไปรายวิชา" : "Back to course"}</Link>
         <div className="mt-2 flex flex-wrap items-center gap-2">

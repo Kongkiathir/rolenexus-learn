@@ -142,7 +142,7 @@ function TakeExam({ state, offset }: { state: State; offset: number }) {
   const cur = qs[current];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6">
+    <div className="mx-auto min-w-0 max-w-6xl px-4 py-6 [overflow-wrap:anywhere]">
       <div className="sticky top-0 z-10 -mx-4 mb-4 flex flex-wrap items-center gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur">
         <h1 className="text-lg font-semibold">{state.title} <span className="text-sm text-muted-foreground">#{state.attempt_no}</span></h1>
         <span className={`ml-auto inline-flex items-center gap-1 rounded-md px-3 py-1 font-mono text-lg ${left <= 60 ? "bg-destructive text-destructive-foreground" : left <= 300 ? "bg-warning/30" : "bg-muted"}`} aria-live="polite">
@@ -157,10 +157,10 @@ function TakeExam({ state, offset }: { state: State; offset: number }) {
       </div>
       {awayCount > 0 && <p className="mb-4 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">{th ? `ระบบบันทึกว่าคุณออกจากหน้าสอบ ${awayCount} ครั้ง ผู้สอนจะเห็นข้อมูลนี้` : `You left the exam page ${awayCount} time(s); this is recorded for the instructor.`}</p>}
       <div className="grid gap-6 lg:grid-cols-[1fr_240px]">
-        <div className="rounded-xl border bg-card p-5">
+        <div className="min-w-0 rounded-xl border bg-card p-5">
           {cur && (
             <>
-              <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>{th ? "ข้อ" : "Question"} {current + 1} / {qs.length}</span>
                 <span>· {Number(cur.points)} {th ? "คะแนน" : "pt"}</span>
                 <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setFlags((f) => { const n = new Set(f); n.has(cur.qid) ? n.delete(cur.qid) : n.add(cur.qid); return n; })}>
@@ -266,7 +266,7 @@ function QuestionInput({ q, a, onChange, th, readOnly }: { q: Q; a?: Answer | un
           {q.content.left?.map((l) => (
             <div key={l.id} className="grid items-center gap-2 sm:grid-cols-2">
               <span className="rounded-md bg-muted p-2">{l.text}</span>
-              <select aria-label={l.text} disabled={readOnly} className="h-10 rounded-md border bg-background px-2 text-sm" value={a?.pairs?.[l.id] ?? ""}
+               <select aria-label={l.text} disabled={readOnly} className="h-10 w-full min-w-0 rounded-md border bg-background px-2 text-sm" value={a?.pairs?.[l.id] ?? ""}
                 onChange={(e) => set({ pairs: { ...(a?.pairs ?? {}), [l.id]: e.target.value } })}>
                 <option value="">{th ? "— เลือก —" : "— choose —"}</option>
                 {q.content.right?.map((r) => <option key={r.id} value={r.id}>{r.text}</option>)}
@@ -295,7 +295,7 @@ function Results({ s }: { s: State }) {
   const { locale } = useI18n();
   const th = locale === "th";
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+    <div className="mx-auto min-w-0 max-w-3xl space-y-6 px-4 py-8 [overflow-wrap:anywhere]">
       <Link to="/quiz/$quizId" params={{ quizId: s.quiz_id }} className="text-sm text-muted-foreground hover:underline">← {s.title}</Link>
       <div className="rounded-xl border bg-card p-6">
         <h1 className="text-2xl font-bold">{th ? "ผลการสอบ" : "Result"} #{s.attempt_no}</h1>

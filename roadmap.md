@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## Detail-page role and viewport audit
+- [x] Check course, lesson, quiz/attempt and gradebook with temporary instructor, learner and observer accounts at 1920, 768 and 375px.
+- [x] Fix reproduced issues, run relevant regression tests and repeat browser checks (66 views without page overflow; 39/39 tests passed).
+- [x] Remove temporary test accounts/data and record actual evidence in docs/detail-page-audit.md.
+
 ## Module 1 — Identity & Access (done)
 - [x] Sign up / sign in / email verification / password reset (real auth)
 - [x] Profile page
