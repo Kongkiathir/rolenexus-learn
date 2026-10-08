@@ -134,6 +134,13 @@
       "when": 1791425601762,
       "tag": "0018_course_media_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1791426053440,
+      "tag": "0019_lessons_select_teacher_direct",
+      "breakpoints": true
     }
   ]
 }
