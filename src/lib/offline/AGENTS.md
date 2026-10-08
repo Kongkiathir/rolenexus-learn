@@ -1,0 +1,5 @@
+## Offline / PWA rules
+- Service worker (vite-plugin-pwa generateSW, output `dist/client`) caches only the public app shell, `/offline` and web fonts; it registers only via `src/lib/pwa-register.ts` (never dev/preview/iframe). Why: no personal data in shared caches, no stale previews.
+- Personal offline data (lessons, media blobs, progress queue, last sync) lives in one IndexedDB per account (`rusedx-offline-<uid>`), deleted on logout. Why: account separation.
+- Progress is queued with a client event_id and sent only through `record_learning_events` (server stores each event once; 7-day window); sync runs only when the session user matches the queue owner, removes events only after the server answers, and keeps rejected events with their reason. Offline time is never credited as active time. Why: idempotent, honest replay.
+- Offline copies require `lessons.allow_offline` + `offline_lesson_package` (access check); they expire with the 7-day event window or course access. Online-only paths are listed in `sync-rules.ts`. Why: server decides what may leave it.

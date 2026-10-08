@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { enqueue, setActiveUser } from "@/lib/offline/store";
+import { queueChanged, syncQueue } from "@/lib/offline/sync";
 
 /** Client rules mirrored on the server (record_learning_events / learning_heartbeat). */
 export const TRACKING = {
@@ -32,23 +34,28 @@ export function isActive(now: number, lastInput: number, mediaPlaying: boolean) 
   return mediaPlaying || now - lastInput <= TRACKING.idleTimeoutMs;
 }
 
+/** Queue events in this account's IndexedDB (unique event_id) and sync when online; works the same offline. */
+export async function trackEvent(uid: string, lessonId: string, type: EventType, detail: Record<string, unknown> = {}) {
+  await enqueue(uid, [{ event_id: crypto.randomUUID(), lesson_id: lessonId, event_type: type, client_time: new Date().toISOString(), detail }]);
+  queueChanged();
+  if (navigator.onLine) void syncQueue(uid);
+}
+
 export function useLearningTracker(lessonId: string, enabled: boolean) {
-  const queue = useRef<Array<Record<string, unknown>>>([]);
   const lastInput = useRef(Date.now());
   const playing = useRef(false);
   const sent = useRef(new Set<string>());
+  const uid = useRef<string | null>(null);
 
-  const flush = useCallback(async () => {
-    if (!queue.current.length) return;
-    const batch = queue.current.splice(0, 100);
-    const { error } = await supabase.rpc("record_learning_events", { _events: batch as never });
-    if (error) queue.current.unshift(...batch); // retried with the same event_id => no duplicates
-  }, []);
+  const flush = useCallback(async () => { if (uid.current && navigator.onLine) await syncQueue(uid.current); }, []);
 
   const track = useCallback((type: EventType, detail: Record<string, unknown> = {}, onceKey?: string) => {
     if (!enabled) return;
     if (onceKey) { if (sent.current.has(onceKey)) return; sent.current.add(onceKey); }
-    queue.current.push({ event_id: crypto.randomUUID(), lesson_id: lessonId, event_type: type, client_time: new Date().toISOString(), detail });
+    void (async () => {
+      uid.current ??= (await supabase.auth.getSession()).data.session?.user.id ?? null;
+      if (uid.current) { setActiveUser(uid.current); await trackEvent(uid.current, lessonId, type, detail); }
+    })();
   }, [enabled, lessonId]);
 
   useEffect(() => {
@@ -58,12 +65,13 @@ export function useLearningTracker(lessonId: string, enabled: boolean) {
     const evs = ["pointerdown", "keydown", "scroll", "wheel", "touchstart", "mousemove"] as const;
     evs.forEach((e) => window.addEventListener(e, mark, { passive: true }));
     track("lesson_open", {}, "open");
-    const beat = () => supabase.rpc("learning_heartbeat", {
+    // active time is credited only from live heartbeats; nothing is credited while offline
+    const beat = () => { if (navigator.onLine) void supabase.rpc("learning_heartbeat", {
       _session: session, _lesson: lessonId, _visible: document.visibilityState === "visible",
       _active: isActive(Date.now(), lastInput.current, playing.current),
-    });
-    void beat();
-    const hb = window.setInterval(() => void beat(), TRACKING.heartbeatMs);
+    }); };
+    beat();
+    const hb = window.setInterval(beat, TRACKING.heartbeatMs);
     const fl = window.setInterval(() => void flush(), TRACKING.flushMs);
     const vis = () => { if (document.visibilityState === "hidden") void flush(); };
     document.addEventListener("visibilitychange", vis);
@@ -75,5 +83,6 @@ export function useLearningTracker(lessonId: string, enabled: boolean) {
     };
   }, [enabled, lessonId, flush, track]);
 
-  return { track, flush, setPlaying: (p: boolean) => { playing.current = p; if (p) lastInput.current = Date.now(); } };
+  const setPlaying = useCallback((p: boolean) => { playing.current = p; if (p) lastInput.current = Date.now(); }, []);
+  return { track, flush, setPlaying };
 }

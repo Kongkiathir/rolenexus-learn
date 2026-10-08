@@ -2783,6 +2783,7 @@ export type Database = {
       }
       lessons: {
         Row: {
+          allow_offline: boolean
           asset_id: string | null
           block_id: string | null
           body: string
@@ -2804,6 +2805,7 @@ export type Database = {
           video_url: string | null
         }
         Insert: {
+          allow_offline?: boolean
           asset_id?: string | null
           block_id?: string | null
           body?: string
@@ -2825,6 +2827,7 @@ export type Database = {
           video_url?: string | null
         }
         Update: {
+          allow_offline?: boolean
           asset_id?: string | null
           block_id?: string | null
           body?: string
@@ -5483,6 +5486,16 @@ export type Database = {
           _users: string[]
         }
         Returns: number
+      }
+      offline_lesson_package: { Args: { _lesson: string }; Returns: Json }
+      offline_lessons: {
+        Args: { _course: string }
+        Returns: {
+          kind: string
+          lesson_id: string
+          size_bytes: number
+          title: string
+        }[]
       }
       order_owner: { Args: { _order: string }; Returns: string }
       order_payment_confirm: {
