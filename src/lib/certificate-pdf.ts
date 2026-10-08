@@ -46,6 +46,7 @@ export async function renderCertificatePdf(i: RenderInput): Promise<Uint8Array> 
   if (badge) page.drawCircle({ x: W / 2, y: H - 150, size: 60, borderColor: A, borderWidth: 4, color: rgb(1, 1, 1) });
 
   const logo = await embedImage(doc, i.logoUrl);
+  if (!logo && badge) center(page, "MICRO MODULE", H - 155, bold, 14, A);
   if (logo) { const s = 70 / Math.max(logo.width, logo.height); page.drawImage(logo, { x: W / 2 - (logo.width * s) / 2, y: badge ? H - 185 : H - 120, width: logo.width * s, height: logo.height * s }); }
 
   let y = badge ? H - 250 : H - 160;
