@@ -1,9 +1,13 @@
 # RUS-EdX Roadmap
 
+## Committee test admin account
+- [x] Create a dedicated DEMO root admin account with a generated password using the existing authorization model; record provisioning audit.
+- [x] Verify real password sign-in, admin access, sign-out and invalid-password rejection; provide private credentials.
+
 ## Remove external learning-platform name from presentation
 - [x] Replace Thai/English visible references, metadata, help text and dynamic service labels without changing integrations or permissions.
 - [x] Check public screens and help tabs, inspect authenticated presentation paths, and run relevant regression tests.
-- [ ] Verify authenticated pages in the browser — blocked: no session; requesting user's account could not be matched for sign-in.
+- [x] Verify authenticated admin integration and operations tabs in the browser using the requested committee test account.
 
 ## Complete Thai DOCX user manual
 - [x] Inventory all roles and screens from actual project code; distinguish external blockers and provisional policies.
