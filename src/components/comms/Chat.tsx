@@ -130,7 +130,7 @@ function Room({ roomId, courseId, canTeach, uid }: { roomId: string; courseId: s
       <div className="max-h-[50vh] flex-1 space-y-2 overflow-y-auto p-3">
         {load.isLoading ? <LoadingState /> : !msgs.length ? <EmptyState message={th ? "ยังไม่มีข้อความ" : "No messages"} /> : msgs.map((m) => (
           <div key={m.id} className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${m.sender_id === uid ? "ml-auto bg-primary text-primary-foreground" : "bg-muted"}`}>
-            <div className="text-[10px] opacity-75">{names[m.sender_id] ?? "—"} · {fmtBangkok(m.created_at, locale)}</div>
+            <div className="text-[10px] text-foreground">{names[m.sender_id] ?? "—"} · {fmtBangkok(m.created_at, locale)}</div>
             <div className="whitespace-pre-wrap break-words">{m.body}</div>
           </div>
         ))}
