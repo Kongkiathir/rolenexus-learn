@@ -253,6 +253,13 @@
       "when": 1791432544898,
       "tag": "0035_offline_package_expiry_key",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1791433450567,
+      "tag": "0036_ops_console",
+      "breakpoints": true
     }
   ]
 }
