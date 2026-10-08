@@ -161,7 +161,7 @@ describe.skipIf(!run)("course content (live)", () => {
     expect((await a.c.rpc("scorm_commit", { _lesson: lScorm, _cmi: { "evil": "x" } })).error?.message).toContain("invalid_cmi");
     expect((await obs.c.rpc("scorm_commit", { _lesson: lScorm, _cmi: { "cmi.core.lesson_status": "passed" } })).error?.message).toContain("observer_read_only");
     expect((await busTeacher.c.rpc("scorm_get_attempt", { _lesson: lScorm })).error?.message).toContain("forbidden");
-  });
+  }, 30_000);
 
   it("xAPI statement uses an account actor (no email) and stays pending until an LRS accepts it", async () => {
     const { data: id, error } = await a.c.rpc("xapi_record", { _lesson: l1, _verb: "completed", _result: { completion: true } });
