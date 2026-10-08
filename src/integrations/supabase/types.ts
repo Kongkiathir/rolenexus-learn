@@ -834,6 +834,392 @@ export type Database = {
         }
         Relationships: []
       }
+      grade_appeal_events: {
+        Row: {
+          actor_id: string | null
+          appeal_id: string
+          created_at: string
+          id: string
+          kind: string
+          note: string | null
+        }
+        Insert: {
+          actor_id?: string | null
+          appeal_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          note?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          appeal_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_appeal_events_appeal_id_fkey"
+            columns: ["appeal_id"]
+            isOneToOne: false
+            referencedRelation: "grade_appeals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_appeals: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision: string | null
+          evidence: Json
+          id: string
+          reason: string
+          run_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string | null
+          evidence?: Json
+          id?: string
+          reason: string
+          run_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string | null
+          evidence?: Json
+          id?: string
+          reason?: string
+          run_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_appeals_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_change_requests: {
+        Row: {
+          appeal_id: string | null
+          approver_id: string | null
+          created_at: string
+          decided_at: string | null
+          decision_note: string | null
+          from_version: number
+          id: string
+          new_letter: string
+          new_total: number
+          reason: string
+          requested_by: string
+          run_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          appeal_id?: string | null
+          approver_id?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decision_note?: string | null
+          from_version: number
+          id?: string
+          new_letter: string
+          new_total: number
+          reason: string
+          requested_by: string
+          run_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          appeal_id?: string | null
+          approver_id?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decision_note?: string | null
+          from_version?: number
+          id?: string
+          new_letter?: string
+          new_total?: number
+          reason?: string
+          requested_by?: string
+          run_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_change_requests_appeal_id_fkey"
+            columns: ["appeal_id"]
+            isOneToOne: false
+            referencedRelation: "grade_appeals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grade_change_requests_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_components: {
+        Row: {
+          created_at: string
+          id: string
+          max_score: number
+          name: string
+          run_id: string
+          sort_order: number
+          source: string
+          source_id: string | null
+          weight: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          max_score?: number
+          name: string
+          run_id: string
+          sort_order?: number
+          source?: string
+          source_id?: string | null
+          weight: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          max_score?: number
+          name?: string
+          run_id?: string
+          sort_order?: number
+          source?: string
+          source_id?: string | null
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_components_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_jobs: {
+        Row: {
+          actor_id: string | null
+          error_rows: number
+          errors: Json
+          file_name: string | null
+          finished_at: string | null
+          id: string
+          kind: string
+          ok_rows: number
+          run_id: string
+          started_at: string
+          status: string
+          target: string | null
+          total_rows: number
+        }
+        Insert: {
+          actor_id?: string | null
+          error_rows?: number
+          errors?: Json
+          file_name?: string | null
+          finished_at?: string | null
+          id?: string
+          kind: string
+          ok_rows?: number
+          run_id: string
+          started_at?: string
+          status?: string
+          target?: string | null
+          total_rows?: number
+        }
+        Update: {
+          actor_id?: string | null
+          error_rows?: number
+          errors?: Json
+          file_name?: string | null
+          finished_at?: string | null
+          id?: string
+          kind?: string
+          ok_rows?: number
+          run_id?: string
+          started_at?: string
+          status?: string
+          target?: string | null
+          total_rows?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_jobs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_results: {
+        Row: {
+          computed_at: string
+          letter: string
+          run_id: string
+          total: number
+          user_id: string
+          z: number | null
+        }
+        Insert: {
+          computed_at?: string
+          letter: string
+          run_id: string
+          total: number
+          user_id: string
+          z?: number | null
+        }
+        Update: {
+          computed_at?: string
+          letter?: string
+          run_id?: string
+          total?: number
+          user_id?: string
+          z?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_results_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_scores: {
+        Row: {
+          component_id: string
+          score: number
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        Insert: {
+          component_id: string
+          score: number
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          component_id?: string
+          score?: number
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_scores_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "grade_components"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gradebooks: {
+        Row: {
+          appeal_days: number
+          certified_at: string | null
+          certified_by: string | null
+          curve_cutoffs: Json
+          curve_min_n: number
+          cutoffs: Json
+          mode: string
+          published_at: string | null
+          published_by: string | null
+          return_reason: string | null
+          run_id: string
+          scale_type: string
+          stats: Json | null
+          status: string
+          su_pass: number
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          appeal_days?: number
+          certified_at?: string | null
+          certified_by?: string | null
+          curve_cutoffs?: Json
+          curve_min_n?: number
+          cutoffs?: Json
+          mode?: string
+          published_at?: string | null
+          published_by?: string | null
+          return_reason?: string | null
+          run_id: string
+          scale_type?: string
+          stats?: Json | null
+          status?: string
+          su_pass?: number
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          appeal_days?: number
+          certified_at?: string | null
+          certified_by?: string | null
+          curve_cutoffs?: Json
+          curve_min_n?: number
+          cutoffs?: Json
+          mode?: string
+          published_at?: string | null
+          published_by?: string | null
+          return_reason?: string | null
+          run_id?: string
+          scale_type?: string
+          stats?: Json | null
+          status?: string
+          su_pass?: number
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gradebooks_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: true
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       guest_sessions: {
         Row: {
           claimed_at: string | null
@@ -1566,6 +1952,59 @@ export type Database = {
           },
           {
             foreignKeyName: "notifications_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_grades: {
+        Row: {
+          actor_id: string | null
+          approved_by: string | null
+          change_request_id: string | null
+          created_at: string
+          id: string
+          is_current: boolean
+          letter: string
+          reason: string | null
+          run_id: string
+          total: number
+          user_id: string
+          version: number
+        }
+        Insert: {
+          actor_id?: string | null
+          approved_by?: string | null
+          change_request_id?: string | null
+          created_at?: string
+          id?: string
+          is_current?: boolean
+          letter: string
+          reason?: string | null
+          run_id: string
+          total: number
+          user_id: string
+          version: number
+        }
+        Update: {
+          actor_id?: string | null
+          approved_by?: string | null
+          change_request_id?: string | null
+          created_at?: string
+          id?: string
+          is_current?: boolean
+          letter?: string
+          reason?: string | null
+          run_id?: string
+          total?: number
+          user_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_grades_run_id_fkey"
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "course_runs"
@@ -3333,6 +3772,147 @@ export type Database = {
         Returns: undefined
       }
       finalize_expired_quiz: { Args: { _quiz: string }; Returns: number }
+      gb_apply_scores: {
+        Args: { _dry: boolean; _rows: Json; _run: string }
+        Returns: Json
+      }
+      gb_can_read: { Args: { _run: string; _uid: string }; Returns: boolean }
+      gb_compute: { Args: { _run: string }; Returns: Json }
+      gb_decide_change: {
+        Args: { _approve: boolean; _id: string; _note: string }
+        Returns: undefined
+      }
+      gb_delete_component: { Args: { _id: string }; Returns: undefined }
+      gb_editable: {
+        Args: { _run: string }
+        Returns: {
+          appeal_days: number
+          certified_at: string | null
+          certified_by: string | null
+          curve_cutoffs: Json
+          curve_min_n: number
+          cutoffs: Json
+          mode: string
+          published_at: string | null
+          published_by: string | null
+          return_reason: string | null
+          run_id: string
+          scale_type: string
+          stats: Json | null
+          status: string
+          su_pass: number
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "gradebooks"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      gb_ensure: {
+        Args: { _run: string }
+        Returns: {
+          appeal_days: number
+          certified_at: string | null
+          certified_by: string | null
+          curve_cutoffs: Json
+          curve_min_n: number
+          cutoffs: Json
+          mode: string
+          published_at: string | null
+          published_by: string | null
+          return_reason: string | null
+          run_id: string
+          scale_type: string
+          stats: Json | null
+          status: string
+          su_pass: number
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "gradebooks"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      gb_export: {
+        Args: { _kind: string; _run: string; _target: string }
+        Returns: Json
+      }
+      gb_finish_job: {
+        Args: { _errors: Json; _job: string; _ok: number; _status: string }
+        Returns: undefined
+      }
+      gb_import_scores: {
+        Args: { _file: string; _rows: Json; _run: string }
+        Returns: Json
+      }
+      gb_is_certifier: {
+        Args: { _run: string; _uid: string }
+        Returns: boolean
+      }
+      gb_is_staff: { Args: { _run: string; _uid: string }; Returns: boolean }
+      gb_letter: { Args: { _cut: Json; _value: number }; Returns: string }
+      gb_preview: { Args: { _run: string }; Returns: Json }
+      gb_request_change: {
+        Args: {
+          _appeal: string
+          _letter: string
+          _reason: string
+          _run: string
+          _total: number
+          _user: string
+        }
+        Returns: string
+      }
+      gb_required_users: { Args: { _run: string }; Returns: string[] }
+      gb_review_appeal: {
+        Args: { _action: string; _id: string; _note: string }
+        Returns: string
+      }
+      gb_save_component: {
+        Args: {
+          _id: string
+          _max: number
+          _name: string
+          _run: string
+          _sort: number
+          _source: string
+          _source_id: string
+          _weight: number
+        }
+        Returns: string
+      }
+      gb_save_settings: {
+        Args: {
+          _appeal_days: number
+          _curve: Json
+          _curve_min_n: number
+          _cutoffs: Json
+          _mode: string
+          _run: string
+          _scale: string
+          _su_pass: number
+        }
+        Returns: undefined
+      }
+      gb_set_scores: { Args: { _rows: Json; _run: string }; Returns: Json }
+      gb_submit_appeal: {
+        Args: { _evidence: Json; _reason: string; _run: string }
+        Returns: string
+      }
+      gb_sync_sources: { Args: { _run: string }; Returns: number }
+      gb_transition: {
+        Args: { _action: string; _reason: string; _run: string }
+        Returns: string
+      }
+      gb_valid_cutoffs: { Args: { _cut: Json }; Returns: boolean }
       grade_question: { Args: { a: Json; q: Json }; Returns: number }
       grade_submission: {
         Args: { _feedback: string; _scores: Json; _submission: string }
