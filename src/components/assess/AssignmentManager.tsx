@@ -142,7 +142,7 @@ function Submissions({ assignment }: { assignment: any }) {
                 {s.status !== "graded" && <Button size="sm" className="ml-auto" onClick={() => setGrading({ id: s.id, scores: {}, feedback: "" })}>{th ? "ตรวจ" : "Grade"}</Button>}
               </div>
               {s.body && <p className="mt-2 whitespace-pre-wrap">{s.body}</p>}
-              {(s.files as any[]).map((f) => <button key={f.path} type="button" className="mr-3 inline-flex items-center gap-1 text-primary hover:underline" onClick={() => openFile(f.path)}><Paperclip className="h-3 w-3" />{f.name}</button>)}
+              {(s.files as any[]).map((f) => <button key={f.path} type="button" className="mr-3 inline-flex items-center gap-1 text-brand-ink hover:underline" onClick={() => openFile(f.path)}><Paperclip className="h-3 w-3" />{f.name}</button>)}
               {grading?.id === s.id && (
                 <form className="mt-3 space-y-2 rounded-md bg-muted p-3" onSubmit={(e) => { e.preventDefault(); grade.mutate(); }}>
                   {rubric.map((r) => (

@@ -35,7 +35,7 @@ function HelpPage() {
   const lang = locale === "th" ? "th" : "en";
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl font-bold text-primary">{lang === "th" ? "ศูนย์ช่วยเหลือ" : "Help Center"}</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-ink">{lang === "th" ? "ศูนย์ช่วยเหลือ" : "Help Center"}</h1>
       <Tabs defaultValue="learner">
         <TabsList className="flex h-auto flex-wrap">
           {ROLES.map((r) => <TabsTrigger key={r} value={r}>{HELP[r].label[lang]}</TabsTrigger>)}
@@ -102,7 +102,7 @@ function Videos({ audience, lang }: { audience: HelpRole; lang: "th" | "en" }) {
         <p className="text-sm text-muted-foreground">{lang === "th" ? "เข้าสู่ระบบเพื่อดูวิดีโอ" : "Sign in to view videos"}</p>
       ) : !q.data?.length ? <EmptyState message={lang === "th" ? "ยังไม่มีวิดีโอที่บันทึกจริง" : "No recorded videos yet"} /> : (
         <ul className="space-y-1">{q.data.map((v) => (
-          <li key={v.id}><a className="text-primary underline" href={v.url} target="_blank" rel="noreferrer">{v.topic}: {v.title}</a> <span className="text-xs text-muted-foreground">({Math.floor(v.duration_seconds / 60)}:{String(v.duration_seconds % 60).padStart(2, "0")})</span></li>
+          <li key={v.id}><a className="text-brand-ink underline" href={v.url} target="_blank" rel="noreferrer">{v.topic}: {v.title}</a> <span className="text-xs text-muted-foreground">({Math.floor(v.duration_seconds / 60)}:{String(v.duration_seconds % 60).padStart(2, "0")})</span></li>
         ))}</ul>
       )}
     </section>
@@ -163,7 +163,7 @@ function Helpdesk({ lang }: { lang: "th" | "en" }) {
     onError: (e) => toast.error(friendlyError(e, lang)),
   });
   if (session.isLoading) return <LoadingState />;
-  if (!session.data) return <p className="py-6">{lang === "th" ? "กรุณา" : "Please "}<Link to="/auth" className="text-primary underline">{lang === "th" ? "เข้าสู่ระบบ" : "sign in"}</Link>{lang === "th" ? " เพื่อส่งคำถามถึงเจ้าหน้าที่" : " to contact support"}</p>;
+  if (!session.data) return <p className="py-6">{lang === "th" ? "กรุณา" : "Please "}<Link to="/auth" className="text-brand-ink underline">{lang === "th" ? "เข้าสู่ระบบ" : "sign in"}</Link>{lang === "th" ? " เพื่อส่งคำถามถึงเจ้าหน้าที่" : " to contact support"}</p>;
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
       <form className="space-y-2 rounded-lg border p-4" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>

@@ -59,8 +59,8 @@ function WorkspacePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:text-primary">{c.code}</Link>
-          <h1 className="font-display text-2xl font-bold text-primary">Course Workspace · {th ? c.title_th : c.title_en}</h1></div>
+        <div><Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:text-brand-ink">{c.code}</Link>
+          <h1 className="font-display text-2xl font-bold text-brand-ink">Course Workspace · {th ? c.title_th : c.title_en}</h1></div>
         <div className="flex items-center gap-2 text-sm">{studio ? <Badge>Open edX Studio</Badge> : <><DemoBadge /> Demo Content Adapter</>}</div>
       </div>
       {studio && <p className="rounded-md border bg-muted p-3 text-sm">{th ? "โครงสร้างและเนื้อหาเป็นของ Open edX Studio (sync ทางเดียว Studio → พอร์ทัล) แก้ไขที่ Studio แล้วกดซิงก์ใหม่ พอร์ทัลเก็บเฉพาะข้อมูลของผู้เรียน (โน้ต bookmark annotation ความก้าวหน้า)" : "Structure and content are owned by Open edX Studio (one-way Studio → portal). Edit in Studio and re-sync; the portal owns only learner data."}</p>}
@@ -168,7 +168,7 @@ function StructureTab({ courseId, locked }: { courseId: string; locked: boolean 
                 <ul className="divide-y">{items.map((l, i) => (
                   <li key={l.id} className="space-y-1 p-3 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span><Link to="/learn/$lessonId" params={{ lessonId: l.id }} className="font-medium hover:text-primary">{l.title_th}</Link> <Badge variant="outline">{KIND_LABEL[l.kind]?.[locale]}</Badge> <Badge variant={l.status === "published" ? "default" : "secondary"}>{l.status === "published" ? (th ? "เผยแพร่" : "Published") : (th ? "ฉบับร่าง" : "Draft")}</Badge></span>
+                      <span><Link to="/learn/$lessonId" params={{ lessonId: l.id }} className="font-medium hover:text-brand-ink">{l.title_th}</Link> <Badge variant="outline">{KIND_LABEL[l.kind]?.[locale]}</Badge> <Badge variant={l.status === "published" ? "default" : "secondary"}>{l.status === "published" ? (th ? "เผยแพร่" : "Published") : (th ? "ฉบับร่าง" : "Draft")}</Badge></span>
                       {!locked && <span className="flex gap-1">
                         <Button size="icon" variant="ghost" aria-label="up" onClick={() => swap("lessons", l, items[i - 1])}><ArrowUp className="h-4 w-4" /></Button>
                         <Button size="icon" variant="ghost" aria-label="down" onClick={() => swap("lessons", l, items[i + 1])}><ArrowDown className="h-4 w-4" /></Button>

@@ -52,7 +52,7 @@ export function NotificationBell() {
         <div className="absolute right-0 z-50 mt-2 w-80 rounded-lg border bg-popover p-2 shadow-lg">
           <div className="flex items-center justify-between px-2 py-1">
             <span className="text-sm font-semibold">{th ? "การแจ้งเตือน" : "Notifications"}</span>
-            {unread > 0 && <button className="text-xs text-primary" onClick={() => markAll.mutate()}>{th ? "อ่านทั้งหมด" : "Mark all read"}</button>}
+            {unread > 0 && <button className="text-xs text-brand-ink" onClick={() => markAll.mutate()}>{th ? "อ่านทั้งหมด" : "Mark all read"}</button>}
           </div>
           {(q.data ?? []).length === 0 ? <p className="px-2 py-4 text-center text-sm text-muted-foreground">{th ? "ไม่มีการแจ้งเตือน" : "Nothing yet"}</p> : (
             <ul className="max-h-80 overflow-y-auto">

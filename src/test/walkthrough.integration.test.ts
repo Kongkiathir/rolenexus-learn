@@ -29,7 +29,6 @@ describe.skipIf(!run)("walkthrough (live)", () => {
   const made: string[] = [];
   let inst: U, fad: U, central: U, a: U, b: U, c: U;
   let requestId = "", course = "", runId = "", lesson = "", quiz = "", qid = "", cert = "";
-  const orders: string[] = [];
 
   async function makeUser(name: string, roles: Array<Record<string, string>>): Promise<U> {
     const email = `test-wt-${name}-${tag}@test.invalid`;
@@ -49,7 +48,6 @@ describe.skipIf(!run)("walkthrough (live)", () => {
     const o = await u.c.rpc("create_order", { _run_ids: [runId], _coupon: null, _channel: "promptpay", _buyer: { name: "ผู้ซื้อทดสอบ" } });
     if (o.error) throw o.error;
     const d = o.data as any;
-    orders.push(d.order_id);
     const { data: ord } = await admin.from("orders").select("total").eq("id", d.order_id).single();
     const p = await admin.rpc("order_payment_confirm", {
       _gateway: "demo", _environment: "demo", _event_id: `${tag}-${n}`, _event_type: "charge.succeeded", _gateway_ref: `${tag}-r${n}`,
@@ -77,22 +75,28 @@ describe.skipIf(!run)("walkthrough (live)", () => {
       for (const t of ["grade_change_requests", "grade_appeals", "grade_jobs", "grade_results", "grade_components", "gradebooks"]) await admin.from(t as any).delete().eq("run_id", runId);
       await admin.from("official_grades").delete().eq("run_id", runId);
     }
-    for (const o of orders) {
-      const items = (await admin.from("order_items").select("id").eq("order_id", o)).data ?? [];
-      await admin.from("ledger_entries").delete().eq("order_id", o);
-      await admin.from("receipts").delete().eq("order_id", o);
-      for (const i of items) { await admin.from("refund_jobs").delete().eq("order_item_id", i.id); await admin.from("refund_requests").delete().eq("order_item_id", i.id); }
-      await admin.from("payments").delete().eq("order_id", o);
-      await admin.from("order_items").delete().eq("order_id", o);
-      await admin.from("orders").delete().eq("id", o);
+    const oids = ((await admin.from("orders").select("id").in("user_id", made)).data ?? []).map((o) => o.id);
+    if (oids.length) {
+      await admin.from("ledger_entries").delete().in("order_id", oids);
+      await admin.from("receipts").delete().in("order_id", oids);
+      await admin.from("refund_requests").delete().in("order_id", oids);
     }
+    if (runId) await admin.from("refund_jobs").delete().eq("run_id", runId);
+    if (oids.length) {
+      await admin.from("payments").delete().in("order_id", oids);
+      await admin.from("order_items").delete().in("order_id", oids);
+      await admin.from("orders").delete().in("id", oids);
+    }
+    await admin.from("payments").delete().like("gateway_ref", `${tag}-%`);
     await admin.from("payment_webhook_events").delete().like("event_id", `${tag}-%`);
     if (quiz) { await admin.from("quiz_attempts").delete().eq("quiz_id", quiz); await admin.from("quiz_versions").delete().eq("quiz_id", quiz); await admin.from("quizzes").delete().eq("id", quiz); }
     if (course) { await admin.from("questions").delete().eq("course_id", course); await admin.from("question_categories").delete().eq("course_id", course); }
     if (lesson) { await admin.from("lesson_completions").delete().eq("lesson_id", lesson); await admin.from("learning_events").delete().eq("lesson_id", lesson); await admin.from("lessons").delete().eq("id", lesson); }
     if (course) { await admin.from("learner_course_activity").delete().eq("course_id", course); await admin.from("course_chapters").delete().eq("course_id", course); }
     if (runId) {
-      for (const t of ["seat_reservations", "payment_events", "run_enrollments", "notification_jobs"]) await admin.from(t as any).delete().eq("run_id", runId);
+      const { data: res } = await admin.from("seat_reservations").select("id").eq("run_id", runId);
+      if (res?.length) await admin.from("payment_events").delete().in("reservation_id", res.map((x) => x.id));
+      for (const t of ["run_enrollments", "seat_reservations", "notification_jobs"]) await admin.from(t as any).delete().eq("run_id", runId);
       await admin.from("course_runs").delete().eq("id", runId);
     }
     if (requestId) {
@@ -153,7 +157,7 @@ describe.skipIf(!run)("walkthrough (live)", () => {
   }, 60_000);
 
   it("4. refund approved → seat released → waiting list promoted → second learner pays", async () => {
-    const { data: item } = await admin.from("order_items").select("id").eq("order_id", orders[0]!).single();
+    const { data: item } = await admin.from("order_items").select("id").eq("run_id", runId).eq("net_amount", 500).limit(1).single();
     const req = await a.c.rpc("request_refund", { _item: item!.id, _reason: "ติดภารกิจ ไม่สามารถเรียนได้" });
     expect(req.error).toBeNull();
     const ok = await fad.c.rpc("review_refund", { _request: req.data as unknown as string, _approve: true, _note: "อนุมัติตามนโยบาย" });

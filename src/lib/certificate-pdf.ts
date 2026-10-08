@@ -4,6 +4,10 @@
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import QRCode from "qrcode";
+import { BRAND } from "@/lib/brand";
+
+/** Certificates issued from this moment get the university header by default; earlier issued documents render unchanged. */
+export const BRAND_HEADER_FROM = "2026-10-08T05:00:00Z";
 
 export interface RenderInput {
   cert: { serial: string; kind: string; recipient_name: string; title_th: string; title_en: string; issued_at: string; status: string; is_demo: boolean; snapshot: any };
@@ -45,11 +49,13 @@ export async function renderCertificatePdf(i: RenderInput): Promise<Uint8Array> 
   page.drawRectangle({ x: 26, y: 26, width: W - 52, height: H - 52, borderColor: A, borderWidth: 1.5 });
   if (badge) page.drawCircle({ x: W / 2, y: H - 150, size: 60, borderColor: A, borderWidth: 4, color: rgb(1, 1, 1) });
 
-  const logo = await embedImage(doc, i.logoUrl);
+  const brandHeader = !i.logoUrl && new Date(i.cert.issued_at) >= new Date(BRAND_HEADER_FROM);
+  const logo = await embedImage(doc, i.logoUrl ?? (brandHeader ? BRAND.emblemUrl : null));
   if (!logo && badge) center(page, "MICRO MODULE", H - 155, bold, 14, A);
   if (logo) { const s = 70 / Math.max(logo.width, logo.height); page.drawImage(logo, { x: W / 2 - (logo.width * s) / 2, y: badge ? H - 185 : H - 120, width: logo.width * s, height: logo.height * s }); }
 
-  let y = badge ? H - 250 : H - 160;
+  if (brandHeader && !badge && logo) center(page, BRAND.nameTh, H - 136, reg, 11, rgb(0.12, 0.16, 0.22));
+  let y = badge ? H - 250 : H - 165;
   center(page, t.title_th, y, bold, badge ? 26 : 34, P); y -= 26;
   if (t.title_en) { center(page, t.title_en, y, reg, 14, A); y -= 34; }
   center(page, "มอบให้ไว้เพื่อแสดงว่า", y, reg, 14); y -= 40;

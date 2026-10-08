@@ -43,7 +43,7 @@ function TrainingPage() {
   const admin = access.data.admin;
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl font-bold text-primary">ทะเบียนอบรมและการตรวจรับ</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-ink">ทะเบียนอบรมและการตรวจรับ</h1>
       <Tabs defaultValue={admin ? "sessions" : "tor"}>
         <TabsList className="flex h-auto flex-wrap">
           {admin && <TabsTrigger value="sessions">ทะเบียนการอบรม</TabsTrigger>}
@@ -150,7 +150,7 @@ function Session({ s, attendees }: { s: S; attendees: A[] }) {
         <Badge>{s.status === "held" ? "จัดแล้ว" : s.status === "cancelled" ? "ยกเลิก" : "วางแผน"}</Badge>
         <span className="font-semibold">{s.title}</span>
         <span className="text-muted-foreground">{fmtBangkok(s.starts_at)} – {fmtBangkok(s.ends_at)} · {s.trainer} · {s.location ?? s.meeting_url}</span>
-        {s.quiz_url && <a className="text-primary underline" href={s.quiz_url} target="_blank" rel="noreferrer">แบบทดสอบ</a>}
+        {s.quiz_url && <a className="text-brand-ink underline" href={s.quiz_url} target="_blank" rel="noreferrer">แบบทดสอบ</a>}
         <span className="ml-auto flex gap-2">
           {s.status === "planned" && <Button size="sm" disabled={!ended || setStatus.isPending} title={!ended ? "ยืนยันได้หลังจบการอบรม" : ""} onClick={() => setStatus.mutate("held")}>ยืนยันว่าจัดแล้ว</Button>}
           {s.status === "planned" && <Button size="sm" variant="outline" onClick={() => setStatus.mutate("cancelled")}>ยกเลิก</Button>}
@@ -208,7 +208,7 @@ function Videos() {
       </form>
       {q.isLoading ? <LoadingState /> : q.isError ? <ErrorState onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState message="ยังไม่มีวิดีโอที่บันทึกจริง" /> : (
         <ul className="space-y-1 text-sm">{q.data.map((v) => (
-          <li key={v.id} className="flex flex-wrap items-center gap-2 rounded border p-2"><Badge variant="outline">{v.audience}</Badge><a className="text-primary underline" href={v.url} target="_blank" rel="noreferrer">{v.topic}: {v.title}</a><span className="text-xs text-muted-foreground">{Math.floor(v.duration_seconds / 60)}:{String(v.duration_seconds % 60).padStart(2, "0")}</span><Button size="sm" variant="ghost" className="ml-auto" onClick={() => del.mutate(v.id)}>ลบ</Button></li>
+          <li key={v.id} className="flex flex-wrap items-center gap-2 rounded border p-2"><Badge variant="outline">{v.audience}</Badge><a className="text-brand-ink underline" href={v.url} target="_blank" rel="noreferrer">{v.topic}: {v.title}</a><span className="text-xs text-muted-foreground">{Math.floor(v.duration_seconds / 60)}:{String(v.duration_seconds % 60).padStart(2, "0")}</span><Button size="sm" variant="ghost" className="ml-auto" onClick={() => del.mutate(v.id)}>ลบ</Button></li>
         ))}</ul>
       )}
     </div>

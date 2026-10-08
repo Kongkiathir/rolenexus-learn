@@ -66,7 +66,7 @@ function ProgramPage() {
         <AccessBadge access={program.access} price={Number(program.price)} />
         {program.is_demo && <DemoBadge />}
       </div>
-      <h1 className="mt-2 text-3xl font-bold text-primary">{pick(program.title_th, program.title_en)}</h1>
+      <h1 className="mt-2 text-3xl font-bold text-brand-ink">{pick(program.title_th, program.title_en)}</h1>
 
       <section className="mt-6 rounded-xl border bg-card p-5 shadow-card">
         <ProgressBar value={progress.percent} label={locale === "th" ? "ความก้าวหน้ารวมของชุดวิชา" : "Overall progress"} />

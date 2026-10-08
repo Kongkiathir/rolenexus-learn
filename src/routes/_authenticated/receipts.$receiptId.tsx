@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
@@ -48,10 +49,13 @@ function ReceiptPage() {
       <div className="mb-4 flex justify-end print:hidden"><Button variant="outline" onClick={() => window.print()}><Printer className="mr-1 h-4 w-4" />{th ? "พิมพ์ / บันทึก PDF" : "Print / save PDF"}</Button></div>
       <article className="space-y-4 rounded-lg border bg-card p-6 text-sm">
         <header className="flex flex-wrap justify-between gap-4">
-          <div>
+          <div className="flex gap-3">
+            <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={34} height={60} className="h-16 w-auto shrink-0 object-contain" />
+            <div>
             <div className="font-display text-lg font-bold">{seller.name_th}</div>
             <div>{seller.address || <span className="text-destructive">{th ? "(ยังไม่ได้ตั้งค่าที่อยู่ผู้ขาย)" : "(seller address not set)"}</span>}</div>
             <div>{th ? "เลขประจำตัวผู้เสียภาษี" : "Tax ID"}: {seller.tax_id || <span className="text-destructive">{th ? "ยังไม่ได้ตั้งค่า" : "not set"}</span>} · {seller.branch}</div>
+            </div>
           </div>
           <div className="text-right">
             <div className="text-lg font-bold">{th ? "ใบกำกับภาษี/ใบเสร็จรับเงิน" : "Tax invoice / Receipt"} {r.is_demo && <DemoBadge />}</div>

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Users, BookOpen, PlugZap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { BRAND } from "@/lib/brand";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,16 +28,20 @@ function Index() {
   ];
   return (
     <div>
-      <section className="bg-hero text-primary-foreground">
+      <section className="bg-hero border-b text-foreground">
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-          <p className="mb-4 text-sm uppercase tracking-widest text-accent">{t("app_tagline")}</p>
+          <div className="mb-6 flex items-center gap-4">
+            <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={56} height={100} className="h-24 w-auto object-contain" />
+            <div className="leading-snug"><p className="text-lg font-bold md:text-xl">{BRAND.nameTh}</p><p className="text-sm text-muted-foreground">{BRAND.nameEn}</p></div>
+          </div>
+          <p className="mb-4 w-fit border-l-4 border-primary pl-2 text-sm font-semibold text-brand-ink">{t("app_tagline")}</p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">{t("hero_title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg opacity-90">{t("hero_sub")}</p>
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{t("hero_sub")}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button asChild size="lg">
               <Link to="/auth" search={{ mode: "signup" }}>{t("sign_up")}</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+            <Button asChild size="lg" variant="outline">
               <Link to="/preview">{t("try_preview")}</Link>
             </Button>
           </div>
@@ -45,7 +50,7 @@ function Index() {
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((f) => (
           <div key={f.en} className="rounded-xl border bg-card p-6 shadow-card">
-            <f.icon className="mb-3 h-6 w-6 text-primary" />
+            <f.icon className="mb-3 h-6 w-6 text-brand-ink" />
             <p className="font-medium">{locale === "th" ? f.th : f.en}</p>
           </div>
         ))}

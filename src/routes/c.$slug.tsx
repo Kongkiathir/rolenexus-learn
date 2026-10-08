@@ -29,14 +29,14 @@ function CollectionPage() {
   if (!q.data?.found) return <div className="mx-auto max-w-2xl p-10"><EmptyState message="ไม่พบคอลเลกชัน หรือเจ้าของปิดการเผยแพร่แล้ว" /></div>;
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-10">
-      <h1 className="text-3xl font-bold text-primary">{q.data.title}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{q.data.title}</h1>
       {!q.data.items.length ? <EmptyState message="ยังไม่มีใบรับรองที่ใช้ได้ในคอลเลกชันนี้" /> : (
         <ul className="grid gap-3 sm:grid-cols-2">{q.data.items.map((i: any) => (
           <li key={i.code} className="rounded-xl border bg-card p-4">
             <div className="flex flex-wrap gap-2"><Badge variant="outline">{KIND[i.kind]}</Badge>{i.is_demo && <Badge variant="destructive">DEMO</Badge>}</div>
             <p className="mt-2 font-semibold">{i.title_th}</p>
             <p className="text-sm text-muted-foreground">{i.recipient} · {i.faculty} · {thaiDate(i.issued_at)}</p>
-            <Link to="/verify/$code" params={{ code: i.code }} className="mt-2 inline-block text-sm text-primary underline">ตรวจสอบ ({i.serial})</Link>
+            <Link to="/verify/$code" params={{ code: i.code }} className="mt-2 inline-block text-sm text-brand-ink underline">ตรวจสอบ ({i.serial})</Link>
           </li>
         ))}</ul>
       )}

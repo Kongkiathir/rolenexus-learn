@@ -39,7 +39,7 @@ export function CourseAssessments({ courseId, canTeach }: { courseId: string; ca
         <ul className="divide-y">
           {q.data!.quizzes.map((x) => (
             <li key={x.id} className="flex flex-wrap items-center gap-3 py-3">
-              <ClipboardCheck className="h-5 w-5 text-primary" />
+              <ClipboardCheck className="h-5 w-5 text-brand-ink" />
               <Link to="/quiz/$quizId" params={{ quizId: x.id }} className="font-medium hover:underline">{x.title}</Link>
               {x.is_demo && <DemoBadge />}
               {x.status !== "published" && <Badge variant="outline">{x.status}</Badge>}

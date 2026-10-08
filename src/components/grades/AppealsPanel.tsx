@@ -65,7 +65,7 @@ export function AppealsPanel({ ctx }: { ctx: GbCtx }) {
               <span className="text-xs text-muted-foreground">{fmtBangkok(a.created_at, locale)}</span></div>
             <p className="whitespace-pre-wrap">{a.reason}</p>
             {(a.evidence as Array<{ path: string; name?: string }>).map((f) => (
-              <button key={f.path} type="button" className="mr-3 inline-flex items-center text-primary hover:underline" onClick={() => openEvidence(f.path)}><Paperclip className="mr-1 h-3 w-3" />{f.name ?? f.path.split("/").pop()}</button>
+              <button key={f.path} type="button" className="mr-3 inline-flex items-center text-brand-ink hover:underline" onClick={() => openEvidence(f.path)}><Paperclip className="mr-1 h-3 w-3" />{f.name ?? f.path.split("/").pop()}</button>
             ))}
             <AppealTimeline events={ev} locale={locale} />
             {a.decision && <p><b>{th ? "ผลพิจารณา" : "Decision"}:</b> {a.decision}</p>}

@@ -45,7 +45,7 @@ function ResetPassword() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-card">
-        <h1 className="text-2xl font-bold text-primary">{t("new_password")}</h1>
+        <h1 className="text-2xl font-bold text-brand-ink">{t("new_password")}</h1>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <Label htmlFor="pw">{t("new_password")}</Label>
         <Input id="pw" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />

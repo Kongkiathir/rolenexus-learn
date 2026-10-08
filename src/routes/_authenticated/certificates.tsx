@@ -47,7 +47,7 @@ function CertificatesPage() {
   if (isLoading) return <LoadingState />;
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">ใบรับรองและ Badge</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">ใบรับรองและ Badge</h1>
       <p className="text-sm text-muted-foreground">ออกได้เฉพาะเมื่อผลเรียนได้รับการรับรองและประกาศแล้ว · ภาพลายเซ็นบน PDF เป็นเพียงภาพ ยังไม่รองรับลายเซ็นดิจิทัลเชิงรหัสจริง ให้ตรวจสอบสถานะผ่าน QR</p>
       <Tabs defaultValue="mine">
         <TabsList className="flex-wrap"><TabsTrigger value="mine">ของฉัน</TabsTrigger><TabsTrigger value="coll">คอลเลกชัน</TabsTrigger>
@@ -98,7 +98,7 @@ function Mine() {
               <Badge variant="outline">{KIND[c.kind]}</Badge><Badge variant={STATUS[c.status]!.v}>{STATUS[c.status]!.th}</Badge>{c.is_demo && <DemoBadge />}
               <span className="font-medium">{c.title_th}</span><span className="font-mono text-xs text-muted-foreground">{c.serial} · {thaiDate(c.issued_at)}</span>
               <span className="ml-auto flex gap-2"><Button size="sm" variant="outline" onClick={() => pdf.mutate(c.id)} disabled={pdf.isPending}>PDF</Button>
-                <Link to="/verify/$code" params={{ code: c.verify_code }} className="text-primary underline">ตรวจสอบ</Link></span>
+                <Link to="/verify/$code" params={{ code: c.verify_code }} className="text-brand-ink underline">ตรวจสอบ</Link></span>
             </li>
           ))}</ul>
         )}
@@ -161,7 +161,7 @@ function Collections() {
 }
 
 type Signer = { name: string; position: string; signature_path: string | null };
-const blank = { id: "", kind: "course_certificate", faculty_id: "", course_id: "", program_id: "", name: "", title_th: "ประกาศนียบัตร", title_en: "Certificate of Completion", body_th: "ได้ผ่านการเรียนรายวิชา", primary_color: "#1f4d3a", accent_color: "#b8912f", number_prefix: "RUS", public_name_mode: "full", active: true, logo_path: null as string | null, signers: [] as Signer[] };
+const blank = { id: "", kind: "course_certificate", faculty_id: "", course_id: "", program_id: "", name: "", title_th: "ประกาศนียบัตร", title_en: "Certificate of Completion", body_th: "ได้ผ่านการเรียนรายวิชา", primary_color: "#1F2937", accent_color: "#D4A017", number_prefix: "RUS", public_name_mode: "full", active: true, logo_path: null as string | null, signers: [] as Signer[] };
 
 function Templates() {
   const { locale } = useI18n();

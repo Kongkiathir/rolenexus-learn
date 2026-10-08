@@ -30,7 +30,7 @@ function Gate() {
         <CloudOff className="mx-auto h-10 w-10 text-destructive" />
         <h1 className="mt-3 text-xl font-bold">ต้องเชื่อมต่ออินเทอร์เน็ต</h1>
         <p className="mt-2 text-sm text-muted-foreground">การชำระเงิน การทำข้อสอบ/ส่งงาน การเปลี่ยนสิทธิ์ และการออกใบรับรอง ทำได้เฉพาะเมื่อออนไลน์</p>
-        <Link to="/offline" search={{ lesson: undefined }} className="mt-4 inline-block text-primary underline">ไปที่บทเรียนออฟไลน์</Link>
+        <Link to="/offline" search={{ lesson: undefined }} className="mt-4 inline-block text-brand-ink underline">ไปที่บทเรียนออฟไลน์</Link>
       </div>
     );
   }

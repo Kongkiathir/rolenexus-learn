@@ -5,13 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * RUS-EdX design system — academic forest green + Rajamangala gold on warm paper.
- * All colors are oklch semantic tokens.
+ * RUS-EdX design system — มทร.สุวรรณภูมิ: gold identity, light airy surfaces, dark-gray text/navigation.
+ * Gold values are UI proposals, not official identity codes. Status and chart colours are separate from brand.
  */
 
 @theme inline {
-  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Noto Serif Thai", Georgia, serif;
+  --font-sans: "Sarabun", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sarabun", "Noto Sans Thai", ui-sans-serif, sans-serif;
+  --color-brand-ink: var(--brand-ink);
+  --color-gold-hover: var(--gold-hover);
+  --color-soft-gold: var(--soft-gold);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -60,46 +65,56 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.982 0.008 85);
-  --foreground: oklch(0.24 0.035 160);
-  --card: oklch(0.995 0.004 85);
-  --card-foreground: oklch(0.24 0.035 160);
-  --popover: oklch(0.995 0.004 85);
-  --popover-foreground: oklch(0.24 0.035 160);
-  --primary: oklch(0.38 0.08 160);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.94 0.02 140);
-  --secondary-foreground: oklch(0.3 0.06 160);
-  --muted: oklch(0.95 0.012 85);
-  --muted-foreground: oklch(0.5 0.03 160);
-  --accent: oklch(0.8 0.13 80);
-  --accent-foreground: oklch(0.25 0.05 70);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.98 0.01 85);
-  --success: oklch(0.55 0.13 150);
-  --success-foreground: oklch(0.98 0.01 85);
-  --warning: oklch(0.82 0.15 75);
-  --warning-foreground: oklch(0.28 0.06 60);
-  --info: oklch(0.55 0.1 230);
-  --info-foreground: oklch(0.98 0.01 85);
-  --border: oklch(0.88 0.02 110);
-  --input: oklch(0.88 0.02 110);
-  --ring: oklch(0.55 0.09 160);
-  --chart-1: oklch(0.38 0.08 160);
-  --chart-2: oklch(0.8 0.13 80);
-  --chart-3: oklch(0.55 0.1 230);
-  --chart-4: oklch(0.55 0.13 150);
-  --chart-5: oklch(0.55 0.2 27);
-  --sidebar: oklch(0.97 0.01 85);
-  --sidebar-foreground: oklch(0.24 0.035 160);
-  --sidebar-primary: oklch(0.38 0.08 160);
-  --sidebar-primary-foreground: oklch(0.98 0.01 85);
-  --sidebar-accent: oklch(0.94 0.02 140);
-  --sidebar-accent-foreground: oklch(0.3 0.06 160);
-  --sidebar-border: oklch(0.88 0.02 110);
-  --sidebar-ring: oklch(0.55 0.09 160);
-  --gradient-hero: linear-gradient(135deg, oklch(0.3 0.07 160) 0%, oklch(0.4 0.09 155) 60%, oklch(0.5 0.1 120) 100%);
-  --shadow-card: 0 1px 2px oklch(0.24 0.035 160 / 6%), 0 8px 24px -12px oklch(0.24 0.035 160 / 18%);
+  /* brand */
+  --gold: #D4A017;
+  --gold-hover: #B8860B;
+  --soft-gold: #FFF7DB;
+  --brand-ink: #1F2937;
+  --nav: #202630;
+  --nav-foreground: #F8F9FB;
+  /* surfaces & text */
+  --background: #F8F9FB;
+  --foreground: #1F2937;
+  --card: #FFFFFF;
+  --card-foreground: #1F2937;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F2937;
+  --primary: var(--gold);
+  --primary-foreground: #1F2937;
+  --secondary: #F1F3F6;
+  --secondary-foreground: #1F2937;
+  --muted: #F1F3F6;
+  --muted-foreground: #4B5563;
+  --accent: var(--soft-gold);
+  --accent-foreground: #1F2937;
+  --border: #E5E7EB;
+  --input: #D1D5DB;
+  --ring: #B8860B;
+  /* status — distinct from brand gold */
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --success: #15803D;
+  --success-foreground: #FFFFFF;
+  --warning: #C2410C;
+  --warning-foreground: #FFFFFF;
+  --info: #1D4ED8;
+  --info-foreground: #FFFFFF;
+  /* charts — separate palette */
+  --chart-1: #1D4ED8;
+  --chart-2: #D4A017;
+  --chart-3: #0F766E;
+  --chart-4: #7C3AED;
+  --chart-5: #B91C1C;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1F2937;
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: #1F2937;
+  --sidebar-accent: var(--soft-gold);
+  --sidebar-accent-foreground: #1F2937;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #B8860B;
+  --gradient-hero: linear-gradient(135deg, #FFF7DB 0%, #FFFFFF 55%, #F8F9FB 100%);
+  --shadow-card: 0 1px 2px rgb(31 41 55 / 5%), 0 4px 12px -6px rgb(31 41 55 / 10%);
 }
 
 @layer base {
@@ -111,9 +126,14 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+  body { line-height: 1.65; }
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  :focus-visible { outline: 2px solid var(--gold-hover); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
 

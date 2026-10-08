@@ -99,7 +99,7 @@ export function PdfViewer({ lessonId, url, readOnly, onPageView }: { lessonId: s
         )}
         <ul className="space-y-2 text-sm">{(notes.data ?? []).map((n) => (
           <li key={n.id} className="rounded border p-2"><div className="flex justify-between text-xs">
-            <button className="text-primary" onClick={() => setPage(n.page)}>{th ? "หน้า" : "p."} {n.page}</button>
+            <button className="text-brand-ink" onClick={() => setPage(n.page)}>{th ? "หน้า" : "p."} {n.page}</button>
             <button onClick={() => del.mutate(n.id)} className="text-muted-foreground">{th ? "ลบ" : "Delete"}</button></div>
             <p className="whitespace-pre-wrap">{n.body}</p></li>
         ))}</ul>

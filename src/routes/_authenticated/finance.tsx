@@ -44,7 +44,7 @@ function FinancePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="font-display text-3xl font-bold text-primary">{th ? "การเงินและรายรับ" : "Finance & revenue"}</h1>
+        <h1 className="font-display text-3xl font-bold text-brand-ink">{th ? "การเงินและรายรับ" : "Finance & revenue"}</h1>
         <span className="flex items-center gap-2 text-sm">Payment Gateway <IntegrationBadge status="demo" /></span>
       </div>
       <Tabs defaultValue="revenue">

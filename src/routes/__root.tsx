@@ -13,6 +13,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { I18nProvider } from "@/lib/i18n";
 import { AppHeader } from "@/components/AppHeader";
+import { BRAND } from "@/lib/brand";
 import { registerPwa } from "@/lib/pwa-register";
 
 import appCss from "../styles.css?url";
@@ -23,16 +24,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">ไม่พบหน้าที่ต้องการ</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          หน้านี้อาจถูกย้ายหรือไม่มีอยู่ในระบบ · Page not found
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            กลับหน้าแรก
           </Link>
         </div>
       </div>
@@ -51,10 +52,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          ไม่สามารถโหลดหน้านี้ได้
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          ระบบขัดข้องชั่วคราว โปรดลองใหม่อีกครั้ง · Something went wrong.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -64,13 +65,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            ลองใหม่
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            กลับหน้าแรก
           </a>
         </div>
       </div>
@@ -83,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#1f4d3a" },
+      { name: "theme-color", content: "#D4A017" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "RUS-EdX" },
       { title: "RUS-EdX — มทร.สุวรรณภูมิ" },
@@ -105,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap",
       },
     ],
   }),
@@ -152,8 +153,28 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
+        <SiteFooter />
         <Toaster richColors position="top-center" />
       </I18nProvider>
     </QueryClientProvider>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="mt-12 bg-nav text-nav-foreground print:hidden">
+      <div className="mx-auto flex max-w-[1800px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center">
+        <span className="shrink-0 rounded-md bg-card p-1.5"><img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={24} height={43} className="h-10 w-auto object-contain" /></span>
+        <div className="text-sm leading-snug">
+          <p className="font-semibold">{BRAND.nameTh}</p>
+          <p className="opacity-80">{BRAND.nameEn}</p>
+          <p className="mt-1 opacity-80">{BRAND.system} · {BRAND.systemTh}</p>
+        </div>
+        <div className="flex gap-4 text-sm sm:ml-auto">
+          <Link to="/help" className="underline-offset-4 hover:underline">ศูนย์ช่วยเหลือ</Link>
+          <a href={BRAND.website} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">rmutsb.ac.th</a>
+        </div>
+      </div>
+    </footer>
   );
 }

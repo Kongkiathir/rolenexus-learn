@@ -8,7 +8,7 @@ export function KpiCard({ label, kpi, unit, locale }: { label: string; kpi?: Kpi
   return (
     <div className="rounded-xl border bg-card p-4">
       <div className="text-sm text-muted-foreground">{label}</div>
-      <div className="mt-1 text-3xl font-bold text-primary">
+      <div className="mt-1 text-3xl font-bold text-brand-ink">
         {kpi?.value == null ? <span className="text-base font-normal text-muted-foreground">{th ? "ข้อมูลไม่เพียงพอ" : "Insufficient data"}</span> : <>{kpi.value}{unit}</>}
       </div>
       {kpi && (

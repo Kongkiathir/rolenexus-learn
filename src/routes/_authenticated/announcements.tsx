@@ -33,7 +33,7 @@ function AnnouncementsPage() {
   if (account?.isAdmin) audiences.push("all");
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">{th ? "ประกาศ" : "Announcements"}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{th ? "ประกาศ" : "Announcements"}</h1>
       {audiences.length > 0 && <AnnouncementComposer scope={{ audiences, faculties: (fac.data ?? []).filter((f) => account?.isAdmin || mine.has(f.id)) }} onDone={() => qc.invalidateQueries({ queryKey: ["announcements"] })} />}
       <AnnouncementList />
     </div>

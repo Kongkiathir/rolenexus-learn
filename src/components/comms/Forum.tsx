@@ -55,7 +55,7 @@ export function Forum({ courseId, canPost, canModerate, uid }: { courseId: strin
           <li key={t.id}><button className="flex w-full flex-wrap items-center gap-2 p-3 text-left hover:bg-muted/50" onClick={() => setOpen(t.id)}>
             <Badge variant="outline">{t.kind === "question" ? (th ? "ถาม" : "Q") : (th ? "อภิปราย" : "Talk")}</Badge>
             <span className="font-medium">{t.title}</span>
-            {t.accepted_post_id && <CheckCircle2 className="h-4 w-4 text-primary" aria-label={th ? "มีคำตอบที่ยอมรับ" : "Answered"} />}
+            {t.accepted_post_id && <CheckCircle2 className="h-4 w-4 text-brand-ink" aria-label={th ? "มีคำตอบที่ยอมรับ" : "Answered"} />}
             {t.is_locked && <Lock className="h-4 w-4 text-muted-foreground" aria-label="locked" />}
             <span className="ml-auto text-xs text-muted-foreground">{(t.forum_posts as unknown as Array<{ count: number }>)[0]?.count ?? 0} {th ? "ตอบ" : "replies"} · {fmtBangkok(t.updated_at, locale)}</span>
           </button></li>

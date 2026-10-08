@@ -66,7 +66,7 @@ function Catalog() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-primary">{locale === "th" ? "แคตตาล็อก" : "Catalog"}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{locale === "th" ? "แคตตาล็อก" : "Catalog"}</h1>
       <Tabs defaultValue="runs" className="mt-6">
         <TabsList className="flex w-full flex-wrap justify-start">
           <TabsTrigger value="runs">{locale === "th" ? "รายวิชา & Coming Soon" : "Courses & Coming Soon"}</TabsTrigger>
@@ -86,7 +86,7 @@ function Catalog() {
                     <AccessBadge access={p.access} price={Number(p.price)} />
                     {p.is_demo && <DemoBadge />}
                   </div>
-                  <Link to="/programs/$programId" params={{ programId: p.id }} className="mt-2 block text-lg font-semibold hover:text-primary">{pick(p.title_th, p.title_en)}</Link>
+                  <Link to="/programs/$programId" params={{ programId: p.id }} className="mt-2 block text-lg font-semibold hover:text-brand-ink">{pick(p.title_th, p.title_en)}</Link>
                   <p className="text-sm text-muted-foreground">
                     {locale === "th" ? `ผ่านเมื่อ: ผ่านวิชาบังคับทั้งหมด และวิชาเลือก ${p.min_electives} วิชา` : `Pass: all required + ${p.min_electives} elective(s)`}
                   </p>

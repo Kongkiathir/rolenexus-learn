@@ -94,7 +94,7 @@ function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <h1 className="font-display text-3xl font-bold text-primary">{th ? "ชำระเงินค่าลงทะเบียน" : "Checkout"}</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-ink">{th ? "ชำระเงินค่าลงทะเบียน" : "Checkout"}</h1>
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-4">
           <div className="rounded-lg border bg-card p-4">
@@ -153,8 +153,8 @@ function CheckoutPage() {
                   return <div key={it.run_id} className="flex justify-between"><span>{c?.code ?? "—"}</span><span>{fmtTHB(it.unit_price, locale)}</span></div>;
                 })}
                 <div className="flex justify-between border-t pt-1"><span>{th ? "รวม" : "Subtotal"}</span><span>{fmtTHB(p.subtotal, locale)}</span></div>
-                {p.bundle_discount > 0 && <div className="flex justify-between text-primary"><span>Bundle {p.bundle_name ? `(${p.bundle_name})` : ""}</span><span>−{fmtTHB(p.bundle_discount, locale)}</span></div>}
-                {p.coupon_discount > 0 && <div className="flex justify-between text-primary"><span>{th ? "คูปอง" : "Coupon"} {coupon}</span><span>−{fmtTHB(p.coupon_discount, locale)}</span></div>}
+                {p.bundle_discount > 0 && <div className="flex justify-between text-brand-ink"><span>Bundle {p.bundle_name ? `(${p.bundle_name})` : ""}</span><span>−{fmtTHB(p.bundle_discount, locale)}</span></div>}
+                {p.coupon_discount > 0 && <div className="flex justify-between text-brand-ink"><span>{th ? "คูปอง" : "Coupon"} {coupon}</span><span>−{fmtTHB(p.coupon_discount, locale)}</span></div>}
                 {p.coupon_error && <p className="text-xs text-destructive">{friendlyError(p.coupon_error, locale)}</p>}
                 <div className="flex justify-between border-t pt-1 text-base font-bold"><span>{th ? "ยอดชำระ" : "Total"}</span><span>{fmtTHB(p.total, locale)}</span></div>
                 <div className="flex justify-between text-xs text-muted-foreground"><span>{th ? `รวม VAT ${(p.vat_rate * 100).toFixed(0)}%` : `incl. VAT ${(p.vat_rate * 100).toFixed(0)}%`}</span><span>{fmtTHB(p.vat_amount, locale)}</span></div>

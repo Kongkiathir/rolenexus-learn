@@ -48,7 +48,7 @@ function CommunityPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-4 py-8">
       <Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:underline">← {d.course.code}</Link>
-      <h1 className="text-3xl font-bold text-primary">{th ? "ชุมชนรายวิชา" : "Course community"} · {th ? d.course.title_th : d.course.title_en || d.course.title_th}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{th ? "ชุมชนรายวิชา" : "Course community"} · {th ? d.course.title_th : d.course.title_en || d.course.title_th}</h1>
       <Tabs defaultValue="ann">
         <TabsList><TabsTrigger value="ann">{th ? "ประกาศ" : "Announcements"}</TabsTrigger><TabsTrigger value="qa">{th ? "ถาม-ตอบ" : "Q&A"}</TabsTrigger><TabsTrigger value="chat">{th ? "แชต" : "Chat"}</TabsTrigger></TabsList>
         <TabsContent value="ann" className="mt-4 space-y-4">
