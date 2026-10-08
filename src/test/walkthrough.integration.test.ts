@@ -222,9 +222,10 @@ describe.skipIf(!run)("walkthrough (live)", () => {
     expect((await a.c.rpc("issue_certificate", { _user: a.id, _kind: "course_certificate", _ref: course })).error).not.toBeNull(); // no grade
     const r1 = await b.c.rpc("issue_certificate", { _user: b.id, _kind: "course_certificate", _ref: course });
     expect(r1.error).toBeNull();
-    cert = r1.data as string;
+    cert = (r1.data as any).id;
+    expect((r1.data as any).duplicate).toBe(false);
     const r2 = await b.c.rpc("issue_certificate", { _user: b.id, _kind: "course_certificate", _ref: course });
-    expect(r2.error ? null : r2.data).toBe(r2.error ? null : cert); // never a second valid copy
+    expect(r2.data).toEqual({ id: cert, duplicate: true }); // never a second valid copy
     expect((await fad.c.rpc("revoke_certificate", { _id: cert, _reason: "" })).error).not.toBeNull();
     expect((await fad.c.rpc("revoke_certificate", { _id: cert, _reason: "ตรวจพบผลการเรียนผิดพลาด" })).error).toBeNull();
     const { data: row } = await admin.from("certificates").select("verify_code").eq("id", cert).single();
