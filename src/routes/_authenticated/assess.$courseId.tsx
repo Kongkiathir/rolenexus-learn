@@ -46,7 +46,7 @@ function AssessPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:underline">← {c.code}</Link>
-      <h1 className="text-3xl font-bold text-primary">{th ? "การประเมินผล" : "Assessment"} · {th ? c.title_th : c.title_en || c.title_th}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{th ? "การประเมินผล" : "Assessment"} · {th ? c.title_th : c.title_en || c.title_th}</h1>
       <Tabs defaultValue="bank">
         <TabsList className="flex-wrap">
           <TabsTrigger value="bank">{th ? "คลังข้อสอบ" : "Question bank"}</TabsTrigger>
@@ -83,7 +83,7 @@ function RunGradebooks({ courseId, th }: { courseId: string; th: boolean }) {
           <li key={r.id} className="flex flex-wrap items-center gap-3 p-4">
             <span className="font-medium">{r.term}</span>
             <GbStatusBadge status={gb?.status ?? "draft"} th={th} />
-            <Link to="/grades/$runId" params={{ runId: r.id }} className="ml-auto text-sm text-primary hover:underline">{th ? "เปิดสมุดคะแนน →" : "Open gradebook →"}</Link>
+            <Link to="/grades/$runId" params={{ runId: r.id }} className="ml-auto text-sm text-brand-ink hover:underline">{th ? "เปิดสมุดคะแนน →" : "Open gradebook →"}</Link>
           </li>
         );
       })}

@@ -91,11 +91,11 @@ function LearnPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <Link to="/courses/$courseId" params={{ courseId: c.id }} className="hover:text-primary">{c.code} {th ? c.title_th : c.title_en}</Link>
+        <Link to="/courses/$courseId" params={{ courseId: c.id }} className="hover:text-brand-ink">{c.code} {th ? c.title_th : c.title_en}</Link>
         {c.content_source === "demo" ? <DemoBadge /> : <Badge variant="outline">Open edX</Badge>}
         {l.block_id && <span className="font-mono text-xs">{l.block_id}</span>}
       </div>
-      <h1 className="font-display text-2xl font-bold text-primary">{th ? l.title_th : l.title_en || l.title_th}</h1>
+      <h1 className="font-display text-2xl font-bold text-brand-ink">{th ? l.title_th : l.title_en || l.title_th}</h1>
       <OfflineSave lessonId={l.id} courseId={c.id} kind={l.kind} allowOffline={!!l.allow_offline} uid={q.data!.uid} onChanged={() => q.refetch()} />
       {l.status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง (เห็นเฉพาะผู้สอน)" : "Draft (staff only)"}</Badge>}
 

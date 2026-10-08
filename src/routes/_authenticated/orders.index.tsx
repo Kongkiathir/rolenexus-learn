@@ -40,7 +40,7 @@ function OrdersPage() {
   if (q.error) return <ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} />;
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl font-bold text-primary">{th ? "คำสั่งซื้อของฉัน" : "My orders"}</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-ink">{th ? "คำสั่งซื้อของฉัน" : "My orders"}</h1>
       {(q.data ?? []).length === 0 ? <EmptyState message={th ? "ยังไม่มีคำสั่งซื้อ" : "No orders yet"} /> : (
         <ul className="divide-y rounded-lg border bg-card">
           {q.data!.map((o) => {

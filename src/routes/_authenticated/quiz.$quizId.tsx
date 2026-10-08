@@ -77,7 +77,7 @@ function QuizPage() {
       <div>
         <Link to="/courses/$courseId" params={{ courseId: quiz.course_id }} className="text-sm text-muted-foreground hover:underline">← {th ? "กลับไปรายวิชา" : "Back to course"}</Link>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <h1 className="text-3xl font-bold text-primary">{quiz.title}</h1>
+          <h1 className="text-3xl font-bold text-brand-ink">{quiz.title}</h1>
           {quiz.is_demo && <DemoBadge />}
         </div>
         {quiz.description && <p className="mt-2 whitespace-pre-wrap text-muted-foreground">{quiz.description}</p>}
@@ -116,7 +116,7 @@ function QuizPage() {
                 <Badge variant={a.status === "in_progress" ? "default" : "secondary"}>{STATUS[a.status][locale]}</Badge>
                 <span className="text-muted-foreground">{fmtBangkok(a.submitted_at ?? a.started_at, locale)}</span>
                 <span className="ml-auto">{a.score != null ? `${Number(a.score)} / ${Number(a.max_score)}` : a.status === "in_progress" ? "" : (th ? "คะแนนยังไม่เปิดเผย" : "Score not released")}</span>
-                <Link to="/attempt/$attemptId" params={{ attemptId: a.id }} className="text-primary hover:underline">{a.status === "in_progress" ? (th ? "ทำต่อ" : "Resume") : (th ? "ดูผล" : "View")}</Link>
+                <Link to="/attempt/$attemptId" params={{ attemptId: a.id }} className="text-brand-ink hover:underline">{a.status === "in_progress" ? (th ? "ทำต่อ" : "Resume") : (th ? "ดูผล" : "View")}</Link>
               </li>
             ))}
           </ul>

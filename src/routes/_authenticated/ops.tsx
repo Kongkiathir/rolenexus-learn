@@ -44,7 +44,7 @@ function OpsPage() {
   if (!isAdmin.data) return <div className="mx-auto max-w-xl p-10"><EmptyState message="เฉพาะผู้ดูแลระบบ" /></div>;
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl font-bold text-primary">Operations Console</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-ink">Operations Console</h1>
       <p className="max-w-3xl text-sm text-muted-foreground">
         ข้อมูลทุกตัวมาจาก agent ที่ติดตั้งบนแม่ข่ายจริง ถ้าไม่มีข้อมูลจะแสดง "ไม่ทราบ" · หน้านี้ไม่ได้ตั้งค่า firewall, Kubernetes, autoscaling หรือทำ backup Open edX ให้เอง — แสดงเฉพาะผลที่แม่ข่ายรายงานเข้ามา
       </p>
@@ -242,7 +242,7 @@ function Drills() {
               <div className="flex flex-wrap items-center gap-2"><b>{d.target}</b><span className="text-muted-foreground">{d.environment} · {fmtBangkok(d.started_at, "th")}</span><Badge variant={v.ok ? "default" : "destructive"}>{v.ok ? "ผ่านเป้าหมาย" : "ไม่ผ่าน/ไม่ครบ"}</Badge></div>
               <div>RTO {d.rto_minutes} นาที {v.rtoMet ? "✓" : "✗"} (เป้า ≤ {rto}) · RPO {d.rpo_minutes ?? "ไม่ทราบ (ไม่ได้ผูก backup)"}{d.rpo_minutes != null && ` นาที ${v.rpoMet ? "✓" : "✗"}`} (เป้า ≤ {rpo})</div>
               <p className="whitespace-pre-wrap text-muted-foreground">{d.verification}</p>
-              <div className="flex flex-wrap gap-2">{d.evidence_paths.map((p) => <button key={p} type="button" className="text-xs text-primary underline" onClick={() => open(p)}>{p.split("/").pop()}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{d.evidence_paths.map((p) => <button key={p} type="button" className="text-xs text-brand-ink underline" onClick={() => open(p)}>{p.split("/").pop()}</button>)}</div>
             </div>
           );
         })}
@@ -299,7 +299,7 @@ function Agents() {
         <div className="flex flex-wrap gap-2"><Input className="max-w-xs" placeholder="ชื่อ เช่น openedx-app-01" value={name} onChange={(e) => setName(e.target.value)} /><select className="rounded-md border bg-background px-2" value={role} onChange={(e) => setRole(e.target.value)}>{["portal", "openedx", "database", "storage", "other"].map((r) => <option key={r}>{r}</option>)}</select><Button size="sm" disabled={!name.trim() || c.isPending} onClick={() => c.mutate()}>สร้าง token</Button></div>
         {token && <div className="space-y-1 rounded-md border border-accent bg-accent/10 p-3"><p className="font-semibold">คัดลอก token นี้ตอนนี้ — จะไม่แสดงอีก</p><code className="block break-all">{token}</code></div>}
         <ol className="ml-5 list-decimal space-y-1 text-muted-foreground">
-          <li>ดาวน์โหลด <a className="text-primary underline" href="/ops/rusedx-agent.sh" download>rusedx-agent.sh</a> ไปไว้ที่ /usr/local/bin บนแม่ข่าย</li>
+          <li>ดาวน์โหลด <a className="text-brand-ink underline" href="/ops/rusedx-agent.sh" download>rusedx-agent.sh</a> ไปไว้ที่ /usr/local/bin บนแม่ข่าย</li>
           <li>สร้าง /etc/rusedx-agent.env ใส่ RUSEDX_URL={origin} และ RUSEDX_TOKEN=…</li>
           <li>ตั้ง cron: <code>* * * * * root /usr/local/bin/rusedx-agent.sh sample</code></li>
           <li>ครอบคำสั่ง backup เดิมด้วย <code>rusedx-agent.sh backup &lt;target&gt; &lt;ไฟล์&gt; -- &lt;คำสั่ง&gt;</code> เพื่อรายงานผลจริง</li>

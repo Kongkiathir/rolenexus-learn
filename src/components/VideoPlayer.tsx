@@ -74,14 +74,14 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
             <Button size="icon" variant="outline" aria-label="bookmark" onClick={() => addBm.mutate()}><Bookmark className="h-4 w-4" /></Button></div>
         )}
         <ul className="space-y-1 text-sm">{data.data?.bookmarks.map((b) => (
-          <li key={b.id} className="flex items-center justify-between"><button className="text-left hover:text-primary" onClick={() => seek(Number(b.t_seconds))}>🔖 {fmtTimestamp(Number(b.t_seconds))} {b.label}</button>
+          <li key={b.id} className="flex items-center justify-between"><button className="text-left hover:text-brand-ink" onClick={() => seek(Number(b.t_seconds))}>🔖 {fmtTimestamp(Number(b.t_seconds))} {b.label}</button>
             <button aria-label="delete" onClick={() => del.mutate({ table: "video_bookmarks", id: b.id })}><Trash2 className="h-3 w-3 text-muted-foreground" /></button></li>
         ))}</ul>
         {!readOnly && (<div className="space-y-2"><Textarea placeholder={th ? "โน้ต ณ เวลาปัจจุบัน" : "Note at current time"} value={note} maxLength={5000} onChange={(e) => setNote(e.target.value)} />
           <Button size="sm" onClick={() => addNote.mutate()} disabled={addNote.isPending}>{th ? "บันทึกโน้ต" : "Save note"}</Button></div>)}
         <ul className="space-y-2 text-sm">{data.data?.notes.map((n) => (
           <li key={n.id} className="rounded border p-2"><div className="flex justify-between">
-            {n.t_seconds !== null ? <button className="font-mono text-xs text-primary" onClick={() => seek(Number(n.t_seconds))}>{fmtTimestamp(Number(n.t_seconds))}</button> : <span />}
+            {n.t_seconds !== null ? <button className="font-mono text-xs text-brand-ink" onClick={() => seek(Number(n.t_seconds))}>{fmtTimestamp(Number(n.t_seconds))}</button> : <span />}
             <button aria-label="delete" onClick={() => del.mutate({ table: "lesson_notes", id: n.id })}><Trash2 className="h-3 w-3 text-muted-foreground" /></button></div>
             <p className="whitespace-pre-wrap">{n.body}</p></li>
         ))}</ul>

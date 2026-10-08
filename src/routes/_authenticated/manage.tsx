@@ -81,7 +81,7 @@ function ManagePage() {
     : q.data!.faculties.filter((f) => acc.data!.roles.some((r) => r.role === "faculty_admin" && r.faculty_id === f.id));
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 text-3xl font-bold text-primary">{locale === "th" ? "จัดการโครงสร้างหลักสูตร" : "Manage catalog"}</h1>
+      <h1 className="mb-6 text-3xl font-bold text-brand-ink">{locale === "th" ? "จัดการโครงสร้างหลักสูตร" : "Manage catalog"}</h1>
       <Tabs defaultValue="faculties">
         <TabsList className="flex w-full flex-wrap justify-start">
           <TabsTrigger value="faculties">{locale === "th" ? "คณะ/หน่วยงาน" : "Faculties"}</TabsTrigger>
@@ -160,7 +160,7 @@ function FacultiesTab({ data, manageable, isAdmin }: { data: Data; manageable: s
               </div>
               {can && (
                 <>
-                  <label className="cursor-pointer text-xs text-primary underline">
+                  <label className="cursor-pointer text-xs text-brand-ink underline">
                     {locale === "th" ? "อัปโหลดโลโก้" : "Upload logo"}
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && uploadLogo(f.id, e.target.files[0])} />
                   </label>

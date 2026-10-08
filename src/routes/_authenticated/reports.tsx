@@ -93,7 +93,7 @@ function ReportsPage() {
   const d = q.data!;
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">{th ? "รายงานตามกำหนดเวลา" : "Scheduled reports"}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{th ? "รายงานตามกำหนดเวลา" : "Scheduled reports"}</h1>
       <section className="grid gap-3 rounded-xl border bg-card p-5 sm:grid-cols-2">
         <div><Label>{th ? "ชื่อรายงาน" : "Name"}</Label><Input value={f.name} maxLength={120} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
         <div><Label>{th ? "ประเภท" : "Type"}</Label><select className={sel} value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{th ? v.th : v.en}</option>)}</select></div>

@@ -168,7 +168,7 @@ function RequestDetail() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <Link to="/requests" className="text-sm text-primary hover:underline">← {th ? "คำขอทั้งหมด" : "All requests"}</Link>
+      <Link to="/requests" className="text-sm text-brand-ink hover:underline">← {th ? "คำขอทั้งหมด" : "All requests"}</Link>
       <header className="flex flex-wrap items-center gap-3">
         <h1 className="font-display text-2xl font-bold">{form.code || (th ? "คำขอใหม่" : "New request")}</h1>
         <StatusBadge status={req.status} />

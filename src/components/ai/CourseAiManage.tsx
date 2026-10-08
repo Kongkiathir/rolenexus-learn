@@ -230,7 +230,7 @@ function Drafts({ courseId }: { courseId: string }) {
                 <Badge variant={d.status === "draft" ? "secondary" : d.status === "approved" ? "default" : "outline"}>{d.status === "draft" ? (th ? "ร่าง รออนุมัติ" : "Draft") : d.status === "approved" ? (th ? "อนุมัติแล้ว" : "Approved") : (th ? "ปฏิเสธ" : "Rejected")}</Badge>
                 <span className="text-xs text-muted-foreground">{d.topic} · {fmtBangkok(d.created_at, locale)}</span></div>
               {d.kind === "question" ? (<div className="mt-2"><p className="font-medium">{p.prompt}</p>
-                <ul className="ml-4 list-disc">{(p.choices ?? []).map((c: { id: string; text: string }) => <li key={c.id} className={p.correct?.includes(c.id) ? "font-semibold text-primary" : ""}>{c.text}{p.correct?.includes(c.id) ? " ✓" : ""}</li>)}</ul>
+                <ul className="ml-4 list-disc">{(p.choices ?? []).map((c: { id: string; text: string }) => <li key={c.id} className={p.correct?.includes(c.id) ? "font-semibold text-brand-ink" : ""}>{c.text}{p.correct?.includes(c.id) ? " ✓" : ""}</li>)}</ul>
                 <p className="text-xs text-muted-foreground">{p.explanation}</p></div>)
                 : (<div className="mt-2"><p className="font-medium">{p.title}</p><p className="line-clamp-6 whitespace-pre-wrap text-muted-foreground">{p.body}</p></div>)}
               <p className="mt-1 text-xs text-muted-foreground">{th ? "อ้างอิง" : "Sources"}: {cites.map((c) => `${c.lesson_title ?? c.source_title}${c.page != null ? ` p.${c.page}` : ""}`).join(", ")}</p>

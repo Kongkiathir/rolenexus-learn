@@ -40,7 +40,7 @@ function AdminPage() {
   if (!acc.data?.isAdmin) return <div className="mx-auto max-w-xl p-8"><ErrorState message={friendlyError(new Error("forbidden"), "th")} /></div>;
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 text-3xl font-bold text-primary">{t("admin")}</h1>
+      <h1 className="mb-6 text-3xl font-bold text-brand-ink">{t("admin")}</h1>
       <Tabs defaultValue="users">
         <TabsList className="flex w-full flex-wrap justify-start">
           <TabsTrigger value="users">{t("users")}</TabsTrigger>

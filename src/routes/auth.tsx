@@ -129,7 +129,7 @@ function AuthPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12">
       <div className="rounded-2xl border bg-card p-6 shadow-card sm:p-8">
-        <h1 className="mb-6 text-2xl font-bold text-primary">RUS-EdX</h1>
+        <h1 className="mb-6 text-2xl font-bold text-brand-ink">RUS-EdX</h1>
         {error && <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
         {info && <p role="status" className="mb-4 rounded-md bg-success/10 p-3 text-sm text-success">{info}</p>}
 

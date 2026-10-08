@@ -49,9 +49,9 @@ export function CourseOutline({ courseId, canTeach, contentSource }: { courseId:
           <ul className="divide-y">{g.rows.map((r) => (
             <li key={r.lesson_id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <span className="flex items-center gap-2">
-                {r.completed ? <CheckCircle2 className="h-4 w-4 text-primary" /> : r.lock_reason ? <Lock className="h-4 w-4 text-muted-foreground" /> : <span className="h-4 w-4" />}
+                {r.completed ? <CheckCircle2 className="h-4 w-4 text-brand-ink" /> : r.lock_reason ? <Lock className="h-4 w-4 text-muted-foreground" /> : <span className="h-4 w-4" />}
                 {r.lock_reason ? <span className="text-muted-foreground">{th ? r.t_th : r.t_en || r.t_th}</span>
-                  : <Link to="/learn/$lessonId" params={{ lessonId: r.lesson_id }} className="font-medium hover:text-primary">{th ? r.t_th : r.t_en || r.t_th}</Link>}
+                  : <Link to="/learn/$lessonId" params={{ lessonId: r.lesson_id }} className="font-medium hover:text-brand-ink">{th ? r.t_th : r.t_en || r.t_th}</Link>}
                 <Badge variant="outline">{KIND_LABEL[r.lesson_kind]?.[locale] ?? r.lesson_kind}</Badge>
                 {r.lesson_status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง" : "Draft"}</Badge>}
               </span>

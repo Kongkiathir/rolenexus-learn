@@ -41,7 +41,7 @@ function Dashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-primary">{t("dashboard")}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{t("dashboard")}</h1>
       {status && status !== "active" && (
         <div role="alert" className="mt-6 rounded-xl border border-warning bg-warning/15 p-5">
           <p className="font-semibold">{status === "pending" ? t("pending_title") : t("suspended_title")}</p>

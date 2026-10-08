@@ -29,42 +29,42 @@ export function AppHeader() {
 
   const links = account ? (
     <>
-      <Link to="/dashboard" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("dashboard")}</Link>
-      <Link to="/catalog" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "แคตตาล็อก" : "Catalog"}</Link>
+      <Link to="/dashboard" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("dashboard")}</Link>
+      <Link to="/catalog" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "แคตตาล็อก" : "Catalog"}</Link>
       {account.canManage && (
-        <Link to="/manage" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
+        <Link to="/manage" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
       )}
-      <Link to="/requests" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
-      <Link to="/my-grades" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ผลการเรียน" : "Grades"}</Link>
-      <Link to="/orders" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "คำสั่งซื้อ" : "Orders"}</Link>
+      <Link to="/requests" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
+      <Link to="/my-grades" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ผลการเรียน" : "Grades"}</Link>
+      <Link to="/orders" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "คำสั่งซื้อ" : "Orders"}</Link>
       {account.canManage && (
-        <Link to="/finance" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "การเงิน" : "Finance"}</Link>
+        <Link to="/finance" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "การเงิน" : "Finance"}</Link>
       )}
-      <Link to="/announcements" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ประกาศ" : "News"}</Link>
-      <Link to="/analytics" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "วิเคราะห์" : "Analytics"}</Link>
-      <Link to="/reports" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "รายงาน" : "Reports"}</Link>
-      <Link to="/certificates" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
-      <Link to="/profile" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("profile")}</Link>
-      <Link to="/help" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+      <Link to="/announcements" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ประกาศ" : "News"}</Link>
+      <Link to="/analytics" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "วิเคราะห์" : "Analytics"}</Link>
+      <Link to="/reports" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "รายงาน" : "Reports"}</Link>
+      <Link to="/certificates" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
+      <Link to="/profile" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("profile")}</Link>
+      <Link to="/help" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
       {account.isAdmin && (
         <>
-          <Link to="/admin" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{t("admin")}</Link>
-          <Link to="/ops" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>Ops</Link>
-          <Link to="/training" className="hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>{locale === "th" ? "อบรม/TOR" : "Training/TOR"}</Link>
+          <Link to="/admin" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("admin")}</Link>
+          <Link to="/ops" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>Ops</Link>
+          <Link to="/training" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "อบรม/TOR" : "Training/TOR"}</Link>
         </>
       )}
     </>
   ) : (
     <>
-      <Link to="/preview" className="hover:text-primary">{t("try_preview")}</Link>
-      <Link to="/help" className="hover:text-primary">{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+      <Link to="/preview" className="hover:text-brand-ink">{t("try_preview")}</Link>
+      <Link to="/help" className="hover:text-brand-ink">{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
     </>
   );
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-primary">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-brand-ink">
           <GraduationCap className="h-6 w-6 text-accent" /> RUS-EdX
         </Link>
         <nav className="hidden items-center gap-5 whitespace-nowrap text-sm 2xl:flex">{links}</nav>

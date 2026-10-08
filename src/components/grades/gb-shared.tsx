@@ -48,7 +48,7 @@ export function WorkflowSteps({ status, th }: { status: string; th: boolean }) {
   return (
     <ol className="flex flex-wrap items-center gap-2 text-xs">
       {order.map((s, i) => (
-        <li key={s} className={`rounded-full border px-3 py-1 ${i <= idx ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+        <li key={s} className={`rounded-full border px-3 py-1 ${i <= idx ? "border-primary bg-primary/10 text-brand-ink" : "text-muted-foreground"}`}>
           {i + 1}. {th ? GB_STATUS[s]!.th : GB_STATUS[s]!.en}
           {s === "draft" && status === "returned" ? (th ? " (ส่งกลับ)" : " (returned)") : ""}
         </li>

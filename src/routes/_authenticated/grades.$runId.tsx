@@ -64,7 +64,7 @@ function GradebookPage() {
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <Link to="/assess/$courseId" params={{ courseId: d.run.course_id }} className="text-sm text-muted-foreground hover:underline">← {course?.code}</Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold text-primary">{th ? "สมุดคะแนน" : "Gradebook"} · {course?.code} ({d.run.term})</h1>
+        <h1 className="text-3xl font-bold text-brand-ink">{th ? "สมุดคะแนน" : "Gradebook"} · {course?.code} ({d.run.term})</h1>
         <GbStatusBadge status={status} th={th} />
         {d.run.is_demo && <DemoBadge />}
         {!d.isStaff && <span className="text-sm text-muted-foreground">{th ? "อ่านอย่างเดียว" : "Read-only"}</span>}

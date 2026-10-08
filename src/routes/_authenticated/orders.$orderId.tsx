@@ -96,7 +96,7 @@ function OrderPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="font-display text-2xl font-bold text-primary">{th ? "คำสั่งซื้อ" : "Order"} {o.order_no} {o.is_demo && <DemoBadge />}</h1>
+        <h1 className="font-display text-2xl font-bold text-brand-ink">{th ? "คำสั่งซื้อ" : "Order"} {o.order_no} {o.is_demo && <DemoBadge />}</h1>
         <Badge variant={paid ? "default" : "secondary"}>{ORDER_STATUS_LABEL[st][locale]}</Badge>
       </div>
 

@@ -43,7 +43,7 @@ function AnalyticsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold text-primary">{th ? "Learning Analytics" : "Learning analytics"}</h1>
+        <h1 className="text-3xl font-bold text-brand-ink">{th ? "Learning Analytics" : "Learning analytics"}</h1>
         <Button asChild variant="outline" size="sm" className="ml-auto"><Link to="/reports"><FileBarChart className="mr-1 h-4 w-4" />{th ? "รายงานตามกำหนดเวลา" : "Scheduled reports"}</Link></Button>
       </div>
       <p className="text-sm text-muted-foreground">{th ? "เวลาเรียนนับเฉพาะช่วงที่แท็บเปิดอยู่ด้านหน้าและมีการใช้งาน (heartbeat ทุก 30 วินาที, idle เกิน 5 นาทีไม่นับ) — การเปิดหน้าทิ้งไว้ไม่นับเป็นเวลาเรียน" : "Only visible, active time counts (30 s heartbeat, 5 min idle timeout)."}</p>
@@ -204,7 +204,7 @@ function ExecTab({ roles, isAdmin, locale }: { roles: Role[]; isAdmin: boolean; 
             <KpiCard label={th ? "ผู้เรียน active" : "Active learners"} kpi={q.data['active_learners']} locale={locale} />
             <div className="rounded-xl border bg-card p-4">
               <div className="text-sm text-muted-foreground">{th ? "รายได้ (รับรู้แล้ว)" : "Recognised revenue"}</div>
-              <div className="mt-1 text-3xl font-bold text-primary">{rev ? revTotal.toLocaleString("th-TH", { maximumFractionDigits: 2 }) + " ฿" : "—"}</div>
+              <div className="mt-1 text-3xl font-bold text-brand-ink">{rev ? revTotal.toLocaleString("th-TH", { maximumFractionDigits: 2 }) + " ฿" : "—"}</div>
               <p className="mt-2 text-xs text-muted-foreground">{th ? "สูตร: ผลรวมรายได้จากบัญชีแยกประเภท (ledger) ที่ยืนยันการรับเงินแล้ว ไม่รวมยอดค้างชำระและ DEMO · " : "Ledger revenue only · "}{q.data['period']}</p>
               {(rev?.series ?? []).map((x) => <div key={x['period']} className="text-xs">{x['period']}: {Number(x['revenue']).toLocaleString("th-TH")} ฿</div>)}
             </div>

@@ -54,7 +54,7 @@ function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-8 px-4 py-10">
-      <h1 className="text-3xl font-bold text-primary">{t("profile")}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{t("profile")}</h1>
       <form className="space-y-4 rounded-xl border bg-card p-6 shadow-card" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
         <div className="space-y-1.5">

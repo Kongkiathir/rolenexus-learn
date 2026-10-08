@@ -97,7 +97,7 @@ function AssignmentPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <Link to="/courses/$courseId" params={{ courseId: a.course_id }} className="text-sm text-muted-foreground hover:underline">← {th ? "กลับไปรายวิชา" : "Back to course"}</Link>
-      <div className="flex flex-wrap items-center gap-2"><h1 className="text-3xl font-bold text-primary">{a.title}</h1>{a.is_demo && <DemoBadge />}</div>
+      <div className="flex flex-wrap items-center gap-2"><h1 className="text-3xl font-bold text-brand-ink">{a.title}</h1>{a.is_demo && <DemoBadge />}</div>
       <p className="text-sm">{th ? "กำหนดส่ง" : "Due"} <b>{fmtBangkok(a.due_at, locale)}</b>
         {a.allow_late && <> · {th ? "รับงานช้า" : "Late accepted"}{a.late_until ? ` ${th ? "ถึง" : "until"} ${fmtBangkok(a.late_until, locale)}` : ""} ({th ? "ระบุว่าส่งช้า" : "marked late"})</>}</p>
       {a.instructions && <p className="whitespace-pre-wrap rounded-xl border bg-card p-4">{a.instructions}</p>}
@@ -142,7 +142,7 @@ function AssignmentPage() {
                   </li>
                 ))}
               </ul>
-              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-primary">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-brand-ink">
                 <input type="file" multiple className="sr-only" disabled={uploading} onChange={(e) => { void upload(e.target.files); e.target.value = ""; }} />
                 <Paperclip className="h-4 w-4" />{uploading ? "…" : th ? `แนบไฟล์ (ไม่เกิน ${a.max_files} ไฟล์, ไฟล์ละ 20MB)` : `Attach files (max ${a.max_files}, 20MB each)`}
               </label>

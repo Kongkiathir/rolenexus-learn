@@ -50,7 +50,7 @@ function MyGrades() {
   const { official, appeals, runIds, uid } = q.data!;
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">{th ? "ผลการเรียนของฉัน" : "My grades"}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{th ? "ผลการเรียนของฉัน" : "My grades"}</h1>
       <p className="text-sm text-muted-foreground">{th ? "แสดงเฉพาะผลที่ประกาศอย่างเป็นทางการแล้ว" : "Only officially published results are shown"}</p>
       {!runIds.length ? <EmptyState message={th ? "ยังไม่มีผลการเรียนที่ประกาศ" : "No published grades yet"} /> : runIds.map((rid) => {
         const hist = official.filter((x) => x.run_id === rid);
@@ -63,7 +63,7 @@ function MyGrades() {
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-lg font-semibold">{run?.courses?.code} · {th ? run?.courses?.title_th : run?.courses?.title_en || run?.courses?.title_th} ({run?.term})</h2>
               {run?.is_demo && <DemoBadge />}
-              <span className="ml-auto text-3xl font-bold text-primary">{cur.letter}</span>
+              <span className="ml-auto text-3xl font-bold text-brand-ink">{cur.letter}</span>
             </div>
             <p className="text-sm">{th ? "คะแนนรวม" : "Total"} {Number(cur.total).toFixed(2)} · {th ? "เวอร์ชัน" : "version"} {cur.version}</p>
             {hist.length > 1 && (
@@ -75,7 +75,7 @@ function MyGrades() {
               <div key={a.id} className="space-y-1 rounded-md border p-3 text-sm">
                 <div className="flex items-center gap-2"><b>{th ? "คำอุทธรณ์" : "Appeal"}</b><Badge variant="outline">{APPEAL_STATUS[a.status]?.[locale]}</Badge></div>
                 <p className="whitespace-pre-wrap">{a.reason}</p>
-                {(a.evidence as Array<{ path: string; name?: string }>).map((f) => <button key={f.path} type="button" className="mr-3 inline-flex items-center text-primary hover:underline" onClick={() => openEvidence(f.path)}><Paperclip className="mr-1 h-3 w-3" />{f.name ?? "file"}</button>)}
+                {(a.evidence as Array<{ path: string; name?: string }>).map((f) => <button key={f.path} type="button" className="mr-3 inline-flex items-center text-brand-ink hover:underline" onClick={() => openEvidence(f.path)}><Paperclip className="mr-1 h-3 w-3" />{f.name ?? "file"}</button>)}
                 <AppealTimeline events={[...(a.grade_appeal_events ?? [])].sort((x, y) => x.created_at.localeCompare(y.created_at))} locale={locale} />
                 {a.decision && <p><b>{th ? "ผลพิจารณา" : "Decision"}:</b> {a.decision}</p>}
               </div>

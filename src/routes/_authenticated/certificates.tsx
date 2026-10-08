@@ -47,7 +47,7 @@ function CertificatesPage() {
   if (isLoading) return <LoadingState />;
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">ใบรับรองและ Badge</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">ใบรับรองและ Badge</h1>
       <p className="text-sm text-muted-foreground">ออกได้เฉพาะเมื่อผลเรียนได้รับการรับรองและประกาศแล้ว · ภาพลายเซ็นบน PDF เป็นเพียงภาพ ยังไม่รองรับลายเซ็นดิจิทัลเชิงรหัสจริง ให้ตรวจสอบสถานะผ่าน QR</p>
       <Tabs defaultValue="mine">
         <TabsList className="flex-wrap"><TabsTrigger value="mine">ของฉัน</TabsTrigger><TabsTrigger value="coll">คอลเลกชัน</TabsTrigger>
@@ -98,7 +98,7 @@ function Mine() {
               <Badge variant="outline">{KIND[c.kind]}</Badge><Badge variant={STATUS[c.status]!.v}>{STATUS[c.status]!.th}</Badge>{c.is_demo && <DemoBadge />}
               <span className="font-medium">{c.title_th}</span><span className="font-mono text-xs text-muted-foreground">{c.serial} · {thaiDate(c.issued_at)}</span>
               <span className="ml-auto flex gap-2"><Button size="sm" variant="outline" onClick={() => pdf.mutate(c.id)} disabled={pdf.isPending}>PDF</Button>
-                <Link to="/verify/$code" params={{ code: c.verify_code }} className="text-primary underline">ตรวจสอบ</Link></span>
+                <Link to="/verify/$code" params={{ code: c.verify_code }} className="text-brand-ink underline">ตรวจสอบ</Link></span>
             </li>
           ))}</ul>
         )}

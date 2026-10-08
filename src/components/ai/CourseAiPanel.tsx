@@ -53,7 +53,7 @@ export function CourseAiPanel({ courseId }: { courseId: string }) {
   return (
     <section className="mt-8 rounded-xl border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <Bot className="h-5 w-5 text-primary" />
+        <Bot className="h-5 w-5 text-brand-ink" />
         <h2 className="text-xl font-semibold">{th ? "ผู้ช่วย AI รายวิชา" : "Course AI assistant"}</h2>
         <Badge variant="outline">RAG</Badge>
       </div>

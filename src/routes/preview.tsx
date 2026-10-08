@@ -51,7 +51,7 @@ function Preview() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-primary">{t("guest_title")}</h1>
+      <h1 className="text-3xl font-bold text-brand-ink">{t("guest_title")}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{t("demo_notice")}</p>
       {!d.settings.enabled ? (
         <div className="mt-8"><EmptyState message={t("guest_disabled")} /></div>
@@ -69,7 +69,7 @@ function Preview() {
                 <Button onClick={() => start.mutate()} disabled={start.isPending}>{start.isPending ? t("loading") : t("guest_start")}</Button>
               </>
             )}
-            <Link to="/auth" search={{ mode: "signup" }} className="ml-auto text-sm text-primary underline">{t("guest_signup_cta")}</Link>
+            <Link to="/auth" search={{ mode: "signup" }} className="ml-auto text-sm text-brand-ink underline">{t("guest_signup_cta")}</Link>
           </div>
           {err && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{err}</p>}
 
@@ -93,7 +93,7 @@ function Preview() {
                             onClick={() => view.mutate(l.id)}
                             className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
                           >
-                            {locked ? <Lock className="h-4 w-4" /> : <Eye className="h-4 w-4 text-primary" />}
+                            {locked ? <Lock className="h-4 w-4" /> : <Eye className="h-4 w-4 text-brand-ink" />}
                             {pick(l.title_th, l.title_en)}
                           </button>
                         </li>

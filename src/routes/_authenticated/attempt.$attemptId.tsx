@@ -302,7 +302,7 @@ function Results({ s }: { s: State }) {
         <p className="mt-1 text-sm text-muted-foreground">
           {s.status === "auto_submitted" ? (th ? "ส่งอัตโนมัติเมื่อหมดเวลา" : "Auto-submitted at time-up") : (th ? "ส่งแล้ว" : "Submitted")} · {fmtBangkok(s.submitted_at, locale)}
         </p>
-        <p className="mt-4 text-3xl font-bold text-primary">
+        <p className="mt-4 text-3xl font-bold text-brand-ink">
           {s.score_released ? `${Number(s.score)} / ${Number(s.max_score)}` : (th ? "คะแนนยังไม่เปิดเผย" : "Score not released yet")}
         </p>
         {!s.key_released && <p className="mt-2 text-sm text-muted-foreground">{th ? "เฉลยจะแสดงตามเวลาที่ผู้สอนกำหนด" : "The answer key appears when the instructor allows it."}</p>}

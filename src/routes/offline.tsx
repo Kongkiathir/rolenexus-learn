@@ -37,7 +37,7 @@ function OfflinePage() {
   if (lesson) return <OfflineLessonView uid={uid} id={lesson} />;
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
-      <div className="flex flex-wrap items-center gap-2"><h1 className="text-3xl font-bold text-primary">บทเรียนออฟไลน์</h1>{!online && <Badge variant="destructive"><CloudOff className="mr-1 h-3 w-3" />ออฟไลน์</Badge>}</div>
+      <div className="flex flex-wrap items-center gap-2"><h1 className="text-3xl font-bold text-brand-ink">บทเรียนออฟไลน์</h1>{!online && <Badge variant="destructive"><CloudOff className="mr-1 h-3 w-3" />ออฟไลน์</Badge>}</div>
       <p className="text-sm text-muted-foreground">เก็บเฉพาะบทเรียนที่ผู้สอนอนุญาต สำเนาจะหมดอายุภายใน 7 วันหรือเมื่อสิทธิ์เรียนหมด · การชำระเงิน การสอบ การเปลี่ยนสิทธิ์ และการออกใบรับรอง ต้องออนไลน์เท่านั้น</p>
       {items === null ? <LoadingState /> : !items.length ? <EmptyState message="ยังไม่มีบทเรียนที่บันทึกไว้" /> : (
         <ul className="divide-y rounded-xl border bg-card">{items.map((l) => (
@@ -49,7 +49,7 @@ function OfflinePage() {
           </li>
         ))}</ul>
       )}
-      {online && <Link to="/dashboard" className="text-sm text-primary underline">กลับหน้าหลัก</Link>}
+      {online && <Link to="/dashboard" className="text-sm text-brand-ink underline">กลับหน้าหลัก</Link>}
     </div>
   );
 }
@@ -74,7 +74,7 @@ function OfflineLessonView({ uid, id }: { uid: string; id: string }) {
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-6">
       <Link to="/offline" search={{ lesson: undefined }} className="text-sm text-muted-foreground hover:underline">← บทเรียนออฟไลน์</Link>
-      <h1 className="text-2xl font-bold text-primary">{l.title}</h1>
+      <h1 className="text-2xl font-bold text-brand-ink">{l.title}</h1>
       <p className="text-xs text-muted-foreground">{l.course_title} · โหมดออฟไลน์</p>
       {l.kind === "text" && <><div className="whitespace-pre-wrap rounded-xl border bg-card p-4 text-sm">{l.body}</div><Button onClick={() => complete("lesson_complete")} disabled={done}>{done ? "บันทึกแล้ว" : "เรียนจบบทนี้"}</Button></>}
       {l.kind === "video" && url && <OfflineVideo url={url} onComplete={(pct) => complete("video_complete", { pct })} />}

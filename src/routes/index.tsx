@@ -45,7 +45,7 @@ function Index() {
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((f) => (
           <div key={f.en} className="rounded-xl border bg-card p-6 shadow-card">
-            <f.icon className="mb-3 h-6 w-6 text-primary" />
+            <f.icon className="mb-3 h-6 w-6 text-brand-ink" />
             <p className="font-medium">{locale === "th" ? f.th : f.en}</p>
           </div>
         ))}
