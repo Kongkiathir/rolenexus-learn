@@ -2312,6 +2312,48 @@ export type Database = {
           },
         ]
       }
+      helpdesk_tickets: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          replied_by: string | null
+          role_context: string
+          staff_reply: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          category?: string
+          created_at?: string
+          id?: string
+          replied_by?: string | null
+          role_context?: string
+          staff_reply?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          replied_by?: string | null
+          role_context?: string
+          staff_reply?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       integration_adapters: {
         Row: {
           key: string
@@ -5192,6 +5234,202 @@ export type Database = {
             columns: ["agent_id"]
             isOneToOne: false
             referencedRelation: "ops_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tor_items: {
+        Row: {
+          blocker: string | null
+          code: string
+          evidence: string | null
+          implementation: string | null
+          requirement: string | null
+          section: string
+          sort_order: number
+          status: string
+          test_ref: string | null
+          title: string | null
+          updated_at: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          blocker?: string | null
+          code: string
+          evidence?: string | null
+          implementation?: string | null
+          requirement?: string | null
+          section: string
+          sort_order: number
+          status?: string
+          test_ref?: string | null
+          title?: string | null
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          blocker?: string | null
+          code?: string
+          evidence?: string | null
+          implementation?: string | null
+          requirement?: string | null
+          section?: string
+          sort_order?: number
+          status?: string
+          test_ref?: string | null
+          title?: string | null
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: []
+      }
+      training_attendees: {
+        Row: {
+          attended: boolean | null
+          created_at: string
+          email: string | null
+          eval_comment: string | null
+          eval_score: number | null
+          full_name: string
+          id: string
+          quiz_max: number | null
+          quiz_score: number | null
+          session_id: string
+          user_id: string | null
+        }
+        Insert: {
+          attended?: boolean | null
+          created_at?: string
+          email?: string | null
+          eval_comment?: string | null
+          eval_score?: number | null
+          full_name: string
+          id?: string
+          quiz_max?: number | null
+          quiz_score?: number | null
+          session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          attended?: boolean | null
+          created_at?: string
+          email?: string | null
+          eval_comment?: string | null
+          eval_score?: number | null
+          full_name?: string
+          id?: string
+          quiz_max?: number | null
+          quiz_score?: number | null
+          session_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_attendees_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "training_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      training_sessions: {
+        Row: {
+          audience: string
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          evidence_note: string | null
+          id: string
+          is_demo: boolean
+          location: string | null
+          meeting_url: string | null
+          mode: string
+          quiz_url: string | null
+          starts_at: string
+          status: string
+          title: string
+          trainer: string
+        }
+        Insert: {
+          audience: string
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          evidence_note?: string | null
+          id?: string
+          is_demo?: boolean
+          location?: string | null
+          meeting_url?: string | null
+          mode: string
+          quiz_url?: string | null
+          starts_at: string
+          status?: string
+          title: string
+          trainer: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          evidence_note?: string | null
+          id?: string
+          is_demo?: boolean
+          location?: string | null
+          meeting_url?: string | null
+          mode?: string
+          quiz_url?: string | null
+          starts_at?: string
+          status?: string
+          title?: string
+          trainer?: string
+        }
+        Relationships: []
+      }
+      training_videos: {
+        Row: {
+          audience: string
+          created_at: string
+          created_by: string | null
+          duration_seconds: number
+          id: string
+          session_id: string | null
+          title: string
+          topic: string
+          url: string
+        }
+        Insert: {
+          audience: string
+          created_at?: string
+          created_by?: string | null
+          duration_seconds: number
+          id?: string
+          session_id?: string | null
+          title: string
+          topic: string
+          url: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          duration_seconds?: number
+          id?: string
+          session_id?: string | null
+          title?: string
+          topic?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_videos_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "training_sessions"
             referencedColumns: ["id"]
           },
         ]
