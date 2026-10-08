@@ -49,6 +49,7 @@ describe.skipIf(!run)("test-account audit (live)", () => {
   }, 60_000);
   afterAll(async () => {
     for (const id of users) {
+      await db.from("notification_preferences").delete().eq("user_id", id);
       const removed = await db.auth.admin.deleteUser(id);
       if (removed.error) throw removed.error;
     }
@@ -91,13 +92,11 @@ describe.skipIf(!run)("test-account audit (live)", () => {
     const safe = await db.rpc("audit_safe_data", { v: { password: "not-real", nested: [{ answer_key: "A", token_hash: "not-real", label: "visible" }] } });
     expect(safe.error).toBeNull();
     expect(safe.data).toEqual({ password: "[REDACTED]", nested: [{ answer_key: "[REDACTED]", token_hash: "[REDACTED]", label: "visible" }] });
-    // profiles INSERT was not covered by the original UPDATE-only audit trigger;
-    // user_roles UPDATE likewise now has a test-only trigger (coverage tested below).
-    const role = await admin.from("user_roles").select("id").eq("user_id", adminId).single();
-    expect(role.error).toBeNull();
-    const update = await admin.from("user_roles").update({ role: "admin" }).eq("id", role.data!.id);
+    const insert = await learner.from("notification_preferences").insert({ user_id: learnerId });
+    expect(insert.error).toBeNull();
+    const update = await learner.from("notification_preferences").update({ channels: { forum: { email: true } } }).eq("user_id", learnerId);
     expect(update.error).toBeNull();
-    const logs = await admin.from("audit_logs").select("*").eq("actor_id", adminId).eq("table_name", "user_roles").eq("action", "UPDATE");
+    const logs = await admin.from("audit_logs").select("*").eq("actor_id", learnerId).eq("table_name", "notification_preferences").eq("action", "UPDATE");
     expect(logs.data).toHaveLength(1);
     expect(logs.data![0].actor_is_test).toBe(true);
   });
