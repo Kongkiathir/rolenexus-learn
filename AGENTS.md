@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- External platform display aliases live in `src/lib/presentation-labels.ts`; preserve persisted IDs and provider contracts. Why: presentation naming must not break existing integrations or historical records.
 - Authorization = Postgres RLS + SECURITY DEFINER helpers (`session_ok`, `can_view_course`, `can_teach_course`, `is_faculty_admin`, `course_faculty`…); UI checks are cosmetic. Why: direct API calls must be blocked; helpers avoid RLS recursion.
 - Roles live in `user_roles` scoped by faculty_id OR course_id (faculty covers its courses). Why: no privilege data on profiles.
 - Account status only via `admin_set_account_status` (reason) + auth ban. Audit rows come from triggers (`auth.uid()`); service-role writes add their own audit row. Why: unforgeable audit.

@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "RUS-EdX" },
       { title: "RUS-EdX — มทร.สุวรรณภูมิ" },
-      { name: "description", content: "พอร์ทัลการเรียนรู้ออนไลน์และส่วนต่อขยาย Open edX ของมหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ" },
+      { name: "description", content: "พอร์ทัลการเรียนรู้ออนไลน์ของมหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ" },
       { property: "og:title", content: "RUS-EdX — มทร.สุวรรณภูมิ" },
       { property: "og:description", content: "พอร์ทัลการเรียนรู้ออนไลน์ของ มทร.สุวรรณภูมิ" },
       { property: "og:type", content: "website" },

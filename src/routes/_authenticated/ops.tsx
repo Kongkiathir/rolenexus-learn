@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
+import { platformLabel } from "@/lib/presentation-labels";
 import { fmtBangkok } from "@/lib/run-rules";
 import { agentHealth, backupCompliance, drillVerdict, TARGETS, type Health, type MetricRow } from "@/lib/ops/ops-rules";
 import { createAgent, retryAlerts, revokeAgent, sendTestAlert, uploadLoadTest } from "@/lib/ops/ops.functions";
@@ -46,7 +47,7 @@ function OpsPage() {
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-8">
       <h1 className="font-display text-3xl font-bold text-brand-ink">Operations Console</h1>
       <p className="max-w-3xl text-sm text-muted-foreground">
-        ข้อมูลทุกตัวมาจาก agent ที่ติดตั้งบนแม่ข่ายจริง ถ้าไม่มีข้อมูลจะแสดง "ไม่ทราบ" · หน้านี้ไม่ได้ตั้งค่า firewall, Kubernetes, autoscaling หรือทำ backup Open edX ให้เอง — แสดงเฉพาะผลที่แม่ข่ายรายงานเข้ามา
+        ข้อมูลทุกตัวมาจาก agent ที่ติดตั้งบนแม่ข่ายจริง ถ้าไม่มีข้อมูลจะแสดง "ไม่ทราบ" · หน้านี้ไม่ได้ตั้งค่า firewall, Kubernetes, autoscaling หรือทำ backup ระบบการเรียนรู้ ให้เอง — แสดงเฉพาะผลที่แม่ข่ายรายงานเข้ามา
       </p>
       <Tabs defaultValue="overview">
         <TabsList className="flex h-auto flex-wrap">
@@ -106,7 +107,7 @@ function Overview() {
             const svc = (latest as any)?.services ?? {};
             return (
               <div key={a.id} className="space-y-2 rounded-xl border bg-card p-4">
-                <div className="flex items-center justify-between gap-2"><div className="font-semibold">{a.name} <span className="text-xs text-muted-foreground">({a.role}{a.hostname ? ` · ${a.hostname}` : ""})</span></div><span className={`rounded px-2 py-0.5 text-xs ${HEALTH[h].cls}`}>{HEALTH[h].th}</span></div>
+                <div className="flex items-center justify-between gap-2"><div className="font-semibold">{a.name} <span className="text-xs text-muted-foreground">({platformLabel(a.role)}{a.hostname ? ` · ${a.hostname}` : ""})</span></div><span className={`rounded px-2 py-0.5 text-xs ${HEALTH[h].cls}`}>{HEALTH[h].th}</span></div>
                 <p className="text-xs text-muted-foreground">ข้อมูลล่าสุด: {latest ? fmtBangkok(latest.collected_at, "th") : "ไม่เคยได้รับ"}</p>
                 {(["cpu_pct", "mem_pct", "disk_pct"] as const).map((k) => (
                   <div key={k} className="grid grid-cols-[4rem_4.5rem_1fr] items-center gap-2 text-sm"><span>{k === "cpu_pct" ? "CPU" : k === "mem_pct" ? "RAM" : "Disk"}</span><b>{fmt(h === "unknown" ? null : latest?.[k])}</b><Spark rows={rows} k={k} /></div>
@@ -121,7 +122,7 @@ function Overview() {
       <div className="rounded-xl border bg-card p-4">
         <h2 className="mb-2 font-semibold">สถานะการเชื่อมต่อระบบภายนอก</h2>
         {ints.isLoading ? <LoadingState /> : ints.error ? <ErrorState message="โหลดไม่ได้" /> : (
-          <div className="flex flex-wrap gap-2">{(ints.data as any[] ?? []).map((i) => <Badge key={i.key} variant={i.status === "verified" ? "default" : "outline"}>{i.name_th}: {String(i.effective ?? i.status).toUpperCase()}</Badge>)}</div>
+          <div className="flex flex-wrap gap-2">{(ints.data as any[] ?? []).map((i) => <Badge key={i.key} variant={i.status === "verified" ? "default" : "outline"}>{platformLabel(i.name_th)}: {String(i.effective ?? i.status).toUpperCase()}</Badge>)}</div>
         )}
       </div>
     </div>
@@ -141,7 +142,7 @@ function Alerts() {
       <p className="text-xs text-muted-foreground">LINE ต้องมี Channel access token และ LINE ID ปลายทาง (แท็บตั้งค่า) · อีเมลยังไม่ได้เชื่อมผู้ให้บริการ · ระบบจะลองส่งทุกครั้งที่ agent ส่งข้อมูลเข้ามา</p>
       {q.isLoading ? <LoadingState /> : !q.data!.length ? <EmptyState message="ยังไม่มีการแจ้งเตือน" /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead><tr className="border-b text-left"><th className="p-2">เวลา</th><th>ระดับ</th><th>ข้อความ</th><th>Email</th><th>LINE</th><th>สถานะ</th></tr></thead>
-          <tbody>{q.data!.map((a) => <tr key={a.id} className="border-b align-top"><td className="whitespace-nowrap p-2">{fmtBangkok(a.created_at, "th")}</td><td><Badge variant={a.severity === "critical" ? "destructive" : "secondary"}>{a.severity}</Badge></td><td className="max-w-md">{a.message}{a.last_error && <div className="text-xs text-destructive">{a.last_error}</div>}</td><td>{ST[a.email_status]}</td><td>{ST[a.line_status]}</td><td>{a.resolved_at ? "คลี่คลายแล้ว" : "เปิดอยู่"}</td></tr>)}</tbody></table></div>
+          <tbody>{q.data!.map((a) => <tr key={a.id} className="border-b align-top"><td className="whitespace-nowrap p-2">{fmtBangkok(a.created_at, "th")}</td><td><Badge variant={a.severity === "critical" ? "destructive" : "secondary"}>{a.severity}</Badge></td><td className="max-w-md">{platformLabel(a.message)}{a.last_error && <div className="text-xs text-destructive">{platformLabel(a.last_error)}</div>}</td><td>{ST[a.email_status]}</td><td>{ST[a.line_status]}</td><td>{a.resolved_at ? "คลี่คลายแล้ว" : "เปิดอยู่"}</td></tr>)}</tbody></table></div>
       )}
     </div>
   );
@@ -165,7 +166,7 @@ function Logs() {
       <p className="text-xs text-muted-foreground">เก็บ {s.data?.log_retention_days ?? "…"} วัน (ขั้นต่ำ 90 วัน) · log แก้ไขไม่ได้และลบก่อนครบกำหนดไม่ได้</p>
       <div className="flex flex-wrap gap-2"><select className="rounded-md border bg-background px-2 text-sm" value={level} onChange={(e) => setLevel(e.target.value)}>{["all", "debug", "info", "warn", "error", "critical"].map((l) => <option key={l}>{l}</option>)}</select><Input className="max-w-xs" placeholder="ค้นหาข้อความ" value={term} onChange={(e) => setTerm(e.target.value)} /></div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={friendlyError(q.error, "th")} /> : !q.data!.length ? <EmptyState message="ไม่มี log" /> : (
-        <div className="max-h-[60vh] overflow-auto rounded-xl border bg-card font-mono text-xs">{q.data!.map((l) => <div key={l.id} className="border-b p-2"><span className="text-muted-foreground">{fmtBangkok(l.created_at, "th")}</span> <b className={l.level === "error" || l.level === "critical" ? "text-destructive" : ""}>{l.level.toUpperCase()}</b> [{l.source}] {l.message}</div>)}</div>
+        <div className="max-h-[60vh] overflow-auto rounded-xl border bg-card font-mono text-xs">{q.data!.map((l) => <div key={l.id} className="border-b p-2"><span className="text-muted-foreground">{fmtBangkok(l.created_at, "th")}</span> <b className={l.level === "error" || l.level === "critical" ? "text-destructive" : ""}>{l.level.toUpperCase()}</b> [{platformLabel(l.source)}] {platformLabel(l.message)}</div>)}</div>
       )}
     </div>
   );
@@ -179,13 +180,13 @@ function Backups() {
   return (
     <div className="space-y-3">
       <div className="rounded-xl border bg-card p-3 text-sm">เป้าหมาย: backup ทุกวัน · เก็บ {s.data!.backup_retention_days} วัน · RTO ≤ {s.data!.rto_minutes / 60} ชม. · RPO ≤ {s.data!.rpo_minutes / 60} ชม. — <span className="text-muted-foreground">สถานะด้านล่างมาจากผลที่ agent รายงานเท่านั้น</span></div>
-      {!q.data!.length ? <EmptyState message="ยังไม่มีผล backup ที่รายงานเข้ามา — ยังยืนยันไม่ได้ว่ามี backup (รวมถึง Open edX)" /> : (
+      {!q.data!.length ? <EmptyState message="ยังไม่มีผล backup ที่รายงานเข้ามา — ยังยืนยันไม่ได้ว่ามี backup" /> : (
         <>
           <div className="grid gap-2 md:grid-cols-3">{Object.entries(comp).map(([t, c]) => (
-            <div key={t} className="rounded-xl border bg-card p-3 text-sm"><div className="font-semibold">{t}</div><div>สำเร็จล่าสุด: {c.lastSuccess ? fmtBangkok(c.lastSuccess, "th") : "ไม่มี"}</div><div>RPO: <Badge variant={c.rpoMet ? "default" : "destructive"}>{c.rpoMet ? "ผ่าน" : "ไม่ผ่าน"}</Badge>{c.ageMinutes != null && ` (${Math.round(c.ageMinutes / 60)} ชม.)`}</div>{c.failures24h > 0 && <div className="text-destructive">ล้มเหลว 24 ชม.: {c.failures24h}</div>}</div>
+            <div key={t} className="rounded-xl border bg-card p-3 text-sm"><div className="font-semibold">{platformLabel(t)}</div><div>สำเร็จล่าสุด: {c.lastSuccess ? fmtBangkok(c.lastSuccess, "th") : "ไม่มี"}</div><div>RPO: <Badge variant={c.rpoMet ? "default" : "destructive"}>{c.rpoMet ? "ผ่าน" : "ไม่ผ่าน"}</Badge>{c.ageMinutes != null && ` (${Math.round(c.ageMinutes / 60)} ชม.)`}</div>{c.failures24h > 0 && <div className="text-destructive">ล้มเหลว 24 ชม.: {c.failures24h}</div>}</div>
           ))}</div>
           <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead><tr className="border-b text-left"><th className="p-2">เริ่ม</th><th>เป้าหมาย</th><th>สถานะ</th><th>ขนาด</th><th>Checksum</th><th>ที่เก็บ</th><th>หมดอายุ</th><th>Agent</th></tr></thead>
-            <tbody>{q.data!.map((b: any) => <tr key={b.id} className="border-b"><td className="whitespace-nowrap p-2">{fmtBangkok(b.started_at, "th")}</td><td>{b.target}</td><td><Badge variant={b.status === "succeeded" ? "default" : b.status === "failed" ? "destructive" : "secondary"}>{b.status}</Badge>{b.error && <div className="max-w-xs text-xs text-destructive">{b.error}</div>}</td><td>{b.size_bytes ? `${(b.size_bytes / 1048576).toFixed(1)} MB` : "-"}</td><td className="font-mono text-xs">{b.checksum?.slice(0, 18) ?? "-"}</td><td className="max-w-[12rem] truncate text-xs">{b.location ?? "-"}</td><td className="whitespace-nowrap">{b.expires_at ? fmtBangkok(b.expires_at, "th") : "-"}</td><td>{b.ops_agents?.name}</td></tr>)}</tbody></table></div>
+            <tbody>{q.data!.map((b: any) => <tr key={b.id} className="border-b"><td className="whitespace-nowrap p-2">{fmtBangkok(b.started_at, "th")}</td><td>{platformLabel(b.target)}</td><td><Badge variant={b.status === "succeeded" ? "default" : b.status === "failed" ? "destructive" : "secondary"}>{b.status}</Badge>{b.error && <div className="max-w-xs text-xs text-destructive">{platformLabel(b.error)}</div>}</td><td>{b.size_bytes ? `${(b.size_bytes / 1048576).toFixed(1)} MB` : "-"}</td><td className="font-mono text-xs">{b.checksum?.slice(0, 18) ?? "-"}</td><td className="max-w-[12rem] truncate text-xs">{b.location ?? "-"}</td><td className="whitespace-nowrap">{b.expires_at ? fmtBangkok(b.expires_at, "th") : "-"}</td><td>{b.ops_agents?.name}</td></tr>)}</tbody></table></div>
         </>
       )}
     </div>
@@ -223,8 +224,8 @@ function Drills() {
     <div className="grid gap-4 xl:grid-cols-[24rem_1fr]">
       <form className="space-y-2 rounded-xl border bg-card p-4 text-sm" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <h2 className="font-semibold">บันทึกผลซ้อมกู้คืน</h2>
-        <label className="block">Backup ที่ใช้<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.backup} onChange={(e) => setF({ ...f, backup: e.target.value })}><option value="">— ไม่ได้มาจาก backup ที่รายงานเข้าระบบ —</option>{backups.data?.map((b) => <option key={b.id} value={b.id}>{b.target} · {fmtBangkok(b.started_at, "th")}</option>)}</select></label>
-        {!f.backup && <label className="block">ระบบ<Input value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></label>}
+        <label className="block">Backup ที่ใช้<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.backup} onChange={(e) => setF({ ...f, backup: e.target.value })}><option value="">— ไม่ได้มาจาก backup ที่รายงานเข้าระบบ —</option>{backups.data?.map((b) => <option key={b.id} value={b.id}>{platformLabel(b.target)} · {fmtBangkok(b.started_at, "th")}</option>)}</select></label>
+        {!f.backup && <label className="block">ระบบ<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })}>{["portal_db", "openedx_mysql", "openedx_mongo", "media", "config", "other"].map((target) => <option key={target} value={target}>{platformLabel(target)}</option>)}</select></label>}
         <label className="block">สภาพแวดล้อมที่กู้คืน<Input required value={f.env} placeholder="เช่น staging-restore-01" onChange={(e) => setF({ ...f, env: e.target.value })} /></label>
         <label className="block">เวลาสมมติเกิดเหตุ<Input type="datetime-local" value={f.incident} onChange={(e) => setF({ ...f, incident: e.target.value })} /></label>
         <label className="block">เริ่มกู้คืน<Input type="datetime-local" required value={f.started} onChange={(e) => setF({ ...f, started: e.target.value })} /></label>
@@ -239,7 +240,7 @@ function Drills() {
           const v = drillVerdict(d, rto, rpo);
           return (
             <div key={d.id} className="space-y-1 rounded-xl border bg-card p-3 text-sm">
-              <div className="flex flex-wrap items-center gap-2"><b>{d.target}</b><span className="text-muted-foreground">{d.environment} · {fmtBangkok(d.started_at, "th")}</span><Badge variant={v.ok ? "default" : "destructive"}>{v.ok ? "ผ่านเป้าหมาย" : "ไม่ผ่าน/ไม่ครบ"}</Badge></div>
+              <div className="flex flex-wrap items-center gap-2"><b>{platformLabel(d.target)}</b><span className="text-muted-foreground">{d.environment} · {fmtBangkok(d.started_at, "th")}</span><Badge variant={v.ok ? "default" : "destructive"}>{v.ok ? "ผ่านเป้าหมาย" : "ไม่ผ่าน/ไม่ครบ"}</Badge></div>
               <div>RTO {d.rto_minutes} นาที {v.rtoMet ? "✓" : "✗"} (เป้า ≤ {rto}) · RPO {d.rpo_minutes ?? "ไม่ทราบ (ไม่ได้ผูก backup)"}{d.rpo_minutes != null && ` นาที ${v.rpoMet ? "✓" : "✗"}`} (เป้า ≤ {rpo})</div>
               <p className="whitespace-pre-wrap text-muted-foreground">{d.verification}</p>
               <div className="flex flex-wrap gap-2">{d.evidence_paths.map((p) => <button key={p} type="button" className="text-xs text-brand-ink underline" onClick={() => open(p)}>{p.split("/").pop()}</button>)}</div>
@@ -296,7 +297,7 @@ function Agents() {
     <div className="space-y-4 text-sm">
       <div className="space-y-2 rounded-xl border bg-card p-4">
         <h2 className="font-semibold">เพิ่ม agent บนแม่ข่าย</h2>
-        <div className="flex flex-wrap gap-2"><Input className="max-w-xs" placeholder="ชื่อ เช่น openedx-app-01" value={name} onChange={(e) => setName(e.target.value)} /><select className="rounded-md border bg-background px-2" value={role} onChange={(e) => setRole(e.target.value)}>{["portal", "openedx", "database", "storage", "other"].map((r) => <option key={r}>{r}</option>)}</select><Button size="sm" disabled={!name.trim() || c.isPending} onClick={() => c.mutate()}>สร้าง token</Button></div>
+        <div className="flex flex-wrap gap-2"><Input className="max-w-xs" placeholder="ชื่อ เช่น learning-app-01" value={name} onChange={(e) => setName(e.target.value)} /><select className="rounded-md border bg-background px-2" value={role} onChange={(e) => setRole(e.target.value)}>{["portal", "openedx", "database", "storage", "other"].map((r) => <option key={r} value={r}>{platformLabel(r)}</option>)}</select><Button size="sm" disabled={!name.trim() || c.isPending} onClick={() => c.mutate()}>สร้าง token</Button></div>
         {token && <div className="space-y-1 rounded-md border border-accent bg-accent/10 p-3"><p className="font-semibold">คัดลอก token นี้ตอนนี้ — จะไม่แสดงอีก</p><code className="block break-all">{token}</code></div>}
         <ol className="ml-5 list-decimal space-y-1 text-muted-foreground">
           <li>ดาวน์โหลด <a className="text-brand-ink underline" href="/ops/rusedx-agent.sh" download>rusedx-agent.sh</a> ไปไว้ที่ /usr/local/bin บนแม่ข่าย</li>
@@ -307,7 +308,7 @@ function Agents() {
       </div>
       {q.isLoading ? <LoadingState /> : !q.data!.length ? <EmptyState message="ยังไม่มี agent" /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full"><thead><tr className="border-b text-left"><th className="p-2">ชื่อ</th><th>บทบาท</th><th>Token</th><th>ติดต่อล่าสุด</th><th>เวอร์ชัน</th><th /></tr></thead>
-          <tbody>{q.data!.map((a) => <tr key={a.id} className="border-b"><td className="p-2">{a.name}</td><td>{a.role}</td><td className="font-mono">…{a.token_hint}</td><td>{a.last_seen_at ? fmtBangkok(a.last_seen_at, "th") : "ยังไม่เคย"}</td><td>{a.agent_version ?? "-"}</td><td>{a.revoked_at ? <Badge variant="secondary">ยกเลิกแล้ว</Badge> : <Button size="sm" variant="ghost" onClick={async () => { const reason = prompt("เหตุผลที่ยกเลิก token"); if (!reason) return; try { await revoke({ data: { id: a.id, reason } }); qc.invalidateQueries({ queryKey: ["ops-agents"] }); } catch (e) { toast.error(friendlyError(e, "th")); } }}>ยกเลิก</Button>}</td></tr>)}</tbody></table></div>
+          <tbody>{q.data!.map((a) => <tr key={a.id} className="border-b"><td className="p-2">{a.name}</td><td>{platformLabel(a.role)}</td><td className="font-mono">…{a.token_hint}</td><td>{a.last_seen_at ? fmtBangkok(a.last_seen_at, "th") : "ยังไม่เคย"}</td><td>{a.agent_version ?? "-"}</td><td>{a.revoked_at ? <Badge variant="secondary">ยกเลิกแล้ว</Badge> : <Button size="sm" variant="ghost" onClick={async () => { const reason = prompt("เหตุผลที่ยกเลิก token"); if (!reason) return; try { await revoke({ data: { id: a.id, reason } }); qc.invalidateQueries({ queryKey: ["ops-agents"] }); } catch (e) { toast.error(friendlyError(e, "th")); } }}>ยกเลิก</Button>}</td></tr>)}</tbody></table></div>
       )}
     </div>
   );

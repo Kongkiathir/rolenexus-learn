@@ -6,18 +6,18 @@
 #   RUSEDX_URL=https://rus-edx.site            # portal base URL
 #   RUSEDX_TOKEN=rusops_...                     # token shown once when the agent was created
 #   RUSEDX_DISK_PATH=/                          # filesystem to measure
-#   RUSEDX_QUEUE_CMD="redis-cli llen celery"    # optional: prints a number (e.g. Open edX Celery queue)
+#   RUSEDX_QUEUE_CMD="redis-cli llen celery"    # optional: prints a number (e.g. background task queue)
 #   RUSEDX_SERVICES="nginx mysql mongod"        # optional: systemd units to report up/down
 #
 # Usage:
 #   rusedx-agent.sh sample                                  # every minute from cron/systemd timer
 #   rusedx-agent.sh backup <target> <file-or-dir> -- <command...>
-#        targets: portal_db openedx_mysql openedx_mongo media config other
-#        e.g. rusedx-agent.sh backup openedx_mysql /backup/edx-$(date +%F).sql.gz -- sh -c 'mysqldump --all-databases | gzip > /backup/edx-$(date +%F).sql.gz'
+#        targets: portal_db media config other
+#        e.g. rusedx-agent.sh backup other /backup/learning-$(date +%F).sql.gz -- sh -c 'mysqldump --all-databases | gzip > /backup/learning-$(date +%F).sql.gz'
 #   rusedx-agent.sh log <level> <source> <message>         # level: info warn error critical
 #
 # Cron example:  * * * * * root /usr/local/bin/rusedx-agent.sh sample >/dev/null 2>&1
-#                0 2 * * * root /usr/local/bin/rusedx-agent.sh backup openedx_mysql ... -- ...
+#                0 2 * * * root /usr/local/bin/rusedx-agent.sh backup other ... -- ...
 set -euo pipefail
 [ -f /etc/rusedx-agent.env ] && . /etc/rusedx-agent.env
 : "${RUSEDX_URL:?set RUSEDX_URL}"; : "${RUSEDX_TOKEN:?set RUSEDX_TOKEN}"

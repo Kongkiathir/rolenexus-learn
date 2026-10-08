@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { platformLabel } from "@/lib/presentation-labels";
 
 export type Locale = "th" | "en";
 
@@ -6,7 +7,7 @@ const dict = {
   th: {
     app_tagline: "พอร์ทัลการเรียนรู้ออนไลน์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ",
     hero_title: "เรียนรู้ได้ทุกที่ กับ RUS-EdX",
-    hero_sub: "พอร์ทัลและส่วนต่อขยายสำหรับ Open edX ของมหาวิทยาลัย พร้อมสิทธิ์การเข้าถึงตามคณะและรายวิชา",
+    hero_sub: "พอร์ทัลการเรียนรู้ของมหาวิทยาลัย พร้อมสิทธิ์การเข้าถึงตามคณะและรายวิชา",
     sign_in: "เข้าสู่ระบบ",
     sign_up: "สมัครสมาชิก",
     sign_out: "ออกจากระบบ",
@@ -80,7 +81,7 @@ const dict = {
   en: {
     app_tagline: "Online learning portal, Rajamangala University of Technology Suvarnabhumi",
     hero_title: "Learn anywhere with RUS-EdX",
-    hero_sub: "The university portal and Open edX extension, with access scoped by faculty and course.",
+    hero_sub: "The university learning portal, with access scoped by faculty and course.",
     sign_in: "Sign in",
     sign_up: "Sign up",
     sign_out: "Sign out",
@@ -265,7 +266,7 @@ const errorMap: Record<string, { th: string; en: string }> = {
   invalid_request_data: { th: "ข้อมูลคำขอไม่ครบหรือไม่ถูกต้อง", en: "Request data is incomplete or invalid" },
   reason_required: { th: "กรุณาระบุเหตุผลอย่างน้อย 5 ตัวอักษร", en: "A reason of at least 5 characters is required" },
   invalid_transition: { th: "ไม่สามารถดำเนินการในสถานะปัจจุบันได้", en: "Not allowed in the current status" },
-  course_not_provisioned: { th: "เปิดรอบสอนไม่ได้: รายวิชายังไม่ถูกสร้างบน Open edX สำเร็จ", en: "Cannot open: course not yet provisioned on Open edX" },
+  course_not_provisioned: { th: "เปิดรอบสอนไม่ได้: ยังเตรียมรายวิชาไม่สำเร็จ", en: "Cannot open: course preparation has not succeeded yet" },
   retention_policy: { th: "ลบไม่ได้: อยู่ในระยะเก็บประวัติตามนโยบาย", en: "Cannot delete: within retention period" },
   "row-level security": { th: "คุณไม่มีสิทธิ์ดำเนินการนี้", en: "You don't have permission for this" },
   learning_path_cycle: { th: "ไม่สามารถเพิ่มได้: Learning Path จะอ้างอิงวนกลับหาตัวเอง", en: "Not allowed: this would make the learning path loop back on itself" },
@@ -323,5 +324,5 @@ export function friendlyError(e: unknown, locale: Locale) {
   let msg = e instanceof Error ? e.message : typeof e === "object" && e && "message" in e ? String((e as { message: unknown }).message) : String(e);
   if (typeof e === "object" && e && "code" in e && (e as { code: string }).code === "23505") msg = "duplicate";
   for (const [k, v] of Object.entries(errorMap)) if (msg.includes(k)) return v[locale];
-  return msg || dict[locale].error_generic;
+  return platformLabel(msg, locale) || dict[locale].error_generic;
 }

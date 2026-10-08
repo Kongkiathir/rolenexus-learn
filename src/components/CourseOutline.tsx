@@ -37,8 +37,8 @@ export function CourseOutline({ courseId, canTeach, contentSource }: { courseId:
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold">{th ? "บทเรียน" : "Lessons"}</h2>
         <div className="flex items-center gap-2 text-sm">
-          {contentSource === "demo" ? <><DemoBadge /> <span className="text-muted-foreground">{th ? "เนื้อหาจาก Demo Content Adapter (ยังไม่เชื่อม Open edX Studio)" : "Demo Content Adapter (Open edX Studio not connected)"}</span></>
-            : <Badge>{th ? "ซิงก์จาก Open edX Studio" : "Synced from Open edX Studio"}</Badge>}
+          {contentSource === "demo" ? <><DemoBadge /> <span className="text-muted-foreground">{th ? "เนื้อหาจำลอง (ยังไม่เชื่อมระบบจัดการเนื้อหา)" : "Demo content (content system not connected)"}</span></>
+            : <Badge>{th ? "ซิงก์จากระบบจัดการเนื้อหา" : "Synced from content system"}</Badge>}
           {canTeach && <Button asChild size="sm" variant="outline"><Link to="/workspace/$courseId" params={{ courseId }}>{th ? "Course Workspace" : "Course Workspace"}</Link></Button>}
         </div>
       </div>

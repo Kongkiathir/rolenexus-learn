@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
+import { platformLabel } from "@/lib/presentation-labels";
 import { HELP, TECH, WALKTHROUGH, type HelpRole } from "@/lib/help/content";
 import { DB_FUNCTIONS, HTTP_ROUTES, SCHEMA, SERVER_FUNCTIONS } from "@/lib/help/reference.generated";
 import { fmtBangkok } from "@/lib/run-rules";
@@ -125,16 +126,16 @@ function TechDocs({ lang }: { lang: "th" | "en" }) {
         <p className="text-sm text-muted-foreground">{lang === "th" ? "HTTP endpoints สำหรับระบบภายนอก (ตรวจลายเซ็น/token ทุกครั้ง)" : "HTTP endpoints for external systems (signature/token verified)"}</p>
         <ul className="mt-1 font-mono text-xs">{HTTP_ROUTES.map((r) => <li key={r}>{r}</li>)}</ul>
         <h3 className="mt-3 font-semibold">Server functions ({SERVER_FUNCTIONS.length})</h3>
-        <ul className="grid gap-x-4 font-mono text-xs sm:grid-cols-2">{SERVER_FUNCTIONS.map((f) => <li key={f.file + f.name}>{f.method} {f.name} <span className="text-muted-foreground">— {f.file}</span></li>)}</ul>
+        <ul className="grid gap-x-4 font-mono text-xs sm:grid-cols-2">{SERVER_FUNCTIONS.map((f) => <li key={f.file + f.name}>{f.method} {platformLabel(f.name, lang)} <span className="text-muted-foreground">— {platformLabel(f.file, lang)}</span></li>)}</ul>
         <h3 className="mt-3 font-semibold">Database RPC ({DB_FUNCTIONS.length})</h3>
-        <p className="font-mono text-xs leading-relaxed">{DB_FUNCTIONS.join(" · ")}</p>
+        <p className="font-mono text-xs leading-relaxed">{platformLabel(DB_FUNCTIONS.join(" · "), lang)}</p>
       </section>
       <section className="rounded-lg border p-4">
         <h2 className="font-display text-xl font-semibold">Database Schema ({Object.keys(SCHEMA).length} tables)</h2>
         <Input className="my-2 max-w-xs" placeholder={lang === "th" ? "ค้นหาตาราง" : "Filter tables"} value={filter} onChange={(e) => setFilter(e.target.value)} />
         <div className="grid gap-2 md:grid-cols-2">
           {tables.map(([t, cols]) => (
-            <details key={t} className="rounded border p-2"><summary className="cursor-pointer font-mono text-sm">{t}</summary><ul className="mt-1 font-mono text-xs">{cols.map((c) => <li key={c}>{c}</li>)}</ul></details>
+            <details key={t} className="rounded border p-2"><summary className="cursor-pointer font-mono text-sm">{t}</summary><ul className="mt-1 font-mono text-xs">{cols.map((c) => <li key={c}>{platformLabel(c, lang)}</li>)}</ul></details>
           ))}
         </div>
       </section>
