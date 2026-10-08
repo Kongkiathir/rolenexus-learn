@@ -136,7 +136,7 @@ function Session({ s, attendees }: { s: S; attendees: A[] }) {
     onSuccess: () => { setName(""); setEmail(""); inv(); }, onError: err,
   });
   const upd = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => { const { error } = await supabase.from("training_attendees").update(patch).eq("id", id); if (error) throw error; },
+    mutationFn: async ({ id, patch }: { id: string; patch: { attended?: boolean; eval_score?: number | null; quiz_score?: number | null; quiz_max?: number | null } }) => { const { error } = await supabase.from("training_attendees").update(patch).eq("id", id); if (error) throw error; },
     onSuccess: inv, onError: err,
   });
   const setStatus = useMutation({
