@@ -3,7 +3,7 @@
 ## WCAG contrast audit
 - [x] Run axe-core color-contrast checks on public and authenticated screens.
 - [x] Correct white-on-white minimum-enrollment warning and faded message/region labels.
-- [ ] Repeat contrast checks including hover, breadcrumb and status samples; remove temporary audit account and record actual evidence.
+- [x] Repeat contrast checks including hover, breadcrumb and status samples; remove temporary audit account and record actual evidence in docs/wcag-contrast-audit.md (zero contrast violations in checked states; 12/12 regression tests).
 
 ## Detail-page role and viewport audit
 - [x] Check course, lesson, quiz/attempt and gradebook with temporary instructor, learner and observer accounts at 1920, 768 and 375px.
