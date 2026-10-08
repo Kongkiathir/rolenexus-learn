@@ -122,8 +122,9 @@ describe.skipIf(!run)("gradebook (live)", () => {
     const save = (min: number) => inst.c.rpc("gb_save_settings", { _run: runId, _mode: "curve", _scale: "letter",
       _cutoffs: { A: 80, "B+": 75, B: 70, "C+": 65, C: 60, "D+": 55, D: 50 }, _curve: { A: 1, "B+": 0.5, B: 0, "C+": -0.5, C: -1, "D+": -1.5, D: -2 },
       _su_pass: 50, _curve_min_n: min, _appeal_days: 14 });
-    await save(10);
-    expect(((await inst.c.rpc("gb_preview", { _run: runId })).data as any).errors).toContain("curve_insufficient");
+    const s10 = await save(10); if (s10.error) console.log("SAVE", s10.error);
+    const pv = await inst.c.rpc("gb_preview", { _run: runId }); if (pv.error) console.log("PV", pv.error);
+    expect((pv.data as any).errors).toContain("curve_insufficient");
     await save(3);
     const p = (await inst.c.rpc("gb_preview", { _run: runId })).data as any;
     const by = Object.fromEntries(p.rows.map((r: any) => [r.user_id, r.letter]));
