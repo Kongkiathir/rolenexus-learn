@@ -157,7 +157,7 @@ describe.skipIf(!run)("walkthrough (live)", () => {
   }, 60_000);
 
   it("4. refund approved → seat released → waiting list promoted → second learner pays", async () => {
-    const { data: item } = await admin.from("order_items").select("id").eq("order_id", orders[0]!).single();
+    const { data: item } = await admin.from("order_items").select("id").eq("run_id", runId).eq("net_amount", 500).limit(1).single();
     const req = await a.c.rpc("request_refund", { _item: item!.id, _reason: "ติดภารกิจ ไม่สามารถเรียนได้" });
     expect(req.error).toBeNull();
     const ok = await fad.c.rpc("review_refund", { _request: req.data as unknown as string, _approve: true, _note: "อนุมัติตามนโยบาย" });
