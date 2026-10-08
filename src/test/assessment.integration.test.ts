@@ -31,7 +31,7 @@ describe.skipIf(!run)("assessments (live)", () => {
   const made: string[] = [];
   let teacher: U, busTeacher: U, a: U, b: U, obs: U;
   let course = "", runId = "", cat = "", quiz = "";
-  const qids: Record<string, string> = {};
+  const qids = {} as Record<"mcq" | "tf" | "short" | "fill" | "match", string>;
 
   async function makeUser(name: string, roles: Array<Record<string, string>>): Promise<U> {
     const email = `test-as-${name}-${tag}@test.invalid`;
@@ -63,7 +63,7 @@ describe.skipIf(!run)("assessments (live)", () => {
     const cc = await teacher.c.from("question_categories").insert({ course_id: course, name: "หมวด A" }).select("id").single();
     if (cc.error) throw cc.error;
     cat = cc.data.id;
-    const ins = async (k: string, v: Record<string, unknown>) => {
+    const ins = async (k: keyof typeof qids, v: Record<string, unknown>) => {
       const { data, error } = await teacher.c.from("questions").insert({ course_id: course, category_id: cat, ...v } as any).select("id").single();
       if (error) throw error;
       qids[k] = data.id;

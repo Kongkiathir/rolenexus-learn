@@ -213,7 +213,7 @@ function TakeExam({ state, offset }: { state: State; offset: number }) {
   );
 }
 
-function QuestionInput({ q, a, onChange, th, readOnly }: { q: Q; a?: Answer; onChange?: (a: Answer) => void; th: boolean; readOnly?: boolean }) {
+function QuestionInput({ q, a, onChange, th, readOnly }: { q: Q; a?: Answer | undefined; onChange?: ((a: Answer) => void) | undefined; th: boolean; readOnly?: boolean | undefined }) {
   const set = (v: Answer) => onChange?.(v);
   if (q.kind === "fill") {
     const parts = splitBlanks(q.prompt);

@@ -124,7 +124,7 @@ function Submissions({ assignment }: { assignment: any }) {
   });
   const openFile = async (path: string) => {
     const { data, error } = await supabase.storage.from("assignment-files").createSignedUrl(path, 300);
-    if (error) return toast.error(friendlyError(error, locale));
+    if (error) { toast.error(friendlyError(error, locale)); return; }
     window.open(data.signedUrl, "_blank", "noopener");
   };
   return (
