@@ -104,7 +104,7 @@ function LearnPage() {
           onPlaying={tracker.setPlaying} onProgress={(pct) => { for (const m of [25, 50, 75, TRACKING.videoCompletePct]) if (pct >= m) tracker.track("video_progress", { pct: m }, "v" + m); }} />
         : <div className="rounded-lg border bg-muted p-6 text-sm">{th ? "วิดีโอยังไม่พร้อมสำหรับการสตรีม" : "Video is not ready for streaming"} — <Badge variant="secondary">{MEDIA_STATUS_LABEL[asset?.status ?? "queued"]?.[locale]}</Badge>{asset?.error && <p className="mt-2 text-destructive">{asset.error}</p>}</div>
       )}
-      {l.kind === "pdf" && (pdfUrl ? <PdfViewer lessonId={l.id} url={pdfUrl} readOnly={readOnly} onPage={(page, pages) => tracker.track("pdf_page", { page, pages }, "p" + page)} /> : <EmptyState message={th ? "ยังไม่ได้แนบไฟล์ PDF" : "No PDF attached"} />)}
+      {l.kind === "pdf" && (pdfUrl ? <PdfViewer lessonId={l.id} url={pdfUrl} readOnly={readOnly} onPageView={(page, pages) => tracker.track("pdf_page", { page, pages }, "p" + page)} /> : <EmptyState message={th ? "ยังไม่ได้แนบไฟล์ PDF" : "No PDF attached"} />)}
       {l.kind === "scorm" && (asset?.status === "ready" ? <ScormPlayer lessonId={l.id} learner={learner} readOnly={readOnly} /> : <EmptyState message={th ? "แพ็กเกจ SCORM ยังไม่พร้อม" : "SCORM package not ready"} />)}
       {l.kind === "live" && (
         <div className="space-y-2">{live.length === 0 ? <EmptyState message={th ? "ยังไม่มีนัดสอนสด" : "No live sessions"} /> : live.map((s) => (

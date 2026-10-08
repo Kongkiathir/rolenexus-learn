@@ -11,7 +11,7 @@ const COLORS = { yellow: "bg-yellow-300", green: "bg-green-400", red: "bg-red-40
 type Color = keyof typeof COLORS;
 
 /** PDF rendered with pdf.js; click the page to pin an annotation (saved per user). */
-export function PdfViewer({ lessonId, url, readOnly, onPage }: { lessonId: string; url: string; readOnly: boolean; onPage?: (page: number, pages: number) => void }) {
+export function PdfViewer({ lessonId, url, readOnly, onPageView }: { lessonId: string; url: string; readOnly: boolean; onPageView?: (page: number, pages: number) => void }) {
   const { locale } = useI18n();
   const th = locale === "th";
   const qc = useQueryClient();
@@ -19,7 +19,7 @@ export function PdfViewer({ lessonId, url, readOnly, onPage }: { lessonId: strin
   const [doc, setDoc] = useState<any>(null);
   const [page, setPage] = useState(1);
   const pages = doc?.numPages ?? 0;
-  useEffect(() => { if (pages) onPage?.(page, pages); }, [page, pages]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (pages) onPageView?.(page, pages); }, [page, pages]); // eslint-disable-line react-hooks/exhaustive-deps
   const [draft, setDraft] = useState<{ x: number; y: number } | null>(null);
   const [text, setText] = useState("");
   const [color, setColor] = useState<Color>("yellow");
