@@ -34,8 +34,8 @@ export async function renderCertificatePdf(i: RenderInput): Promise<Uint8Array> 
   doc.setSubject(`${KIND[i.cert.kind]} ${i.cert.serial}. Verify: ${i.verifyUrl}`);
   doc.setProducer("RUS-EdX");
   doc.setKeywords([i.cert.serial, "no-cryptographic-signature"]);
-  const reg = await doc.embedFont(await bytes("/fonts/Sarabun-Regular.ttf"), { subset: false });
-  const bold = await doc.embedFont(await bytes("/fonts/Sarabun-Bold.ttf"), { subset: false });
+  const reg = await doc.embedFont(await bytes("/fonts/Sarabun-Regular.ttf"), { subset: true });
+  const bold = await doc.embedFont(await bytes("/fonts/Sarabun-Bold.ttf"), { subset: true });
   const badge = i.cert.kind === "micro_badge";
   const page = badge ? doc.addPage([595, 595]) : doc.addPage([842, 595]);
   const W = page.getWidth(), H = page.getHeight();
