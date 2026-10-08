@@ -151,16 +151,17 @@ describe.skipIf(!run)("analytics & communication (live)", () => {
   it("executive dashboard is scoped to admin / faculty admin; small regions suppressed", async () => {
     await admin.from("profiles").update({ province: "เชียงใหม่" }).eq("id", a.id);
     const today = new Date().toISOString().slice(0, 10);
-    const dr = await fad.c.rpc("exec_dashboard", { _faculty: ENG, _from: "2020-01-01", _to: today });
+    const from = new Date(Date.now() - 365 * 86400_000).toISOString().slice(0, 10);
+    const dr = await fad.c.rpc("exec_dashboard", { _faculty: ENG, _from: from, _to: today });
     expect(dr.error).toBeNull();
     const d = dr.data as any;
     expect(d.enrollments.formula).toBeTruthy();
     const north = d.regions.find((r: any) => r.region === "north");
     if (north) expect(north.learners === null || north.learners >= 5).toBe(true);
-    expect((await fad.c.rpc("exec_dashboard", { _faculty: BUS, _from: "2020-01-01", _to: today })).error?.message).toContain("not_authorized");
-    expect((await fad.c.rpc("exec_dashboard", { _faculty: null as any, _from: "2020-01-01", _to: today })).error?.message).toContain("not_authorized");
-    expect((await inst.c.rpc("cohort_analysis", { _faculty: ENG, _from: "2020-01-01", _to: today })).error?.message).toContain("not_authorized");
-    expect((await fad.c.rpc("cohort_analysis", { _faculty: ENG, _from: "2020-01-01", _to: today })).error).toBeNull();
+    expect((await fad.c.rpc("exec_dashboard", { _faculty: BUS, _from: from, _to: today })).error?.message).toContain("not_authorized");
+    expect((await fad.c.rpc("exec_dashboard", { _faculty: null as any, _from: from, _to: today })).error?.message).toContain("not_authorized");
+    expect((await inst.c.rpc("cohort_analysis", { _faculty: ENG, _from: from, _to: today })).error?.message).toContain("not_authorized");
+    expect((await fad.c.rpc("cohort_analysis", { _faculty: ENG, _from: from, _to: today })).error).toBeNull();
     expect((await a.c.from("profiles").update({ province: "ไม่มีจังหวัดนี้" }).eq("id", a.id)).error).not.toBeNull();
   });
 
@@ -195,9 +196,11 @@ describe.skipIf(!run)("analytics & communication (live)", () => {
     expect((await b.c.rpc("forum_moderate", { _thread: t.data!.id, _post: p.data!.id, _action: "accept" })).error?.message).toContain("not_authorized");
     expect((await a.c.rpc("forum_moderate", { _thread: t.data!.id, _post: p.data!.id, _action: "accept" })).error).toBeNull();
     expect((await a.c.rpc("forum_moderate", { _thread: t.data!.id, _post: null as any, _action: "lock" })).error?.message).toContain("not_authorized");
+    expect((await a.c.from("forum_threads").update({ is_locked: false, accepted_post_id: null } as any).eq("id", t.data!.id)).error?.message).toContain("protected_field");
+    expect((await a.c.from("forum_threads").update({ title: "ถามเรื่องการบ้าน (แก้)" }).eq("id", t.data!.id)).error).toBeNull();
     await inst.c.rpc("forum_moderate", { _thread: t.data!.id, _post: null as any, _action: "lock" });
     expect((await b.c.from("forum_posts").insert({ thread_id: t.data!.id, body: "late" })).error).not.toBeNull();
-    expect((await a.c.from("forum_threads").update({ accepted_post_id: null } as any).eq("id", t.data!.id)).error).not.toBeNull();
+    expect((await admin.from("forum_threads").select("accepted_post_id, is_locked").eq("id", t.data!.id).single()).data).toEqual({ accepted_post_id: p.data!.id, is_locked: true });
   });
 
   it("chat: membership is checked on every read and write", async () => {
