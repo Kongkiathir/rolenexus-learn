@@ -14,6 +14,7 @@ import { friendlyError, useI18n } from "@/lib/i18n";
 import { fmtBangkok } from "@/lib/run-rules";
 import { LOCK_LABEL, MEDIA_STATUS_LABEL } from "@/lib/content-rules";
 import { recordXapi } from "@/lib/content.functions";
+import { TRACKING, useLearningTracker } from "@/lib/learning-tracker";
 
 export const Route = createFileRoute("/_authenticated/learn/$lessonId")({
   head: () => ({
@@ -36,6 +37,7 @@ function LearnPage() {
   const qc = useQueryClient();
   const { data: account } = useAccount();
   const xapi = useServerFn(recordXapi);
+  const tracker = useLearningTracker(lessonId, !!q0Enabled(lessonId));
 
   const q = useQuery({
     queryKey: ["learn", lessonId],

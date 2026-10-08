@@ -1,3 +1,4 @@
+import { WatchCoverage } from "@/lib/learning-tracker";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -9,7 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
 import { fmtTimestamp, PLAYBACK_RATES } from "@/lib/content-rules";
 
-export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded }: { lessonId: string; src: string; isHls: boolean; readOnly: boolean; onEnded: () => void }) {
+export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgress, onPlaying }: { lessonId: string; src: string; isHls: boolean; readOnly: boolean; onEnded: () => void; onProgress?: (pct: number) => void; onPlaying?: (p: boolean) => void }) {
+  const coverage = useRef(new WatchCoverage());
   const { locale } = useI18n();
   const th = locale === "th";
   const qc = useQueryClient();
@@ -59,7 +61,9 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded }: { lesso
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
       <div className="space-y-2">
-        <video ref={ref} controls playsInline className="aspect-video w-full rounded-lg bg-foreground" onEnded={onEnded} />
+        <video ref={ref} controls playsInline className="aspect-video w-full rounded-lg bg-foreground" onEnded={() => { onPlaying?.(false); onEnded(); }}
+          onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onSeeking={() => coverage.current.reset()}
+          onTimeUpdate={(e) => { const v = e.currentTarget; if (v.paused) return; coverage.current.update(v.currentTime); onProgress?.(coverage.current.pct(v.duration)); }} />
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={th ? "ความเร็ว" : "Speed"}>
           {PLAYBACK_RATES.map((r) => <Button key={r} size="sm" variant={rate === r ? "default" : "outline"} onClick={() => setRate(r)}>{r}x</Button>)}
         </div>
