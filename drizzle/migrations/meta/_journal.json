@@ -211,6 +211,13 @@
       "when": 1791430677078,
       "tag": "0029_fix_exec_dashboard_forum_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1791431098229,
+      "tag": "0030_report_schedule_aal_and_prefs_fk",
+      "breakpoints": true
     }
   ]
 }

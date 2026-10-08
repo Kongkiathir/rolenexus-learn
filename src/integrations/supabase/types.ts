@@ -3707,6 +3707,7 @@ export type Database = {
         Row: {
           active: boolean
           cadence: string
+          created_aal: string
           created_at: string
           formats: string[]
           hour_local: number
@@ -3720,6 +3721,7 @@ export type Database = {
         Insert: {
           active?: boolean
           cadence: string
+          created_aal?: string
           created_at?: string
           formats?: string[]
           hour_local?: number
@@ -3733,6 +3735,7 @@ export type Database = {
         Update: {
           active?: boolean
           cadence?: string
+          created_aal?: string
           created_at?: string
           formats?: string[]
           hour_local?: number
