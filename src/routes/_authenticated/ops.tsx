@@ -225,7 +225,7 @@ function Drills() {
       <form className="space-y-2 rounded-xl border bg-card p-4 text-sm" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <h2 className="font-semibold">บันทึกผลซ้อมกู้คืน</h2>
         <label className="block">Backup ที่ใช้<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.backup} onChange={(e) => setF({ ...f, backup: e.target.value })}><option value="">— ไม่ได้มาจาก backup ที่รายงานเข้าระบบ —</option>{backups.data?.map((b) => <option key={b.id} value={b.id}>{platformLabel(b.target)} · {fmtBangkok(b.started_at, "th")}</option>)}</select></label>
-        {!f.backup && <label className="block">ระบบ<Input value={platformLabel(f.target)} onChange={(e) => setF({ ...f, target: e.target.value })} /></label>}
+        {!f.backup && <label className="block">ระบบ<select className="mt-1 w-full rounded-md border bg-background p-2" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })}>{["portal_db", "openedx_mysql", "openedx_mongo", "media", "config", "other"].map((target) => <option key={target} value={target}>{platformLabel(target)}</option>)}</select></label>}
         <label className="block">สภาพแวดล้อมที่กู้คืน<Input required value={f.env} placeholder="เช่น staging-restore-01" onChange={(e) => setF({ ...f, env: e.target.value })} /></label>
         <label className="block">เวลาสมมติเกิดเหตุ<Input type="datetime-local" value={f.incident} onChange={(e) => setF({ ...f, incident: e.target.value })} /></label>
         <label className="block">เริ่มกู้คืน<Input type="datetime-local" required value={f.started} onChange={(e) => setF({ ...f, started: e.target.value })} /></label>
