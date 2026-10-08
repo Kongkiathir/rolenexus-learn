@@ -218,6 +218,13 @@
       "when": 1791431098229,
       "tag": "0030_report_schedule_aal_and_prefs_fk",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1791431389559,
+      "tag": "0031_course_ai_rag",
+      "breakpoints": true
     }
   ]
 }
