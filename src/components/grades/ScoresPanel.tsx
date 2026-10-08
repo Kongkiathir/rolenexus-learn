@@ -128,18 +128,18 @@ export function ScoresPanel({ ctx }: { ctx: GbCtx }) {
       )}
       {!roster.length ? <EmptyState message={th ? "ยังไม่มีผู้ลงทะเบียนที่ยืนยันแล้ว" : "No confirmed enrollments"} /> : (
         <div className="overflow-x-auto rounded-xl border">
-          <table className="w-full text-sm">
+           <table className="w-full min-w-[420px] text-sm">
             <thead className="bg-muted/50">
               <tr>
                 <th className="p-2 text-left">{th ? "ผู้เรียน" : "Learner"}</th>
                 {comps.map((c) => <th key={c.id} className="p-2 text-left">{c.name}<div className="text-xs font-normal text-muted-foreground">{c.weight}% · /{c.max_score}</div></th>)}
-                <th className="p-2 text-right">{th ? "รวม" : "Total"}</th>
+                 <th className="whitespace-nowrap p-2 text-right">{th ? "รวม" : "Total"}</th>
               </tr>
             </thead>
             <tbody>
               {roster.map((r) => (
                 <tr key={r.user_id} className="border-t">
-                  <td className="p-2"><div className="font-medium">{r.name ?? "—"}</div><div className="text-xs text-muted-foreground">{r.email}</div></td>
+                   <td className="p-2"><div className="font-medium">{r.name ?? "—"}</div><div className="text-xs text-muted-foreground [overflow-wrap:normal]">{r.email}</div></td>
                   {comps.map((c) => {
                     const k = `${r.user_id}:${c.id}`;
                     const cur = scores[r.user_id]?.[c.id];
@@ -152,7 +152,7 @@ export function ScoresPanel({ ctx }: { ctx: GbCtx }) {
                       </td>
                     );
                   })}
-                  <td className="p-2 text-right font-semibold">{totals[r.user_id]?.toFixed(2)}</td>
+                   <td className="whitespace-nowrap p-2 text-right font-semibold">{totals[r.user_id]?.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
