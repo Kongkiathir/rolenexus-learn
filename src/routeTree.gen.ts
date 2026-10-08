@@ -21,11 +21,15 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticated/finance'
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedAssessCourseIdRouteImport } from './routes/_authenticated/assess.$courseId'
+import { Route as AuthenticatedAssignmentAssignmentIdRouteImport } from './routes/_authenticated/assignment.$assignmentId'
+import { Route as AuthenticatedAttemptAttemptIdRouteImport } from './routes/_authenticated/attempt.$attemptId'
 import { Route as AuthenticatedCoursesCourseIdRouteImport } from './routes/_authenticated/courses.$courseId'
 import { Route as AuthenticatedLearnLessonIdRouteImport } from './routes/_authenticated/learn.$lessonId'
 import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders.index'
 import { Route as AuthenticatedOrdersOrderIdRouteImport } from './routes/_authenticated/orders.$orderId'
 import { Route as AuthenticatedProgramsProgramIdRouteImport } from './routes/_authenticated/programs.$programId'
+import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
 import { Route as AuthenticatedReceiptsReceiptIdRouteImport } from './routes/_authenticated/receipts.$receiptId'
 import { Route as AuthenticatedRequestsIndexRouteImport } from './routes/_authenticated/requests.index'
 import { Route as AuthenticatedRequestsRequestIdRouteImport } from './routes/_authenticated/requests.$requestId'
@@ -93,6 +97,24 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAssessCourseIdRoute =
+  AuthenticatedAssessCourseIdRouteImport.update({
+    id: '/assess/$courseId',
+    path: '/assess/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAssignmentAssignmentIdRoute =
+  AuthenticatedAssignmentAssignmentIdRouteImport.update({
+    id: '/assignment/$assignmentId',
+    path: '/assignment/$assignmentId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAttemptAttemptIdRoute =
+  AuthenticatedAttemptAttemptIdRouteImport.update({
+    id: '/attempt/$attemptId',
+    path: '/attempt/$attemptId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCoursesCourseIdRoute =
   AuthenticatedCoursesCourseIdRouteImport.update({
     id: '/courses/$courseId',
@@ -123,6 +145,11 @@ const AuthenticatedProgramsProgramIdRoute =
     path: '/programs/$programId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedQuizQuizIdRoute = AuthenticatedQuizQuizIdRouteImport.update({
+  id: '/quiz/$quizId',
+  path: '/quiz/$quizId',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedReceiptsReceiptIdRoute =
   AuthenticatedReceiptsReceiptIdRouteImport.update({
     id: '/receipts/$receiptId',
@@ -178,10 +205,14 @@ export interface FileRoutesByFullPath {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
+  '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
+  '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
   '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
+  '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
   '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
@@ -203,10 +234,14 @@ export interface FileRoutesByTo {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
+  '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
+  '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
   '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
+  '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
   '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
@@ -230,10 +265,14 @@ export interface FileRoutesById {
   '/_authenticated/finance': typeof AuthenticatedFinanceRoute
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
+  '/_authenticated/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
+  '/_authenticated/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/_authenticated/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
   '/_authenticated/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/_authenticated/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/_authenticated/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
+  '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/_authenticated/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/_authenticated/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
   '/_authenticated/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
@@ -257,10 +296,14 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/profile'
+    | '/assess/$courseId'
+    | '/assignment/$assignmentId'
+    | '/attempt/$attemptId'
     | '/courses/$courseId'
     | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
+    | '/quiz/$quizId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
     | '/workspace/$courseId'
@@ -282,10 +325,14 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/profile'
+    | '/assess/$courseId'
+    | '/assignment/$assignmentId'
+    | '/attempt/$attemptId'
     | '/courses/$courseId'
     | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
+    | '/quiz/$quizId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
     | '/workspace/$courseId'
@@ -308,10 +355,14 @@ export interface FileRouteTypes {
     | '/_authenticated/finance'
     | '/_authenticated/manage'
     | '/_authenticated/profile'
+    | '/_authenticated/assess/$courseId'
+    | '/_authenticated/assignment/$assignmentId'
+    | '/_authenticated/attempt/$attemptId'
     | '/_authenticated/courses/$courseId'
     | '/_authenticated/learn/$lessonId'
     | '/_authenticated/orders/$orderId'
     | '/_authenticated/programs/$programId'
+    | '/_authenticated/quiz/$quizId'
     | '/_authenticated/receipts/$receiptId'
     | '/_authenticated/requests/$requestId'
     | '/_authenticated/workspace/$courseId'
@@ -419,6 +470,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/assess/$courseId': {
+      id: '/_authenticated/assess/$courseId'
+      path: '/assess/$courseId'
+      fullPath: '/assess/$courseId'
+      preLoaderRoute: typeof AuthenticatedAssessCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/assignment/$assignmentId': {
+      id: '/_authenticated/assignment/$assignmentId'
+      path: '/assignment/$assignmentId'
+      fullPath: '/assignment/$assignmentId'
+      preLoaderRoute: typeof AuthenticatedAssignmentAssignmentIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/attempt/$attemptId': {
+      id: '/_authenticated/attempt/$attemptId'
+      path: '/attempt/$attemptId'
+      fullPath: '/attempt/$attemptId'
+      preLoaderRoute: typeof AuthenticatedAttemptAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/courses/$courseId': {
       id: '/_authenticated/courses/$courseId'
       path: '/courses/$courseId'
@@ -452,6 +524,13 @@ declare module '@tanstack/react-router' {
       path: '/programs/$programId'
       fullPath: '/programs/$programId'
       preLoaderRoute: typeof AuthenticatedProgramsProgramIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quiz/$quizId': {
+      id: '/_authenticated/quiz/$quizId'
+      path: '/quiz/$quizId'
+      fullPath: '/quiz/$quizId'
+      preLoaderRoute: typeof AuthenticatedQuizQuizIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/receipts/$receiptId': {
@@ -514,10 +593,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFinanceRoute: typeof AuthenticatedFinanceRoute
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedAssessCourseIdRoute: typeof AuthenticatedAssessCourseIdRoute
+  AuthenticatedAssignmentAssignmentIdRoute: typeof AuthenticatedAssignmentAssignmentIdRoute
+  AuthenticatedAttemptAttemptIdRoute: typeof AuthenticatedAttemptAttemptIdRoute
   AuthenticatedCoursesCourseIdRoute: typeof AuthenticatedCoursesCourseIdRoute
   AuthenticatedLearnLessonIdRoute: typeof AuthenticatedLearnLessonIdRoute
   AuthenticatedOrdersOrderIdRoute: typeof AuthenticatedOrdersOrderIdRoute
   AuthenticatedProgramsProgramIdRoute: typeof AuthenticatedProgramsProgramIdRoute
+  AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
   AuthenticatedReceiptsReceiptIdRoute: typeof AuthenticatedReceiptsReceiptIdRoute
   AuthenticatedRequestsRequestIdRoute: typeof AuthenticatedRequestsRequestIdRoute
   AuthenticatedWorkspaceCourseIdRoute: typeof AuthenticatedWorkspaceCourseIdRoute
@@ -533,10 +616,15 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFinanceRoute: AuthenticatedFinanceRoute,
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedAssessCourseIdRoute: AuthenticatedAssessCourseIdRoute,
+  AuthenticatedAssignmentAssignmentIdRoute:
+    AuthenticatedAssignmentAssignmentIdRoute,
+  AuthenticatedAttemptAttemptIdRoute: AuthenticatedAttemptAttemptIdRoute,
   AuthenticatedCoursesCourseIdRoute: AuthenticatedCoursesCourseIdRoute,
   AuthenticatedLearnLessonIdRoute: AuthenticatedLearnLessonIdRoute,
   AuthenticatedOrdersOrderIdRoute: AuthenticatedOrdersOrderIdRoute,
   AuthenticatedProgramsProgramIdRoute: AuthenticatedProgramsProgramIdRoute,
+  AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,
   AuthenticatedReceiptsReceiptIdRoute: AuthenticatedReceiptsReceiptIdRoute,
   AuthenticatedRequestsRequestIdRoute: AuthenticatedRequestsRequestIdRoute,
   AuthenticatedWorkspaceCourseIdRoute: AuthenticatedWorkspaceCourseIdRoute,

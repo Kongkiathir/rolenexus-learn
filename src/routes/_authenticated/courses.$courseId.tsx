@@ -14,6 +14,7 @@ import { useI18n } from "@/lib/i18n";
 import { lessonSchema, submissionSchema } from "@/lib/validation";
 import { CourseStructurePanel } from "@/components/CourseStructurePanel";
 import { CourseOutline } from "@/components/CourseOutline";
+import { CourseAssessments } from "@/components/CourseAssessments";
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -91,6 +92,8 @@ function CoursePage() {
       <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 
       <CourseOutline courseId={courseId} canTeach={canTeach} contentSource={course.content_source} />
+
+      <CourseAssessments courseId={courseId} canTeach={canTeach} />
 
       {canSubmit && (
         <section className="mt-8 rounded-xl border bg-card p-5">

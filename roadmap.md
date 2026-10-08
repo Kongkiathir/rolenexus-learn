@@ -31,6 +31,7 @@
 - [ ] Reports / dashboards
 - [x] Module 3: course-opening request workflow, provisioning jobs (Open edX credentials pending)
 - [x] Module 4: catalog filters, Coming Soon, interests, enrollment rules, notifications, suspend/cancel, refund jobs (email + payment gateway pending)
+- [x] Module 8: question bank, versioned random quizzes, server-timed attempts, item analysis, assignments + rubric
 - [x] Module 7: course workspace, chapters/lessons gating, access expiry, video/PDF/SCORM players, notes/bookmarks/annotations, xAPI queue, live sessions
 - [ ] Open edX Studio sync — blocked: LMS URL + OAuth client
 - [ ] Video transcoding (HLS) — blocked: transcoder provider + credentials
