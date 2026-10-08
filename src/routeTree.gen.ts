@@ -25,6 +25,8 @@ import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedMyGradesRouteImport } from './routes/_authenticated/my-grades'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as CSlugRouteImport } from './routes/c.$slug'
+import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
 import { Route as AuthenticatedAssessCourseIdRouteImport } from './routes/_authenticated/assess.$courseId'
 import { Route as AuthenticatedAssignmentAssignmentIdRouteImport } from './routes/_authenticated/assignment.$assignmentId'
 import { Route as AuthenticatedAttemptAttemptIdRouteImport } from './routes/_authenticated/attempt.$attemptId'
@@ -123,6 +125,16 @@ const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CSlugRoute = CSlugRouteImport.update({
+  id: '/c/$slug',
+  path: '/c/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyCodeRoute = VerifyCodeRouteImport.update({
+  id: '/verify/$code',
+  path: '/verify/$code',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAssessCourseIdRoute =
   AuthenticatedAssessCourseIdRouteImport.update({
@@ -248,6 +260,8 @@ export interface FileRoutesByFullPath {
   '/my-grades': typeof AuthenticatedMyGradesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/c/$slug': typeof CSlugRoute
+  '/verify/$code': typeof VerifyCodeRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -283,6 +297,8 @@ export interface FileRoutesByTo {
   '/my-grades': typeof AuthenticatedMyGradesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/c/$slug': typeof CSlugRoute
+  '/verify/$code': typeof VerifyCodeRoute
   '/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -320,6 +336,8 @@ export interface FileRoutesById {
   '/_authenticated/my-grades': typeof AuthenticatedMyGradesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/c/$slug': typeof CSlugRoute
+  '/verify/$code': typeof VerifyCodeRoute
   '/_authenticated/assess/$courseId': typeof AuthenticatedAssessCourseIdRoute
   '/_authenticated/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/_authenticated/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
@@ -357,6 +375,8 @@ export interface FileRouteTypes {
     | '/my-grades'
     | '/profile'
     | '/reports'
+    | '/c/$slug'
+    | '/verify/$code'
     | '/assess/$courseId'
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
@@ -392,6 +412,8 @@ export interface FileRouteTypes {
     | '/my-grades'
     | '/profile'
     | '/reports'
+    | '/c/$slug'
+    | '/verify/$code'
     | '/assess/$courseId'
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
@@ -428,6 +450,8 @@ export interface FileRouteTypes {
     | '/_authenticated/my-grades'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
+    | '/c/$slug'
+    | '/verify/$code'
     | '/_authenticated/assess/$courseId'
     | '/_authenticated/assignment/$assignmentId'
     | '/_authenticated/attempt/$attemptId'
@@ -454,6 +478,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PreviewRoute: typeof PreviewRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  CSlugRoute: typeof CSlugRoute
+  VerifyCodeRoute: typeof VerifyCodeRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicPaymentsOrdersGatewayRoute: typeof ApiPublicPaymentsOrdersGatewayRoute
   ApiPublicScormTokenSplatRoute: typeof ApiPublicScormTokenSplatRoute
@@ -572,6 +598,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/reports'
       preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/c/$slug': {
+      id: '/c/$slug'
+      path: '/c/$slug'
+      fullPath: '/c/$slug'
+      preLoaderRoute: typeof CSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/$code': {
+      id: '/verify/$code'
+      path: '/verify/$code'
+      fullPath: '/verify/$code'
+      preLoaderRoute: typeof VerifyCodeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/assess/$courseId': {
       id: '/_authenticated/assess/$courseId'
@@ -770,6 +810,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PreviewRoute: PreviewRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  CSlugRoute: CSlugRoute,
+  VerifyCodeRoute: VerifyCodeRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicPaymentsOrdersGatewayRoute: ApiPublicPaymentsOrdersGatewayRoute,
   ApiPublicScormTokenSplatRoute: ApiPublicScormTokenSplatRoute,
