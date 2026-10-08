@@ -14,6 +14,76 @@ export type Database = {
   }
   public: {
     Tables: {
+      announcements: {
+        Row: {
+          audience: string
+          body: string
+          course_id: string | null
+          created_at: string
+          created_by: string
+          delivered_at: string | null
+          faculty_id: string | null
+          id: string
+          is_demo: boolean
+          publish_at: string
+          run_id: string | null
+          target_role: string
+          title: string
+        }
+        Insert: {
+          audience: string
+          body: string
+          course_id?: string | null
+          created_at?: string
+          created_by: string
+          delivered_at?: string | null
+          faculty_id?: string | null
+          id?: string
+          is_demo?: boolean
+          publish_at?: string
+          run_id?: string | null
+          target_role?: string
+          title: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          course_id?: string | null
+          created_at?: string
+          created_by?: string
+          delivered_at?: string | null
+          faculty_id?: string | null
+          id?: string
+          is_demo?: boolean
+          publish_at?: string
+          run_id?: string | null
+          target_role?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcements_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_settings: {
         Row: {
           key: string
@@ -262,6 +332,108 @@ export type Database = {
           name_th?: string
         }
         Relationships: []
+      }
+      chat_members: {
+        Row: {
+          added_by: string | null
+          joined_at: string
+          removed_at: string | null
+          room_id: string
+          user_id: string
+        }
+        Insert: {
+          added_by?: string | null
+          joined_at?: string
+          removed_at?: string | null
+          room_id: string
+          user_id: string
+        }
+        Update: {
+          added_by?: string | null
+          joined_at?: string
+          removed_at?: string | null
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "chat_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_messages: {
+        Row: {
+          body: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          room_id: string
+          sender_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          room_id: string
+          sender_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          room_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "chat_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_rooms: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          name: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by: string
+          id?: string
+          kind: string
+          name: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_rooms_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       coupons: {
         Row: {
@@ -834,6 +1006,97 @@ export type Database = {
         }
         Relationships: []
       }
+      forum_posts: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
+          edited_at: string | null
+          id: string
+          thread_id: string
+        }
+        Insert: {
+          author_id?: string
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          edited_at?: string | null
+          id?: string
+          thread_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          edited_at?: string | null
+          id?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "forum_posts_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "forum_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      forum_threads: {
+        Row: {
+          accepted_post_id: string | null
+          author_id: string
+          body: string
+          course_id: string
+          created_at: string
+          id: string
+          is_demo: boolean
+          is_locked: boolean
+          kind: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          accepted_post_id?: string | null
+          author_id?: string
+          body: string
+          course_id: string
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          is_locked?: boolean
+          kind?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_post_id?: string | null
+          author_id?: string
+          body?: string
+          course_id?: string
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          is_locked?: boolean
+          kind?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "forum_threads_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       grade_appeal_events: {
         Row: {
           actor_id: string | null
@@ -1310,6 +1573,115 @@ export type Database = {
         }
         Relationships: []
       }
+      learner_course_activity: {
+        Row: {
+          course_id: string
+          last_active_at: string | null
+          last_event_at: string | null
+          user_id: string
+        }
+        Insert: {
+          course_id: string
+          last_active_at?: string | null
+          last_event_at?: string | null
+          user_id: string
+        }
+        Update: {
+          course_id?: string
+          last_active_at?: string | null
+          last_event_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learner_course_activity_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_activity_daily: {
+        Row: {
+          active_seconds: number
+          course_id: string
+          day: string
+          events: number
+          user_id: string
+        }
+        Insert: {
+          active_seconds?: number
+          course_id: string
+          day: string
+          events?: number
+          user_id: string
+        }
+        Update: {
+          active_seconds?: number
+          course_id?: string
+          day?: string
+          events?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_activity_daily_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_events: {
+        Row: {
+          client_time: string
+          course_id: string
+          detail: Json
+          event_id: string
+          event_type: string
+          lesson_id: string | null
+          server_time: string
+          user_id: string
+        }
+        Insert: {
+          client_time: string
+          course_id: string
+          detail?: Json
+          event_id: string
+          event_type: string
+          lesson_id?: string | null
+          server_time?: string
+          user_id: string
+        }
+        Update: {
+          client_time?: string
+          course_id?: string
+          detail?: Json
+          event_id?: string
+          event_type?: string
+          lesson_id?: string | null
+          server_time?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_events_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_events_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       learning_outcomes: {
         Row: {
           code: string
@@ -1435,6 +1807,57 @@ export type Database = {
             columns: ["faculty_id"]
             isOneToOne: false
             referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_sessions: {
+        Row: {
+          active_seconds: number
+          beats: number
+          course_id: string
+          credited_beats: number
+          id: string
+          last_beat_at: string
+          lesson_id: string | null
+          started_at: string
+          user_id: string
+        }
+        Insert: {
+          active_seconds?: number
+          beats?: number
+          course_id: string
+          credited_beats?: number
+          id: string
+          last_beat_at?: string
+          lesson_id?: string | null
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          active_seconds?: number
+          beats?: number
+          course_id?: string
+          credited_beats?: number
+          id?: string
+          last_beat_at?: string
+          lesson_id?: string | null
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_sessions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_sessions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
             referencedColumns: ["id"]
           },
         ]
@@ -1866,6 +2289,7 @@ export type Database = {
           id: string
           kind: string
           last_error: string | null
+          ref_id: string | null
           run_id: string | null
           sent_at: string | null
           status: string
@@ -1881,6 +2305,7 @@ export type Database = {
           id?: string
           kind: string
           last_error?: string | null
+          ref_id?: string | null
           run_id?: string | null
           sent_at?: string | null
           status?: string
@@ -1896,6 +2321,7 @@ export type Database = {
           id?: string
           kind?: string
           last_error?: string | null
+          ref_id?: string | null
           run_id?: string | null
           sent_at?: string | null
           status?: string
@@ -1910,6 +2336,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      notification_preferences: {
+        Row: {
+          channels: Json
+          quiet_end: string | null
+          quiet_start: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          channels?: Json
+          quiet_end?: string | null
+          quiet_start?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          channels?: Json
+          quiet_end?: string | null
+          quiet_start?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       notifications: {
         Row: {
@@ -2376,6 +2826,7 @@ export type Database = {
           id: string
           is_demo: boolean
           locale: string
+          province: string | null
           status: Database["public"]["Enums"]["account_status"]
           status_reason: string | null
           updated_at: string
@@ -2388,6 +2839,7 @@ export type Database = {
           id: string
           is_demo?: boolean
           locale?: string
+          province?: string | null
           status?: Database["public"]["Enums"]["account_status"]
           status_reason?: string | null
           updated_at?: string
@@ -2400,6 +2852,7 @@ export type Database = {
           id?: string
           is_demo?: boolean
           locale?: string
+          province?: string | null
           status?: Database["public"]["Enums"]["account_status"]
           status_reason?: string | null
           updated_at?: string
@@ -2411,6 +2864,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "faculties"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_province_fkey"
+            columns: ["province"]
+            isOneToOne: false
+            referencedRelation: "provinces"
+            referencedColumns: ["name_th"]
           },
         ]
       }
@@ -2516,6 +2976,21 @@ export type Database = {
           },
         ]
       }
+      provinces: {
+        Row: {
+          name_th: string
+          region: string
+        }
+        Insert: {
+          name_th: string
+          region: string
+        }
+        Update: {
+          name_th?: string
+          region?: string
+        }
+        Relationships: []
+      }
       provisioning_jobs: {
         Row: {
           attempts: number
@@ -2569,6 +3044,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       question_categories: {
         Row: {
@@ -3148,6 +3650,104 @@ export type Database = {
           },
         ]
       }
+      report_runs: {
+        Row: {
+          data: Json | null
+          error: string | null
+          finished_at: string | null
+          formats: string[]
+          id: string
+          owner_id: string
+          params: Json
+          report_type: string
+          row_count: number | null
+          schedule_id: string | null
+          started_at: string
+          status: string
+        }
+        Insert: {
+          data?: Json | null
+          error?: string | null
+          finished_at?: string | null
+          formats?: string[]
+          id?: string
+          owner_id: string
+          params: Json
+          report_type: string
+          row_count?: number | null
+          schedule_id?: string | null
+          started_at?: string
+          status?: string
+        }
+        Update: {
+          data?: Json | null
+          error?: string | null
+          finished_at?: string | null
+          formats?: string[]
+          id?: string
+          owner_id?: string
+          params?: Json
+          report_type?: string
+          row_count?: number | null
+          schedule_id?: string | null
+          started_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_runs_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "report_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      report_schedules: {
+        Row: {
+          active: boolean
+          cadence: string
+          created_aal: string
+          created_at: string
+          formats: string[]
+          hour_local: number
+          id: string
+          name: string
+          next_run_at: string
+          owner_id: string
+          params: Json
+          report_type: string
+        }
+        Insert: {
+          active?: boolean
+          cadence: string
+          created_aal?: string
+          created_at?: string
+          formats?: string[]
+          hour_local?: number
+          id?: string
+          name: string
+          next_run_at: string
+          owner_id?: string
+          params?: Json
+          report_type: string
+        }
+        Update: {
+          active?: boolean
+          cadence?: string
+          created_aal?: string
+          created_at?: string
+          formats?: string[]
+          hour_local?: number
+          id?: string
+          name?: string
+          next_run_at?: string
+          owner_id?: string
+          params?: Json
+          report_type?: string
+        }
+        Relationships: []
+      }
       revenue_allocation_rules: {
         Row: {
           course_id: string
@@ -3656,14 +4256,38 @@ export type Database = {
         Args: { _faculty: string; _target: string }
         Returns: undefined
       }
+      after_quiet_hours: {
+        Args: { _at: string; _uid: string }
+        Returns: string
+      }
+      announcement_recipients: { Args: { _a: string }; Returns: string[] }
       assignment_course: { Args: { _a: string }; Returns: string }
       attempt_state: { Args: { _attempt: string }; Returns: Json }
       blueprint_pick: {
         Args: { _blueprint: Json; _course: string }
         Returns: string[]
       }
+      build_report: { Args: { _params: Json; _type: string }; Returns: Json }
       can_access_assignment_file: {
         Args: { _path: string; _uid: string }
+        Returns: boolean
+      }
+      can_chat_write: {
+        Args: { _room: string; _uid: string }
+        Returns: boolean
+      }
+      can_manage_announcement: {
+        Args: {
+          _audience: string
+          _course: string
+          _faculty: string
+          _run: string
+          _uid: string
+        }
+        Returns: boolean
+      }
+      can_post_course: {
+        Args: { _course: string; _uid: string }
         Returns: boolean
       }
       can_read_media_path: {
@@ -3698,6 +4322,10 @@ export type Database = {
         Args: { _lesson: string; _uid: string }
         Returns: boolean
       }
+      can_view_run_analytics: {
+        Args: { _run: string; _uid: string }
+        Returns: boolean
+      }
       cancel_order: { Args: { _order: string }; Returns: undefined }
       catalog_courses: {
         Args: never
@@ -3711,6 +4339,30 @@ export type Database = {
           title_en: string
           title_th: string
         }[]
+      }
+      chat_create_room: {
+        Args: { _course: string; _members: string[]; _name: string }
+        Returns: string
+      }
+      chat_open_direct: {
+        Args: { _course: string; _other: string }
+        Returns: string
+      }
+      chat_room_people: {
+        Args: { _room: string }
+        Returns: {
+          email: string
+          full_name: string
+          user_id: string
+        }[]
+      }
+      chat_set_member: {
+        Args: { _add: boolean; _room: string; _user: string }
+        Returns: undefined
+      }
+      cohort_analysis: {
+        Args: { _faculty: string; _from: string; _to: string }
+        Returns: Json
       }
       complete_lesson: {
         Args: { _lesson: string; _source?: string }
@@ -3743,6 +4395,10 @@ export type Database = {
           t_th: string
         }[]
       }
+      course_progress_pct: {
+        Args: { _course: string; _uid: string }
+        Returns: number
+      }
       create_order: {
         Args: {
           _buyer: Json
@@ -3752,6 +4408,8 @@ export type Database = {
         }
         Returns: Json
       }
+      deliver_announcement: { Args: { _a: string }; Returns: number }
+      deliver_due_announcements: { Args: never; Returns: number }
       deliver_notification_jobs: { Args: never; Returns: number }
       enqueue_run_notification: {
         Args: {
@@ -3765,6 +4423,12 @@ export type Database = {
       }
       enroll_in_run: { Args: { _run: string }; Returns: Json }
       enrollment_state: { Args: { _enrollment: string }; Returns: Json }
+      exec_dashboard: {
+        Args: { _faculty: string; _from: string; _to: string }
+        Returns: Json
+      }
+      exec_scope_ok: { Args: { _faculty: string }; Returns: boolean }
+      execute_report_run: { Args: { _run: string }; Returns: undefined }
       expire_orders: { Args: never; Returns: number }
       expire_reservations: { Args: { _run: string }; Returns: undefined }
       finalize_attempt: {
@@ -3772,6 +4436,10 @@ export type Database = {
         Returns: undefined
       }
       finalize_expired_quiz: { Args: { _quiz: string }; Returns: number }
+      forum_moderate: {
+        Args: { _action: string; _post: string; _thread: string }
+        Returns: undefined
+      }
       gb_apply_scores: {
         Args: { _dry: boolean; _rows: Json; _run: string }
         Returns: Json
@@ -3934,7 +4602,22 @@ export type Database = {
         }
         Returns: boolean
       }
+      inactive_learners: {
+        Args: { _days?: number; _run: string }
+        Returns: {
+          days_inactive: number
+          email: string
+          full_name: string
+          last_activity: string
+          never_active: boolean
+          user_id: string
+        }[]
+      }
       is_admin: { Args: { _uid: string }; Returns: boolean }
+      is_chat_member: {
+        Args: { _room: string; _uid: string }
+        Returns: boolean
+      }
       is_faculty_admin: {
         Args: { _faculty: string; _uid: string }
         Returns: boolean
@@ -3942,6 +4625,25 @@ export type Database = {
       is_observer_only: { Args: { _uid: string }; Returns: boolean }
       issue_receipt: { Args: { _order: string }; Returns: string }
       item_analysis: { Args: { _quiz: string }; Returns: Json }
+      kpi: {
+        Args: {
+          _den: number
+          _formula: string
+          _num: number
+          _period: string
+          _value: number
+        }
+        Returns: Json
+      }
+      learning_heartbeat: {
+        Args: {
+          _active: boolean
+          _lesson: string
+          _session: string
+          _visible: boolean
+        }
+        Returns: Json
+      }
       leave_enrollment: {
         Args: {
           _e: string
@@ -3972,6 +4674,7 @@ export type Database = {
         Returns: undefined
       }
       ledger_assert_balanced: { Args: { _group: string }; Returns: undefined }
+      lesson_course: { Args: { _lesson: string }; Returns: string }
       lesson_lock_reason: {
         Args: { _lesson: string; _uid: string }
         Returns: string
@@ -3988,9 +4691,23 @@ export type Database = {
       my_course_access: { Args: { _course: string }; Returns: Json }
       my_enrollments: { Args: never; Returns: Json[] }
       my_quiz_attempts: { Args: { _quiz: string }; Returns: Json }
+      next_report_time: {
+        Args: { _after: string; _cadence: string; _hour: number }
+        Returns: string
+      }
       notify_users: {
         Args: { _en: string; _request: string; _th: string; _users: string[] }
         Returns: undefined
+      }
+      notify_with_prefs: {
+        Args: {
+          _category: string
+          _en: string
+          _ref: string
+          _th: string
+          _users: string[]
+        }
+        Returns: number
       }
       order_owner: { Args: { _order: string }; Returns: string }
       order_payment_confirm: {
@@ -4029,6 +4746,23 @@ export type Database = {
       payment_confirm: {
         Args: { _amount: number; _gateway_ref: string; _reservation: string }
         Returns: string
+      }
+      post_announcement: {
+        Args: {
+          _audience: string
+          _body: string
+          _course: string
+          _faculty: string
+          _publish_at: string
+          _role: string
+          _run: string
+          _title: string
+        }
+        Returns: string
+      }
+      pref_on: {
+        Args: { _category: string; _channel: string; _uid: string }
+        Returns: boolean
       }
       preview_order: {
         Args: { _channel: string; _coupon: string; _run_ids: string[] }
@@ -4077,6 +4811,7 @@ export type Database = {
         }
         Returns: Json
       }
+      record_learning_events: { Args: { _events: Json }; Returns: Json }
       refund_quote: { Args: { _item: string }; Returns: Json }
       refund_record_attempt: {
         Args: {
@@ -4111,8 +4846,13 @@ export type Database = {
         Returns: Json
       }
       run_course: { Args: { _run: string }; Returns: string }
+      run_due_reports: { Args: never; Returns: number }
       run_effective_price: { Args: { _run: string }; Returns: number }
       run_notification_tick: { Args: never; Returns: number }
+      run_report_now: {
+        Args: { _formats: string[]; _params: Json; _type: string }
+        Returns: string
+      }
       run_roster: {
         Args: { _run: string }
         Returns: {
@@ -4134,6 +4874,17 @@ export type Database = {
       save_answers: {
         Args: { _answers: Json; _attempt: string; _final?: boolean }
         Returns: Json
+      }
+      save_report_schedule: {
+        Args: {
+          _cadence: string
+          _formats: string[]
+          _hour: number
+          _name: string
+          _params: Json
+          _type: string
+        }
+        Returns: string
       }
       scorm_commit: { Args: { _cmi: Json; _lesson: string }; Returns: Json }
       scorm_get_attempt: { Args: { _lesson: string }; Returns: Json }
@@ -4161,6 +4912,7 @@ export type Database = {
         Args: { _course: string; _user: string }
         Returns: undefined
       }
+      teacher_dashboard: { Args: { _run: string }; Returns: Json }
       transcode_record: {
         Args: {
           _actor: string

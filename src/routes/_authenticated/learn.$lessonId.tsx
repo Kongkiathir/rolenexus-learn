@@ -14,6 +14,7 @@ import { friendlyError, useI18n } from "@/lib/i18n";
 import { fmtBangkok } from "@/lib/run-rules";
 import { LOCK_LABEL, MEDIA_STATUS_LABEL } from "@/lib/content-rules";
 import { recordXapi } from "@/lib/content.functions";
+import { TRACKING, useLearningTracker } from "@/lib/learning-tracker";
 
 export const Route = createFileRoute("/_authenticated/learn/$lessonId")({
   head: () => ({
@@ -66,6 +67,7 @@ function LearnPage() {
     mutationFn: async (source: "manual" | "video") => {
       const { error } = await supabase.rpc("complete_lesson", { _lesson: lessonId, _source: source });
       if (error) throw error;
+      tracker.track("lesson_complete", { source }, "complete"); await tracker.flush();
       try { return (await xapi({ data: { lessonId, verb: "completed", result: { completion: true } } })).status; } catch { return "failed"; }
     },
     onSuccess: (lrs) => {
@@ -74,6 +76,8 @@ function LearnPage() {
     },
     onError: (e) => toast.error(friendlyError(e, locale)),
   });
+
+  const tracker = useLearningTracker(lessonId, !!q.data?.lesson && !q.data.observer && q.data.lesson.status === "published");
 
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} />;
@@ -94,11 +98,13 @@ function LearnPage() {
       {l.status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง (เห็นเฉพาะผู้สอน)" : "Draft (staff only)"}</Badge>}
 
       {l.kind === "video" && (
-        l.video_url ? <VideoPlayer lessonId={l.id} src={l.video_url} isHls={/\.m3u8(\?|$)/.test(l.video_url)} readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")} />
-        : asset?.status === "ready" && asset.stream_path ? <VideoPlayer lessonId={l.id} src={asset.stream_path} isHls readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")} />
+        l.video_url ? <VideoPlayer lessonId={l.id} src={l.video_url} isHls={/\.m3u8(\?|$)/.test(l.video_url)} readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
+          onPlaying={tracker.setPlaying} onProgress={(pct) => { for (const m of [25, 50, 75, TRACKING.videoCompletePct]) if (pct >= m) tracker.track("video_progress", { pct: m }, "v" + m); }} />
+        : asset?.status === "ready" && asset.stream_path ? <VideoPlayer lessonId={l.id} src={asset.stream_path} isHls readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
+          onPlaying={tracker.setPlaying} onProgress={(pct) => { for (const m of [25, 50, 75, TRACKING.videoCompletePct]) if (pct >= m) tracker.track("video_progress", { pct: m }, "v" + m); }} />
         : <div className="rounded-lg border bg-muted p-6 text-sm">{th ? "วิดีโอยังไม่พร้อมสำหรับการสตรีม" : "Video is not ready for streaming"} — <Badge variant="secondary">{MEDIA_STATUS_LABEL[asset?.status ?? "queued"]?.[locale]}</Badge>{asset?.error && <p className="mt-2 text-destructive">{asset.error}</p>}</div>
       )}
-      {l.kind === "pdf" && (pdfUrl ? <PdfViewer lessonId={l.id} url={pdfUrl} readOnly={readOnly} /> : <EmptyState message={th ? "ยังไม่ได้แนบไฟล์ PDF" : "No PDF attached"} />)}
+      {l.kind === "pdf" && (pdfUrl ? <PdfViewer lessonId={l.id} url={pdfUrl} readOnly={readOnly} onPageView={(page, pages) => tracker.track("pdf_page", { page, pages }, "p" + page)} /> : <EmptyState message={th ? "ยังไม่ได้แนบไฟล์ PDF" : "No PDF attached"} />)}
       {l.kind === "scorm" && (asset?.status === "ready" ? <ScormPlayer lessonId={l.id} learner={learner} readOnly={readOnly} /> : <EmptyState message={th ? "แพ็กเกจ SCORM ยังไม่พร้อม" : "SCORM package not ready"} />)}
       {l.kind === "live" && (
         <div className="space-y-2">{live.length === 0 ? <EmptyState message={th ? "ยังไม่มีนัดสอนสด" : "No live sessions"} /> : live.map((s) => (

@@ -86,6 +86,7 @@ function CoursePage() {
         {course.is_demo && <DemoBadge />}
       </div>
       <h1 className="mt-1 text-3xl font-bold text-primary">{pick(course.title_th, course.title_en)}</h1>
+      <a href={`/community/${courseId}`} className="mt-2 inline-block text-sm font-medium text-primary underline">ประกาศ · ถาม-ตอบ · แชต</a>
       {readOnly && <p className="mt-4 rounded-md border border-info/40 bg-info/10 p-3 text-sm">{t("observer_note")}</p>}
       {formErr && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{formErr}</p>}
 
