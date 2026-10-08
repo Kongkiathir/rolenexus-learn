@@ -51,7 +51,7 @@ export function toWire(e: QueuedEvent) {
 }
 
 /** Actions that must never run without a live connection (also enforced server-side by needing the network). */
-export const ONLINE_ONLY_PATHS = [/^\/checkout/, /^\/orders/, /^\/receipts/, /^\/quiz\//, /^\/attempt\//, /^\/assignment\//, /^\/admin/, /^\/certificates/, /^\/manage/, /^\/finance/, /^\/grades\//, /^\/requests/];
+export const ONLINE_ONLY_PATHS = [/^\/checkout/, /^\/orders/, /^\/receipts/, /^\/quiz\//, /^\/attempt\//, /^\/assignment\//, /^\/admin/, /^\/certificates/, /^\/manage/, /^\/finance/, /^\/grades\//, /^\/requests/, /^\/ops/];
 export const isOnlineOnly = (path: string) => ONLINE_ONLY_PATHS.some((r) => r.test(path));
 
 export function isExpired(offlineUntil: string, now = Date.now()) { return Date.parse(offlineUntil) <= now; }
