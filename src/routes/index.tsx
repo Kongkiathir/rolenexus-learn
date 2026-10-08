@@ -34,7 +34,7 @@ function Index() {
             <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={56} height={100} className="h-24 w-auto object-contain" />
             <div className="leading-snug"><p className="text-lg font-bold md:text-xl">{BRAND.nameTh}</p><p className="text-sm text-muted-foreground">{BRAND.nameEn}</p></div>
           </div>
-          <p className="mb-4 text-sm font-semibold text-gold-hover">{t("app_tagline")}</p>
+          <p className="mb-4 w-fit border-l-4 border-primary pl-2 text-sm font-semibold text-brand-ink">{t("app_tagline")}</p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">{t("hero_title")}</h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{t("hero_sub")}</p>
           <div className="mt-10 flex flex-wrap gap-3">

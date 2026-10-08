@@ -70,7 +70,7 @@ export function AppHeader() {
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-bold text-brand-ink sm:text-base"><span className="sm:hidden">{BRAND.shortTh}</span><span className="hidden sm:inline">{BRAND.nameTh}</span></span>
             <span className="hidden truncate text-[11px] text-muted-foreground md:block">{BRAND.nameEn}</span>
-            <span className="block text-xs font-semibold text-gold-hover">{BRAND.system}</span>
+            <span className="block w-fit rounded bg-soft-gold px-1.5 text-xs font-semibold text-brand-ink">{BRAND.system}</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
