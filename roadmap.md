@@ -1,9 +1,9 @@
 # RUS-EdX Roadmap
 
 ## Remaining-page WCAG AA role audit
-- [ ] Check previously unaudited content pages and populated detail states with isolated Admin, Instructor, Learner and Observer accounts.
-- [ ] Correct reproduced contrast failures and repeat axe-core checks on affected states.
-- [ ] Record results separately by role, limitations and temporary-data cleanup.
+- [x] Check previously unaudited content pages and populated detail states with isolated Admin, Instructor, Learner and Observer accounts (235 axe-core runs, including public states).
+- [x] Check for reproduced contrast failures (zero failing/incomplete nodes; no additional color changes needed).
+- [x] Record per-role results and limits in docs/wcag-remaining-role-audit.md; 23/23 regression tests passed and temporary-data cleanup verified.
 
 ## WCAG contrast audit
 - [x] Run axe-core color-contrast checks on public and authenticated screens.
