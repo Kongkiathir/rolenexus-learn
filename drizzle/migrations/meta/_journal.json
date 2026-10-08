@@ -120,6 +120,13 @@
       "when": 1791424724681,
       "tag": "0016_demo_payments_use_demo_receipt_series",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1791425568727,
+      "tag": "0017_course_workspace_content",
+      "breakpoints": true
     }
   ]
 }
