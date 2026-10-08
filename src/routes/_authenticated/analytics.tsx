@@ -192,38 +192,38 @@ function ExecTab({ roles, isAdmin, locale }: { roles: Role[]; isAdmin: boolean; 
     queryFn: async () => { const { data, error } = await supabase.rpc("exec_dashboard", { _faculty: (s.faculty || null) as string, _from: s.from, _to: s.to }); if (error) throw error; return data as Record<string, any>; },
   });
   const rev = q.data?.revenue as { series?: Array<{ period: string; revenue: number; refunds: number }> } | null | undefined;
-  const revTotal = useMemo(() => (rev?.series ?? []).reduce((a, x) => a + Number(x.revenue ?? 0), 0), [rev]);
+  const revTotal = useMemo(() => (rev?.series ?? []).reduce((a, x) => a + Number(x['revenue'] ?? 0), 0), [rev]);
   return (
     <div className="space-y-4">
       <ScopeBar s={s} isAdmin={isAdmin} th={th} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} /> : !q.data ? null : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard label={th ? "การลงทะเบียน" : "Enrollments"} kpi={q.data.enrollments} locale={locale} />
-            <KpiCard label="Completion Rate" kpi={q.data.completion_rate} unit="%" locale={locale} />
-            <KpiCard label={th ? "ผู้เรียน active" : "Active learners"} kpi={q.data.active_learners} locale={locale} />
+            <KpiCard label={th ? "การลงทะเบียน" : "Enrollments"} kpi={q.data['enrollments']} locale={locale} />
+            <KpiCard label="Completion Rate" kpi={q.data['completion_rate']} unit="%" locale={locale} />
+            <KpiCard label={th ? "ผู้เรียน active" : "Active learners"} kpi={q.data['active_learners']} locale={locale} />
             <div className="rounded-xl border bg-card p-4">
               <div className="text-sm text-muted-foreground">{th ? "รายได้ (รับรู้แล้ว)" : "Recognised revenue"}</div>
               <div className="mt-1 text-3xl font-bold text-primary">{rev ? revTotal.toLocaleString("th-TH", { maximumFractionDigits: 2 }) + " ฿" : "—"}</div>
-              <p className="mt-2 text-xs text-muted-foreground">{th ? "สูตร: ผลรวมรายได้จากบัญชีแยกประเภท (ledger) ที่ยืนยันการรับเงินแล้ว ไม่รวมยอดค้างชำระและ DEMO · " : "Ledger revenue only · "}{q.data.period}</p>
-              {(rev?.series ?? []).map((x) => <div key={x.period} className="text-xs">{x.period}: {Number(x.revenue).toLocaleString("th-TH")} ฿</div>)}
+              <p className="mt-2 text-xs text-muted-foreground">{th ? "สูตร: ผลรวมรายได้จากบัญชีแยกประเภท (ledger) ที่ยืนยันการรับเงินแล้ว ไม่รวมยอดค้างชำระและ DEMO · " : "Ledger revenue only · "}{q.data['period']}</p>
+              {(rev?.series ?? []).map((x) => <div key={x['period']} className="text-xs">{x['period']}: {Number(x['revenue']).toLocaleString("th-TH")} ฿</div>)}
             </div>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <section className="rounded-xl border bg-card p-4">
               <h2 className="mb-2 font-semibold">{th ? "หลักสูตรยอดนิยม (ตามจำนวนลงทะเบียน)" : "Popular courses"}</h2>
-              {!q.data.popular.length ? <EmptyState message={th ? "ไม่มีการลงทะเบียนในช่วงนี้" : "No enrollments"} /> : (
-                <ol className="space-y-1 text-sm">{(q.data.popular as Array<{ course_id: string; code: string; title: string; enrollments: number; completion_rate: number }>).map((c, i) => (
+              {!q.data['popular'].length ? <EmptyState message={th ? "ไม่มีการลงทะเบียนในช่วงนี้" : "No enrollments"} /> : (
+                <ol className="space-y-1 text-sm">{(q.data['popular'] as Array<{ course_id: string; code: string; title: string; enrollments: number; completion_rate: number }>).map((c, i) => (
                   <li key={c.course_id} className="flex gap-2"><span className="w-5 text-muted-foreground">{i + 1}.</span><span className="flex-1">{c.code} {c.title}</span><span>{c.enrollments}</span><Badge variant="outline">{c.completion_rate}%</Badge></li>
                 ))}</ol>
               )}
             </section>
-            <RegionMap regions={q.data.regions} unknown={q.data.region_unknown} note={q.data.region_note} locale={locale} />
+            <RegionMap regions={q.data['regions']} unknown={q.data['region_unknown']} note={q.data['region_note']} locale={locale} />
           </div>
           {isAdmin && !s.faculty && (
             <section className="rounded-xl border bg-card p-4">
               <h2 className="mb-2 font-semibold">{th ? "แยกตามคณะ" : "By faculty"}</h2>
-              <ul className="text-sm">{(q.data.faculties as Array<{ faculty_id: string; name: string; enrollments: number; completion_rate: number | null }>).map((f) => <li key={f.faculty_id} className="flex gap-2 border-t py-1"><span className="flex-1">{f.name}</span><span>{f.enrollments}</span><Badge variant="outline">{f.completion_rate ?? "—"}%</Badge></li>)}</ul>
+              <ul className="text-sm">{(q.data['faculties'] as Array<{ faculty_id: string; name: string; enrollments: number; completion_rate: number | null }>).map((f) => <li key={f.faculty_id} className="flex gap-2 border-t py-1"><span className="flex-1">{f.name}</span><span>{f.enrollments}</span><Badge variant="outline">{f.completion_rate ?? "—"}%</Badge></li>)}</ul>
             </section>
           )}
         </>
@@ -245,7 +245,7 @@ function CohortTab({ roles, isAdmin, locale }: { roles: Role[]; isAdmin: boolean
       <ScopeBar s={s} isAdmin={isAdmin} th={th} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} /> : !q.data ? null : (
         <section className="overflow-x-auto rounded-xl border bg-card p-4">
-          <p className="mb-2 text-xs text-muted-foreground">{q.data.formula} · {q.data.period} · {th ? "ปรับปรุงเมื่อ" : "updated"} {fmtBangkok(q.data.computed_at, locale)} · {th ? "สัปดาห์ที่ยังไม่ครบแสดง —" : "incomplete weeks shown as —"}</p>
+          <p className="mb-2 text-xs text-muted-foreground">{q.data.formula} · {q.data['period']} · {th ? "ปรับปรุงเมื่อ" : "updated"} {fmtBangkok(q.data.computed_at, locale)} · {th ? "สัปดาห์ที่ยังไม่ครบแสดง —" : "incomplete weeks shown as —"}</p>
           {!q.data.cohorts.length ? <EmptyState message={th ? "ไม่มี cohort ในช่วงนี้" : "No cohorts"} /> : (
             <table className="w-full text-sm">
               <thead><tr className="text-muted-foreground"><th className="p-1 text-left">Cohort</th><th className="p-1">n</th>{Array.from({ length: 8 }, (_, i) => <th key={i} className="p-1">W{i + 1}</th>)}</tr></thead>
