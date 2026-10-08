@@ -71,9 +71,9 @@ export function createScormRuntime(o: RuntimeOptions) {
     try { await o.commit(batch); for (const k of Object.keys(batch)) if (dirty[k] === batch[k]) delete dirty[k]; return true; }
     catch { lastError = "101"; return false; }
   }
-  const initialize = () => { if (initialized) return fail("101"); initialized = true; return ok(); };
-  const commit = () => { if (!initialized || finished) return fail("301"); void flush(); return ok(); };
-  const terminate = () => { if (!initialized || finished) return fail("301"); finished = true; void flush(); return ok(); };
+  const initialize = (_p?: string) => { if (initialized) return fail("101"); initialized = true; return ok(); };
+  const commit = (_p?: string) => { if (!initialized || finished) return fail("301"); void flush(); return ok(); };
+  const terminate = (_p?: string) => { if (!initialized || finished) return fail("301"); finished = true; void flush(); return ok(); };
   const getLastError = () => lastError;
   const getErrorString = (c: string) => ERR[String(c)] ?? "Unknown error";
 
