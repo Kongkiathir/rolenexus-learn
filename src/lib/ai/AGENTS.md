@@ -1,0 +1,2 @@
+## Course AI rules
+- Course AI is RAG only: sources are teacher-approved `ai_sources` → `ai_chunks` (server-only, no client policies); retrieval only via `ai_match` (as the user: course permission + `can_view_lesson`), gating via `ai_gate` (enabled/rate/budget); answers must cite retrieved passages or are refused; question bank/answer keys never ingested; AI drafts become content only via `ai_decide_draft`. Fine-tuning is a separate disabled adapter (`fine-tune.server.ts`). Why: grounded, permission-safe answers; never conflate RAG with fine-tuning.
