@@ -151,7 +151,9 @@ describe.skipIf(!run)("analytics & communication (live)", () => {
   it("executive dashboard is scoped to admin / faculty admin; small regions suppressed", async () => {
     await admin.from("profiles").update({ province: "เชียงใหม่" }).eq("id", a.id);
     const today = new Date().toISOString().slice(0, 10);
-    const d = (await fad.c.rpc("exec_dashboard", { _faculty: ENG, _from: "2020-01-01", _to: today })).data as any;
+    const dr = await fad.c.rpc("exec_dashboard", { _faculty: ENG, _from: "2020-01-01", _to: today });
+    expect(dr.error).toBeNull();
+    const d = dr.data as any;
     expect(d.enrollments.formula).toBeTruthy();
     const north = d.regions.find((r: any) => r.region === "north");
     if (north) expect(north.learners === null || north.learners >= 5).toBe(true);
