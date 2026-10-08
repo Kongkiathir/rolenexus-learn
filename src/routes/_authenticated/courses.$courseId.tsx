@@ -15,6 +15,8 @@ import { lessonSchema, submissionSchema } from "@/lib/validation";
 import { CourseStructurePanel } from "@/components/CourseStructurePanel";
 import { CourseOutline } from "@/components/CourseOutline";
 import { CourseAssessments } from "@/components/CourseAssessments";
+import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
+import { CourseAiManage } from "@/components/ai/CourseAiManage";
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -95,6 +97,9 @@ function CoursePage() {
       <CourseOutline courseId={courseId} canTeach={canTeach} contentSource={course.content_source} />
 
       <CourseAssessments courseId={courseId} canTeach={canTeach} />
+
+      {canTeach && <CourseAiManage courseId={courseId} />}
+      <CourseAiPanel courseId={courseId} />
 
       {canSubmit && (
         <section className="mt-8 rounded-xl border bg-card p-5">
