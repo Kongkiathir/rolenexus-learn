@@ -42,3 +42,6 @@
 - [ ] Receipt email — blocked: email sending not enabled yet (in-app notice works)
 - [ ] Seller tax ID/address on tax invoices — blocked: university to supply real values
 - [x] Module 5: transactional enrollment, waitlist, reservations, late-payment policy, overrides, transfers (payment gateway webhook secret pending)
+- [x] Module 9: gradebook (components 100%, A–F/S/U, absolute/curve), Excel import with validation, certification workflow, published-only learner view, versioned post-publish changes with approver, appeals with evidence/timeline, registrar CSV/Excel export, import/export jobs
+- [ ] Registrar API push — blocked: registrar URL/key and official file spec
+- [ ] Confirm grading cutoffs / appeal window / student ID field — blocked: university regulations
