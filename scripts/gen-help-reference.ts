@@ -1,0 +1,14 @@
+import fs from "fs";
+const t = fs.readFileSync("src/integrations/supabase/types.ts","utf8");
+const tablesBlock = t.split("Tables: {")[1].split("Views: {")[0];
+const tables: Record<string,string[]> = {};
+const re = /\n      ([a-z_0-9]+): \{\n        Row: \{([\s\S]*?)\n        \}/g;
+let m; while ((m = re.exec(tablesBlock))) tables[m[1]] = [...m[2].matchAll(/\n          ([a-z_0-9]+)\??: ([^\n]+)/g)].map(x=>`${x[1]}: ${x[2].trim()}`);
+const fnBlock = t.split("Functions: {")[1].split("Enums: {")[0];
+const fns = [...fnBlock.matchAll(/\n      ([a-z_0-9]+): /g)].map(x=>x[1]);
+const sfn: {file:string;name:string;method:string}[] = [];
+const walk=(d:string)=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=d+"/"+f.name; if(f.isDirectory()) walk(p); else if(p.endsWith(".functions.ts")){const s=fs.readFileSync(p,"utf8"); for(const x of s.matchAll(/export const (\w+) = createServerFn\(\{\s*method:\s*"(\w+)"/g)) sfn.push({file:p.replace("src/",""),name:x[1],method:x[2]});}}};
+walk("src");
+const routes:string[]=[]; const w2=(d:string)=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=d+"/"+f.name; if(f.isDirectory()) w2(p); else routes.push(p.replace("src/routes/","/").replace(/\.tsx?$/,""));}}; w2("src/routes/api");
+fs.writeFileSync("src/lib/help/reference.generated.ts", `// Generated from the live schema types and source tree. Regenerate: bun /tmp/gen.ts (see src/lib/help/AGENTS.md)\nexport const SCHEMA: Record<string, string[]> = ${JSON.stringify(tables)};\nexport const DB_FUNCTIONS: string[] = ${JSON.stringify(fns)};\nexport const SERVER_FUNCTIONS = ${JSON.stringify(sfn)} as const;\nexport const HTTP_ROUTES: string[] = ${JSON.stringify(routes)};\n`);
+console.log(Object.keys(tables).length, fns.length, sfn.length, routes);
