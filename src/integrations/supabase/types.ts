@@ -675,34 +675,43 @@ export type Database = {
         Row: {
           action: string
           actor_id: string | null
+          actor_is_test: boolean
+          actor_label: string | null
           created_at: string
           id: number
           new_data: Json | null
           old_data: Json | null
           reason: string | null
           record_id: string | null
+          source_event_id: string | null
           table_name: string
         }
         Insert: {
           action: string
           actor_id?: string | null
+          actor_is_test?: boolean
+          actor_label?: string | null
           created_at?: string
           id?: never
           new_data?: Json | null
           old_data?: Json | null
           reason?: string | null
           record_id?: string | null
+          source_event_id?: string | null
           table_name: string
         }
         Update: {
           action?: string
           actor_id?: string | null
+          actor_is_test?: boolean
+          actor_label?: string | null
           created_at?: string
           id?: never
           new_data?: Json | null
           old_data?: Json | null
           reason?: string | null
           record_id?: string | null
+          source_event_id?: string | null
           table_name?: string
         }
         Relationships: []
@@ -5657,6 +5666,7 @@ export type Database = {
       announcement_recipients: { Args: { _a: string }; Returns: string[] }
       assignment_course: { Args: { _a: string }; Returns: string }
       attempt_state: { Args: { _attempt: string }; Returns: Json }
+      audit_safe_data: { Args: { v: Json }; Returns: Json }
       blueprint_pick: {
         Args: { _blueprint: Json; _course: string }
         Returns: string[]
@@ -5721,6 +5731,7 @@ export type Database = {
         Returns: boolean
       }
       cancel_order: { Args: { _order: string }; Returns: undefined }
+      capture_test_signins: { Args: never; Returns: number }
       catalog_courses: {
         Args: never
         Returns: {
