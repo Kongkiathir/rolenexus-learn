@@ -1,8 +1,8 @@
 # RUS-EdX Roadmap
 
 ## Test-account audit log
-- [ ] Persist verified sign-in sessions and label test-account mutations server-side, including tables without existing audit coverage.
-- [ ] Add admin filters/details; verify real sign-in and data-change readback, unauthorized access and immutability tests.
+- [x] Persist verified sign-in sessions and label test-account mutations server-side, including tables without existing audit coverage (service-role attribution limits documented in docs/test-account-audit.md).
+- [x] Add admin filters/details; verify real sign-in and data-change readback, unauthorized access and immutability tests (60/60 targeted tests passed; committee-account browser verification passed).
 
 ## Authenticated system-name role audit
 - [x] Inspect all 29 protected content-route patterns in Thai/English for Admin, Instructor, Learner and Observer using isolated test accounts (386 recorded page/tab/menu states; zero prohibited-name matches).
