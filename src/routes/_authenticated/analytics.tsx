@@ -161,7 +161,6 @@ const REGION: Record<string, { th: string; en: string; area: string }> = {
 
 function RegionMap({ regions, unknown, note, locale }: { regions: Array<{ region: string; learners: number | null; suppressed: boolean }>; unknown: number; note: string; locale: Locale }) {
   const th = locale === "th";
-  const max = Math.max(1, ...regions.map((r) => r.learners ?? 0));
   const by = Object.fromEntries(regions.map((r) => [r.region, r]));
   return (
     <section className="rounded-xl border bg-card p-4">
@@ -170,9 +169,8 @@ function RegionMap({ regions, unknown, note, locale }: { regions: Array<{ region
       <div className="mx-auto grid max-w-sm gap-1.5 text-center text-xs" style={{ gridTemplateAreas: '". n ne" "w c ne" "w c e" ". s ."', gridTemplateColumns: "1fr 1fr 1fr" }}>
         {Object.entries(REGION).map(([k, v]) => {
           const r = by[k];
-          const val = r?.learners ?? 0;
           return (
-            <div key={k} style={{ gridArea: v.area, opacity: r ? 0.35 + (0.65 * val) / max : 1 }} className={`flex min-h-16 flex-col items-center justify-center rounded-md p-2 ${r && !r.suppressed ? "bg-primary text-primary-foreground" : "border bg-muted text-muted-foreground"}`}>
+            <div key={k} style={{ gridArea: v.area }} className={`flex min-h-16 flex-col items-center justify-center rounded-md p-2 ${r && !r.suppressed ? "bg-primary text-primary-foreground" : "border bg-muted text-muted-foreground"}`}>
               <span className="font-medium">{th ? v.th : v.en}</span>
               <span>{!r ? (th ? "ไม่มีข้อมูล" : "no data") : r.suppressed ? "< 5" : r.learners}</span>
             </div>

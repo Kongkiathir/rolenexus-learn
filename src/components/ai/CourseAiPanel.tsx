@@ -99,7 +99,7 @@ export function CourseAiPanel({ courseId }: { courseId: string }) {
                       </li>
                     ))}</ul>
                   )}
-                  <div className="mt-1 text-[10px] opacity-60">{fmtBangkok(m.created_at, locale)}</div>
+                  <div className="mt-1 text-[10px] text-foreground">{fmtBangkok(m.created_at, locale)}</div>
                 </div>
               ))}
             {send.isPending && <p className="text-xs text-muted-foreground">{th ? "กำลังค้นเนื้อหาและเรียบเรียงคำตอบ…" : "Searching content…"}</p>}

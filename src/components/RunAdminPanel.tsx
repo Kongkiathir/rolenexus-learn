@@ -201,7 +201,7 @@ export function RunAdminPanel() {
                   <p className="text-sm">{th ? "ลงทะเบียน" : "Enrolled"} {s.enrolled}{s.capacity ? ` / ${s.capacity}` : ""} · {th ? "สนใจ" : "Interested"} {s.interested}</p>
                   {pct != null && <ProgressBar value={Math.min(100, pct)} label={`${pct}%`} />}
                   {overQuotaAlert(s.enrolled, s.capacity) && <p className="flex items-center gap-1 text-sm text-destructive"><AlertTriangle className="h-4 w-4" />{th ? "เกิน 80% ของโควตา — แจ้งผู้ดูแลแล้ว" : "Over 80% of capacity — staff notified"}</p>}
-                  {s.min_enrollment && s.enrolled < s.min_enrollment && <p className="text-sm text-warning-foreground">{th ? `ยังไม่ถึงขั้นต่ำ ${s.min_enrollment} คน` : `Below minimum of ${s.min_enrollment}`}</p>}
+                  {s.min_enrollment && s.enrolled < s.min_enrollment && <p className="text-sm text-warning">{th ? `ยังไม่ถึงขั้นต่ำ ${s.min_enrollment} คน` : `Below minimum of ${s.min_enrollment}`}</p>}
                   {s.trend.length === 0 ? <p className="text-sm text-muted-foreground">{th ? "ยังไม่มีผู้สมัคร" : "No enrollments yet"}</p> : (
                     <div className="flex h-28 items-end gap-1" aria-label="trend">
                       {s.trend.map((t: any) => (
