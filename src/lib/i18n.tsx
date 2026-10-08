@@ -285,6 +285,23 @@ const errorMap: Record<string, { th: string; en: string }> = {
   captcha_required: { th: "กรุณายืนยัน CAPTCHA", en: "Please complete the CAPTCHA" },
   captcha_failed: { th: "CAPTCHA ไม่ผ่าน", en: "CAPTCHA failed" },
   captcha_not_configured: { th: "ระบบ CAPTCHA ยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแล", en: "CAPTCHA is not configured" },
+  ai_disabled: { th: "ผู้สอนปิด AI ของรายวิชานี้ไว้", en: "AI is turned off for this course" },
+  ai_rate_limited: { th: "ถามครบจำนวนต่อชั่วโมงแล้ว กรุณารอสักครู่", en: "Hourly question limit reached" },
+  ai_budget_exhausted: { th: "งบโทเคนของรายวิชาเดือนนี้หมดแล้ว กรุณาแจ้งผู้สอน", en: "This course's monthly AI budget is used up" },
+  ai_gateway_busy: { th: "บริการ AI มีผู้ใช้มาก กรุณาลองใหม่ภายหลัง", en: "AI is busy, try again later" },
+  ai_credits_exhausted: { th: "เครดิต AI ของระบบหมด กรุณาแจ้งผู้ดูแลระบบ", en: "AI credits exhausted; contact the administrator" },
+  ai_access_denied: { th: "บริการ AI ปฏิเสธคำขอนี้", en: "The AI service denied this request" },
+  ai_not_configured: { th: "ยังไม่ได้ตั้งค่าบริการ AI", en: "AI is not configured" },
+  ai_unavailable: { th: "บริการ AI ไม่พร้อมใช้งานชั่วคราว", en: "AI is temporarily unavailable" },
+  ai_invalid_output: { th: "AI ตอบกลับในรูปแบบไม่ถูกต้อง กรุณาลองใหม่", en: "AI returned an invalid response" },
+  no_supporting_passage: { th: "ไม่พบเนื้อหาที่อนุมัติซึ่งเกี่ยวข้องกับหัวข้อนี้", en: "No approved content supports this topic" },
+  no_valid_citation: { th: "AI ไม่สามารถอ้างอิงเนื้อหาที่อนุมัติได้ จึงไม่สร้างร่าง", en: "AI could not cite approved content" },
+  pdf_text_required: { th: "ต้องอ่านข้อความจาก PDF ก่อน", en: "PDF text is required" },
+  no_text_found: { th: "ไม่พบข้อความในเอกสาร (เช่น PDF เป็นภาพสแกน)", en: "No text found (scanned PDF?)" },
+  source_too_large: { th: "เอกสารใหญ่เกินกำหนด (สูงสุด 400 ส่วน) กรุณาแบ่งไฟล์", en: "Source too large; split it" },
+  source_withdrawn: { th: "เอกสารนี้ถูกถอนแล้ว", en: "This source was withdrawn" },
+  already_decided: { th: "ร่างนี้ได้รับการพิจารณาแล้ว", en: "Already decided" },
+  protected_fields: { th: "ไม่สามารถแก้ไขข้อมูลส่วนนี้โดยตรง", en: "These fields can't be edited directly" },
 };
 
 export function friendlyError(e: unknown, locale: Locale) {

@@ -15,7 +15,8 @@ export type AdapterKey =
   | "transcoder"
   | "xapi_lrs"
   | "zoom"
-  | "gmeet";
+  | "gmeet"
+  | "fine_tune";
 
 export interface AdapterSpec {
   key: AdapterKey;
@@ -39,6 +40,8 @@ export const ADAPTERS: Record<AdapterKey, AdapterSpec> = {
   xapi_lrs: { key: "xapi_lrs", requiredSecrets: ["XAPI_LRS_ENDPOINT", "XAPI_LRS_KEY", "XAPI_LRS_SECRET"], hasHealthCheck: false },
   zoom: { key: "zoom", requiredSecrets: ["ZOOM_ACCOUNT_ID", "ZOOM_CLIENT_ID", "ZOOM_CLIENT_SECRET"], hasHealthCheck: false },
   gmeet: { key: "gmeet", requiredSecrets: ["GOOGLE_MEET_CLIENT_ID", "GOOGLE_MEET_CLIENT_SECRET"], hasHealthCheck: false },
+  // Separate from the RAG assistant. Stays off until the client confirms fine-tuning is required (recorded approval).
+  fine_tune: { key: "fine_tune", requiredSecrets: ["FINE_TUNE_PROVIDER_URL", "FINE_TUNE_API_KEY"], requiresApproval: true, hasHealthCheck: false },
 };
 
 export interface StatusCheckInput {
