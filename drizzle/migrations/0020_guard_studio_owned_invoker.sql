@@ -1,0 +1,1 @@
+alter function public.guard_studio_owned() security invoker;

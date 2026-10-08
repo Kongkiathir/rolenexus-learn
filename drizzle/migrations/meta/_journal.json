@@ -120,6 +120,34 @@
       "when": 1791424724681,
       "tag": "0016_demo_payments_use_demo_receipt_series",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1791425568727,
+      "tag": "0017_course_workspace_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1791425601762,
+      "tag": "0018_course_media_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1791426053440,
+      "tag": "0019_lessons_select_teacher_direct",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1791426109667,
+      "tag": "0020_guard_studio_owned_invoker",
+      "breakpoints": true
     }
   ]
 }

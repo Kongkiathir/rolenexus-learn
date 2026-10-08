@@ -22,14 +22,17 @@ import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedCoursesCourseIdRouteImport } from './routes/_authenticated/courses.$courseId'
+import { Route as AuthenticatedLearnLessonIdRouteImport } from './routes/_authenticated/learn.$lessonId'
 import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders.index'
 import { Route as AuthenticatedOrdersOrderIdRouteImport } from './routes/_authenticated/orders.$orderId'
 import { Route as AuthenticatedProgramsProgramIdRouteImport } from './routes/_authenticated/programs.$programId'
 import { Route as AuthenticatedReceiptsReceiptIdRouteImport } from './routes/_authenticated/receipts.$receiptId'
 import { Route as AuthenticatedRequestsIndexRouteImport } from './routes/_authenticated/requests.index'
 import { Route as AuthenticatedRequestsRequestIdRouteImport } from './routes/_authenticated/requests.$requestId'
+import { Route as AuthenticatedWorkspaceCourseIdRouteImport } from './routes/_authenticated/workspace.$courseId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicPaymentsOrdersGatewayRouteImport } from './routes/api/public/payments/orders/$gateway'
+import { Route as ApiPublicScormTokenSplatRouteImport } from './routes/api/public/scorm/$token/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +99,12 @@ const AuthenticatedCoursesCourseIdRoute =
     path: '/courses/$courseId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedLearnLessonIdRoute =
+  AuthenticatedLearnLessonIdRouteImport.update({
+    id: '/learn/$lessonId',
+    path: '/learn/$lessonId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedOrdersIndexRoute =
   AuthenticatedOrdersIndexRouteImport.update({
     id: '/orders/',
@@ -132,6 +141,12 @@ const AuthenticatedRequestsRequestIdRoute =
     path: '/requests/$requestId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedWorkspaceCourseIdRoute =
+  AuthenticatedWorkspaceCourseIdRouteImport.update({
+    id: '/workspace/$courseId',
+    path: '/workspace/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -142,6 +157,12 @@ const ApiPublicPaymentsOrdersGatewayRoute =
   ApiPublicPaymentsOrdersGatewayRouteImport.update({
     id: '/api/public/payments/orders/$gateway',
     path: '/api/public/payments/orders/$gateway',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicScormTokenSplatRoute =
+  ApiPublicScormTokenSplatRouteImport.update({
+    id: '/api/public/scorm/$token/$',
+    path: '/api/public/scorm/$token/$',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -158,14 +179,17 @@ export interface FileRoutesByFullPath {
   '/manage': typeof AuthenticatedManageRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
   '/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -180,14 +204,17 @@ export interface FileRoutesByTo {
   '/manage': typeof AuthenticatedManageRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
   '/requests': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -204,14 +231,17 @@ export interface FileRoutesById {
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/_authenticated/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/_authenticated/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/_authenticated/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
   '/_authenticated/receipts/$receiptId': typeof AuthenticatedReceiptsReceiptIdRoute
   '/_authenticated/requests/$requestId': typeof AuthenticatedRequestsRequestIdRoute
+  '/_authenticated/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
   '/_authenticated/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -228,14 +258,17 @@ export interface FileRouteTypes {
     | '/manage'
     | '/profile'
     | '/courses/$courseId'
+    | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
+    | '/workspace/$courseId'
     | '/orders/'
     | '/requests/'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -250,14 +283,17 @@ export interface FileRouteTypes {
     | '/manage'
     | '/profile'
     | '/courses/$courseId'
+    | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
     | '/receipts/$receiptId'
     | '/requests/$requestId'
+    | '/workspace/$courseId'
     | '/orders'
     | '/requests'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   id:
     | '__root__'
     | '/'
@@ -273,14 +309,17 @@ export interface FileRouteTypes {
     | '/_authenticated/manage'
     | '/_authenticated/profile'
     | '/_authenticated/courses/$courseId'
+    | '/_authenticated/learn/$lessonId'
     | '/_authenticated/orders/$orderId'
     | '/_authenticated/programs/$programId'
     | '/_authenticated/receipts/$receiptId'
     | '/_authenticated/requests/$requestId'
+    | '/_authenticated/workspace/$courseId'
     | '/_authenticated/orders/'
     | '/_authenticated/requests/'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -291,6 +330,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicPaymentsOrdersGatewayRoute: typeof ApiPublicPaymentsOrdersGatewayRoute
+  ApiPublicScormTokenSplatRoute: typeof ApiPublicScormTokenSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -386,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCoursesCourseIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/learn/$lessonId': {
+      id: '/_authenticated/learn/$lessonId'
+      path: '/learn/$lessonId'
+      fullPath: '/learn/$lessonId'
+      preLoaderRoute: typeof AuthenticatedLearnLessonIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/orders/': {
       id: '/_authenticated/orders/'
       path: '/orders'
@@ -428,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRequestsRequestIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/workspace/$courseId': {
+      id: '/_authenticated/workspace/$courseId'
+      path: '/workspace/$courseId'
+      fullPath: '/workspace/$courseId'
+      preLoaderRoute: typeof AuthenticatedWorkspaceCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -442,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsOrdersGatewayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/scorm/$token/$': {
+      id: '/api/public/scorm/$token/$'
+      path: '/api/public/scorm/$token/$'
+      fullPath: '/api/public/scorm/$token/$'
+      preLoaderRoute: typeof ApiPublicScormTokenSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -454,10 +515,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedCoursesCourseIdRoute: typeof AuthenticatedCoursesCourseIdRoute
+  AuthenticatedLearnLessonIdRoute: typeof AuthenticatedLearnLessonIdRoute
   AuthenticatedOrdersOrderIdRoute: typeof AuthenticatedOrdersOrderIdRoute
   AuthenticatedProgramsProgramIdRoute: typeof AuthenticatedProgramsProgramIdRoute
   AuthenticatedReceiptsReceiptIdRoute: typeof AuthenticatedReceiptsReceiptIdRoute
   AuthenticatedRequestsRequestIdRoute: typeof AuthenticatedRequestsRequestIdRoute
+  AuthenticatedWorkspaceCourseIdRoute: typeof AuthenticatedWorkspaceCourseIdRoute
   AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
   AuthenticatedRequestsIndexRoute: typeof AuthenticatedRequestsIndexRoute
 }
@@ -471,10 +534,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedCoursesCourseIdRoute: AuthenticatedCoursesCourseIdRoute,
+  AuthenticatedLearnLessonIdRoute: AuthenticatedLearnLessonIdRoute,
   AuthenticatedOrdersOrderIdRoute: AuthenticatedOrdersOrderIdRoute,
   AuthenticatedProgramsProgramIdRoute: AuthenticatedProgramsProgramIdRoute,
   AuthenticatedReceiptsReceiptIdRoute: AuthenticatedReceiptsReceiptIdRoute,
   AuthenticatedRequestsRequestIdRoute: AuthenticatedRequestsRequestIdRoute,
+  AuthenticatedWorkspaceCourseIdRoute: AuthenticatedWorkspaceCourseIdRoute,
   AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
   AuthenticatedRequestsIndexRoute: AuthenticatedRequestsIndexRoute,
 }
@@ -490,6 +555,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicPaymentsOrdersGatewayRoute: ApiPublicPaymentsOrdersGatewayRoute,
+  ApiPublicScormTokenSplatRoute: ApiPublicScormTokenSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

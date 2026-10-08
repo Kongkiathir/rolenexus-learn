@@ -31,6 +31,11 @@
 - [ ] Reports / dashboards
 - [x] Module 3: course-opening request workflow, provisioning jobs (Open edX credentials pending)
 - [x] Module 4: catalog filters, Coming Soon, interests, enrollment rules, notifications, suspend/cancel, refund jobs (email + payment gateway pending)
+- [x] Module 7: course workspace, chapters/lessons gating, access expiry, video/PDF/SCORM players, notes/bookmarks/annotations, xAPI queue, live sessions
+- [ ] Open edX Studio sync — blocked: LMS URL + OAuth client
+- [ ] Video transcoding (HLS) — blocked: transcoder provider + credentials
+- [ ] xAPI LRS delivery — blocked: LRS endpoint + credentials
+- [ ] Zoom/Meet meetings & recording access — blocked: OAuth apps
 - [x] Module 6: orders, pricing/coupons/bundles, verified-webhook payments, tax-invoice receipts, refunds, ledger, reconciliation, revenue dashboard
 - [ ] Real payment gateway (PromptPay/card) — blocked: university to choose provider + sandbox keys
 - [ ] Receipt email — blocked: email sending not enabled yet (in-app notice works)

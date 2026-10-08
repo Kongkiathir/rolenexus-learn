@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { lessonSchema, submissionSchema } from "@/lib/validation";
 import { CourseStructurePanel } from "@/components/CourseStructurePanel";
+import { CourseOutline } from "@/components/CourseOutline";
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -38,14 +39,13 @@ function CoursePage() {
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
       const uid = u.user!.id;
-      const [course, lessons, teach, submit] = await Promise.all([
-        supabase.from("courses").select("id, code, title_th, title_en, is_demo, is_public_preview").eq("id", courseId).maybeSingle(),
-        supabase.from("lessons").select("*").eq("course_id", courseId).order("position"),
-        supabase.rpc("can_teach_course", { _uid: uid, _course: courseId }),
+      const [course, teach, submit] = await Promise.all([
+        supabase.from("courses").select("id, code, title_th, title_en, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
+                supabase.rpc("can_teach_course", { _uid: uid, _course: courseId }),
         supabase.rpc("can_submit_course", { _uid: uid, _course: courseId }),
       ]);
-      if (course.error || lessons.error) throw course.error ?? lessons.error;
-      return { uid, course: course.data, lessons: lessons.data ?? [], canTeach: !!teach.data, canSubmit: !!submit.data };
+      if (course.error) throw course.error;
+      return { uid, course: course.data, canTeach: !!teach.data, canSubmit: !!submit.data };
     },
   });
   const subs = useQuery({
@@ -58,28 +58,9 @@ function CoursePage() {
     },
   });
 
-  const [lessonForm, setLessonForm] = useState({ title_th: "", title_en: "", body: "", is_public: false });
   const [content, setContent] = useState("");
   const [formErr, setFormErr] = useState<string | null>(null);
 
-  const addLesson = useMutation({
-    mutationFn: async () => {
-      const parsed = lessonSchema.safeParse(lessonForm);
-      if (!parsed.success) throw new Error(locale === "th" ? "ชื่อบทเรียนต้องมี 2–200 ตัวอักษร" : "Title must be 2–200 chars");
-      const { error } = await supabase.from("lessons").insert({ ...parsed.data, course_id: courseId, position: (q.data?.lessons.length ?? 0) + 1 });
-      if (error) throw new Error(error.message);
-    },
-    onSuccess: () => { toast.success(t("saved")); setLessonForm({ title_th: "", title_en: "", body: "", is_public: false }); setFormErr(null); qc.invalidateQueries({ queryKey: ["course", courseId] }); },
-    onError: (e) => setFormErr(e.message),
-  });
-  const togglePublic = useMutation({
-    mutationFn: async ({ id, value }: { id: string; value: boolean }) => {
-      const { error } = await supabase.from("lessons").update({ is_public: value }).eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["course", courseId] }),
-    onError: () => toast.error(t("error_generic")),
-  });
   const submitWork = useMutation({
     mutationFn: async () => {
       const parsed = submissionSchema.safeParse({ content });
@@ -94,7 +75,7 @@ function CoursePage() {
   if (q.isLoading) return <LoadingState />;
   if (q.isError) return <div className="p-6"><ErrorState onRetry={() => q.refetch()} /></div>;
   if (!q.data?.course) return <div className="mx-auto max-w-3xl p-6"><EmptyState message={locale === "th" ? "ไม่พบรายวิชา หรือคุณไม่มีสิทธิ์เข้าถึง" : "Course not found or access denied"} /></div>;
-  const { course, lessons, canTeach, canSubmit } = q.data;
+  const { course, canTeach, canSubmit } = q.data;
   const readOnly = !canTeach && !canSubmit;
 
   return (
@@ -109,43 +90,7 @@ function CoursePage() {
 
       <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 
-      <section className="mt-8">
-        <h2 className="mb-3 text-xl font-semibold">{t("lessons")}</h2>
-        {!lessons.length ? <EmptyState message={t("no_lessons")} /> : (
-          <ul className="divide-y rounded-xl border bg-card">
-            {lessons.map((l) => (
-              <li key={l.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="font-medium">{pick(l.title_th, l.title_en)} {l.is_demo && <DemoBadge className="ml-2" />}</p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{l.body}</p>
-                </div>
-                {canTeach ? (
-                  <label className="flex shrink-0 items-center gap-2 text-sm">
-                    <Switch checked={l.is_public} onCheckedChange={(v) => togglePublic.mutate({ id: l.id, value: v })} />
-                    {t("public_lesson")}
-                  </label>
-                ) : l.is_public ? <Eye className="h-4 w-4 text-muted-foreground" /> : null}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {canTeach && (
-        <section className="mt-8 rounded-xl border bg-card p-5">
-          <h3 className="mb-4 font-semibold">{t("add_lesson")}</h3>
-          <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); addLesson.mutate(); }}>
-            <Label htmlFor="lt">ชื่อบทเรียน (ไทย)</Label>
-            <Input id="lt" value={lessonForm.title_th} onChange={(e) => setLessonForm({ ...lessonForm, title_th: e.target.value })} />
-            <Label htmlFor="le">Title (English)</Label>
-            <Input id="le" value={lessonForm.title_en} onChange={(e) => setLessonForm({ ...lessonForm, title_en: e.target.value })} />
-            <Label htmlFor="lb">เนื้อหา / Content</Label>
-            <Textarea id="lb" rows={4} value={lessonForm.body} onChange={(e) => setLessonForm({ ...lessonForm, body: e.target.value })} />
-            <label className="flex items-center gap-2 text-sm"><Switch checked={lessonForm.is_public} onCheckedChange={(v) => setLessonForm({ ...lessonForm, is_public: v })} />{t("public_lesson")}</label>
-            <Button type="submit" disabled={addLesson.isPending} className="justify-self-start">{addLesson.isPending ? t("loading") : t("save")}</Button>
-          </form>
-        </section>
-      )}
+      <CourseOutline courseId={courseId} canTeach={canTeach} contentSource={course.content_source} />
 
       {canSubmit && (
         <section className="mt-8 rounded-xl border bg-card p-5">

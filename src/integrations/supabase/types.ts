@@ -170,6 +170,56 @@ export type Database = {
           },
         ]
       }
+      course_chapters: {
+        Row: {
+          block_id: string | null
+          course_id: string
+          created_at: string
+          id: string
+          is_demo: boolean
+          position: number
+          source: string
+          status: string
+          title_en: string
+          title_th: string
+          updated_at: string
+        }
+        Insert: {
+          block_id?: string | null
+          course_id: string
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          position?: number
+          source?: string
+          status?: string
+          title_en?: string
+          title_th: string
+          updated_at?: string
+        }
+        Update: {
+          block_id?: string | null
+          course_id?: string
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          position?: number
+          source?: string
+          status?: string
+          title_en?: string
+          title_th?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_chapters_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_prerequisites: {
         Row: {
           course_id: string
@@ -345,6 +395,7 @@ export type Database = {
       course_runs: {
         Row: {
           access: Database["public"]["Enums"]["access_type"]
+          access_days: number | null
           capacity: number | null
           category: string
           course_id: string
@@ -373,6 +424,7 @@ export type Database = {
         }
         Insert: {
           access?: Database["public"]["Enums"]["access_type"]
+          access_days?: number | null
           capacity?: number | null
           category?: string
           course_id: string
@@ -401,6 +453,7 @@ export type Database = {
         }
         Update: {
           access?: Database["public"]["Enums"]["access_type"]
+          access_days?: number | null
           capacity?: number | null
           category?: string
           course_id?: string
@@ -447,40 +500,52 @@ export type Database = {
       courses: {
         Row: {
           code: string
+          content_source: string
           created_at: string
           credits: number
           description: string
+          external_course_key: string | null
           faculty_id: string
           id: string
           is_demo: boolean
           is_public_preview: boolean
+          last_synced_at: string | null
           lifecycle: string
+          sync_error: string | null
           title_en: string
           title_th: string
         }
         Insert: {
           code: string
+          content_source?: string
           created_at?: string
           credits?: number
           description?: string
+          external_course_key?: string | null
           faculty_id: string
           id?: string
           is_demo?: boolean
           is_public_preview?: boolean
+          last_synced_at?: string | null
           lifecycle?: string
+          sync_error?: string | null
           title_en: string
           title_th: string
         }
         Update: {
           code?: string
+          content_source?: string
           created_at?: string
           credits?: number
           description?: string
+          external_course_key?: string | null
           faculty_id?: string
           id?: string
           is_demo?: boolean
           is_public_preview?: boolean
+          last_synced_at?: string | null
           lifecycle?: string
+          sync_error?: string | null
           title_en?: string
           title_th?: string
         }
@@ -907,6 +972,73 @@ export type Database = {
           },
         ]
       }
+      lesson_completions: {
+        Row: {
+          completed_at: string
+          lesson_id: string
+          source: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          lesson_id: string
+          source?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          lesson_id?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_completions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lesson_notes: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          lesson_id: string
+          t_seconds: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          lesson_id: string
+          t_seconds?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          t_seconds?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_notes_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_views: {
         Row: {
           id: string
@@ -941,44 +1073,201 @@ export type Database = {
       }
       lessons: {
         Row: {
+          asset_id: string | null
+          block_id: string | null
           body: string
+          chapter_id: string | null
           course_id: string
           created_at: string
           id: string
           is_demo: boolean
           is_public: boolean
+          kind: string
           position: number
+          prerequisite_lesson_id: string | null
+          release_at: string | null
+          source: string
+          status: string
           title_en: string
           title_th: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
+          asset_id?: string | null
+          block_id?: string | null
           body?: string
+          chapter_id?: string | null
           course_id: string
           created_at?: string
           id?: string
           is_demo?: boolean
           is_public?: boolean
+          kind?: string
           position?: number
+          prerequisite_lesson_id?: string | null
+          release_at?: string | null
+          source?: string
+          status?: string
           title_en?: string
           title_th: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
+          asset_id?: string | null
+          block_id?: string | null
           body?: string
+          chapter_id?: string | null
           course_id?: string
           created_at?: string
           id?: string
           is_demo?: boolean
           is_public?: boolean
+          kind?: string
           position?: number
+          prerequisite_lesson_id?: string | null
+          release_at?: string | null
+          source?: string
+          status?: string
           title_en?: string
           title_th?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: [
           {
+            foreignKeyName: "lessons_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lessons_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "course_chapters"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "lessons_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lessons_prerequisite_lesson_id_fkey"
+            columns: ["prerequisite_lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_sessions: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string
+          duration_minutes: number
+          external_meeting_id: string | null
+          id: string
+          join_url: string | null
+          provider: string
+          recording_status: string
+          starts_at: string
+          title: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by?: string
+          duration_minutes?: number
+          external_meeting_id?: string | null
+          id?: string
+          join_url?: string | null
+          provider: string
+          recording_status?: string
+          starts_at: string
+          title: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string
+          duration_minutes?: number
+          external_meeting_id?: string | null
+          id?: string
+          join_url?: string | null
+          provider?: string
+          recording_status?: string
+          starts_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_sessions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_assets: {
+        Row: {
+          course_id: string
+          created_at: string
+          error: string | null
+          id: string
+          is_demo: boolean
+          kind: string
+          mime: string
+          original_name: string
+          size_bytes: number
+          status: string
+          storage_path: string
+          stream_path: string | null
+          updated_at: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          is_demo?: boolean
+          kind: string
+          mime: string
+          original_name: string
+          size_bytes: number
+          status?: string
+          storage_path: string
+          stream_path?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          is_demo?: boolean
+          kind?: string
+          mime?: string
+          original_name?: string
+          size_bytes?: number
+          status?: string
+          storage_path?: string
+          stream_path?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_course_id_fkey"
             columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
@@ -1397,6 +1686,50 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pdf_annotations: {
+        Row: {
+          body: string
+          color: string
+          created_at: string
+          id: string
+          lesson_id: string
+          page: number
+          user_id: string
+          x: number
+          y: number
+        }
+        Insert: {
+          body: string
+          color?: string
+          created_at?: string
+          id?: string
+          lesson_id: string
+          page: number
+          user_id?: string
+          x: number
+          y: number
+        }
+        Update: {
+          body?: string
+          color?: string
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          page?: number
+          user_id?: string
+          x?: number
+          y?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pdf_annotations_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
             referencedColumns: ["id"]
           },
         ]
@@ -1921,6 +2254,7 @@ export type Database = {
       }
       run_enrollments: {
         Row: {
+          access_expires_at: string | null
           amount_paid: number
           completed_at: string | null
           created_at: string
@@ -1938,6 +2272,7 @@ export type Database = {
           waitlist_seq: number | null
         }
         Insert: {
+          access_expires_at?: string | null
           amount_paid?: number
           completed_at?: string | null
           created_at?: string
@@ -1955,6 +2290,7 @@ export type Database = {
           waitlist_seq?: number | null
         }
         Update: {
+          access_expires_at?: string | null
           amount_paid?: number
           completed_at?: string | null
           created_at?: string
@@ -2003,6 +2339,120 @@ export type Database = {
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scorm_attempts: {
+        Row: {
+          cmi: Json
+          commits: number
+          completion_status: string | null
+          id: string
+          lesson_id: string
+          lesson_status: string | null
+          location: string | null
+          package_id: string
+          score_raw: number | null
+          score_scaled: number | null
+          success_status: string | null
+          suspend_data: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cmi?: Json
+          commits?: number
+          completion_status?: string | null
+          id?: string
+          lesson_id: string
+          lesson_status?: string | null
+          location?: string | null
+          package_id: string
+          score_raw?: number | null
+          score_scaled?: number | null
+          success_status?: string | null
+          suspend_data?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cmi?: Json
+          commits?: number
+          completion_status?: string | null
+          id?: string
+          lesson_id?: string
+          lesson_status?: string | null
+          location?: string | null
+          package_id?: string
+          score_raw?: number | null
+          score_scaled?: number | null
+          success_status?: string | null
+          suspend_data?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scorm_attempts_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scorm_attempts_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "scorm_packages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scorm_packages: {
+        Row: {
+          asset_id: string
+          course_id: string
+          created_at: string
+          file_count: number
+          id: string
+          launch_path: string
+          title: string
+          version: string
+        }
+        Insert: {
+          asset_id: string
+          course_id: string
+          created_at?: string
+          file_count: number
+          id?: string
+          launch_path: string
+          title: string
+          version: string
+        }
+        Update: {
+          asset_id?: string
+          course_id?: string
+          created_at?: string
+          file_count?: number
+          id?: string
+          launch_path?: string
+          title?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scorm_packages_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: true
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scorm_packages_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
             referencedColumns: ["id"]
           },
         ]
@@ -2090,6 +2540,50 @@ export type Database = {
           },
         ]
       }
+      transcode_jobs: {
+        Row: {
+          asset_id: string
+          attempts: number
+          created_at: string
+          external_id: string | null
+          id: string
+          last_error: string | null
+          provider: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          asset_id: string
+          attempts?: number
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          last_error?: string | null
+          provider?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          asset_id?: string
+          attempts?: number
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          last_error?: string | null
+          provider?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transcode_jobs_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: true
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           course_id: string | null
@@ -2132,6 +2626,91 @@ export type Database = {
           },
         ]
       }
+      video_bookmarks: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+          lesson_id: string
+          t_seconds: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label?: string
+          lesson_id: string
+          t_seconds: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+          lesson_id?: string
+          t_seconds?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_bookmarks_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      xapi_statements: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: string
+          last_error: string | null
+          lesson_id: string | null
+          lrs_endpoint: string | null
+          sent_at: string | null
+          statement: Json
+          status: string
+          user_id: string
+          verb: string
+        }
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          lesson_id?: string | null
+          lrs_endpoint?: string | null
+          sent_at?: string | null
+          statement: Json
+          status?: string
+          user_id: string
+          verb: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          lesson_id?: string | null
+          lrs_endpoint?: string | null
+          sent_at?: string | null
+          statement?: Json
+          status?: string
+          user_id?: string
+          verb?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "xapi_statements_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -2148,6 +2727,10 @@ export type Database = {
       admin_set_profile_faculty: {
         Args: { _faculty: string; _target: string }
         Returns: undefined
+      }
+      can_read_media_path: {
+        Args: { _path: string; _uid: string }
+        Returns: boolean
       }
       can_read_request: {
         Args: { _request: string; _uid: string }
@@ -2169,6 +2752,10 @@ export type Database = {
         Args: { _course: string; _uid: string }
         Returns: boolean
       }
+      can_view_lesson: {
+        Args: { _lesson: string; _uid: string }
+        Returns: boolean
+      }
       cancel_order: { Args: { _order: string }; Returns: undefined }
       catalog_courses: {
         Args: never
@@ -2183,11 +2770,37 @@ export type Database = {
           title_th: string
         }[]
       }
+      complete_lesson: {
+        Args: { _lesson: string; _source?: string }
+        Returns: undefined
+      }
       compute_pricing: {
         Args: { _channel: string; _coupon: string; _items: Json; _uid: string }
         Returns: Json
       }
+      course_access_active: {
+        Args: { _course: string; _uid: string }
+        Returns: boolean
+      }
       course_faculty: { Args: { _course: string }; Returns: string }
+      course_outline: {
+        Args: { _course: string }
+        Returns: {
+          block: string
+          chapter: string
+          completed: boolean
+          lesson_id: string
+          lesson_kind: string
+          lesson_status: string
+          lock_reason: string
+          origin: string
+          prereq: string
+          release_time: string
+          sort_order: number
+          t_en: string
+          t_th: string
+        }[]
+      }
       create_order: {
         Args: {
           _buyer: Json
@@ -2265,6 +2878,11 @@ export type Database = {
         Returns: undefined
       }
       ledger_assert_balanced: { Args: { _group: string }; Returns: undefined }
+      lesson_lock_reason: {
+        Args: { _lesson: string; _uid: string }
+        Returns: string
+      }
+      my_course_access: { Args: { _course: string }; Returns: Json }
       my_enrollments: { Args: never; Returns: Json[] }
       notify_users: {
         Args: { _en: string; _request: string; _th: string; _users: string[] }
@@ -2396,6 +3014,8 @@ export type Database = {
         }[]
       }
       run_stats: { Args: { _run: string }; Returns: Json }
+      scorm_commit: { Args: { _cmi: Json; _lesson: string }; Returns: Json }
+      scorm_get_attempt: { Args: { _lesson: string }; Returns: Json }
       seats_taken: { Args: { _run: string }; Returns: number }
       session_ok: { Args: { _uid: string }; Returns: boolean }
       staff_cancel_enrollment: {
@@ -2415,6 +3035,18 @@ export type Database = {
         Args: { _course: string; _user: string }
         Returns: undefined
       }
+      transcode_record: {
+        Args: {
+          _actor: string
+          _error: string
+          _external: string
+          _job: string
+          _provider: string
+          _status: string
+          _stream: string
+        }
+        Returns: undefined
+      }
       transfer_enrollment: {
         Args: {
           _enrollment: string
@@ -2431,6 +3063,10 @@ export type Database = {
       withdraw_enrollment: {
         Args: { _reason?: string; _run: string }
         Returns: Json
+      }
+      xapi_record: {
+        Args: { _lesson: string; _result: Json; _verb: string }
+        Returns: string
       }
     }
     Enums: {
