@@ -30,7 +30,7 @@ export const simulateDemoPayment = createServerFn({ method: "POST" })
       data: { order_no: order.order_no, gateway_ref: ref, amount: data.amountOverride ?? Number(order.total), currency: "THB", channel: order.channel },
     });
     const r = await processGatewayWebhook("demo", raw, signDemo(raw));
-    if (r.status !== 200) throw new Error(String(r.body.error ?? "webhook_failed"));
+    if (r.status !== 200) throw new Error(String(r.body["error"] ?? "webhook_failed"));
     return r.body as { outcome: string };
   });
 
@@ -62,8 +62,8 @@ export const submitOrderRefund = createServerFn({ method: "POST" })
       const raw = JSON.stringify({ id: "demo_evt_" + crypto.randomUUID(), type: "refund.succeeded",
         data: { refund_job_id: job.id, gateway_ref: "demo_rf_" + crypto.randomUUID(), amount: Number(job.amount) } });
       const r = await processGatewayWebhook("demo", raw, signDemo(raw));
-      if (r.status !== 200) throw new Error(String(r.body.error ?? "webhook_failed"));
-      return { status: String(r.body.outcome), demo: true };
+      if (r.status !== 200) throw new Error(String(r.body["error"] ?? "webhook_failed"));
+      return { status: String(r.body["outcome"]), demo: true };
     }
     const msg = "Payment gateway not connected — waiting for gateway sandbox credentials";
     const { error } = await supabaseAdmin.rpc("refund_record_attempt", { _job: job.id, _status: "failed", _ref: "", _error: msg, _actor: context.userId });

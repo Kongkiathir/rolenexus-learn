@@ -68,8 +68,8 @@ describe.skipIf(!run)("commerce (live)", () => {
       if (error) throw error;
       return data.id as string;
     };
-    runA = await mkRun(`1/${tag}`, 1000);
-    runB = await mkRun(`2/${tag}`, 500);
+    runA = await mkRun("1/2701", 1000);
+    runB = await mkRun("2/2701", 500);
     const b = await admin.from("bundle_rules").insert({ name_th: `TEST ${tag}`, min_items: 2, discount_pct: 10, is_demo: true }).select("id").single();
     if (b.error) throw b.error;
     bundleId = b.data.id;
