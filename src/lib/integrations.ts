@@ -16,7 +16,8 @@ export type AdapterKey =
   | "xapi_lrs"
   | "zoom"
   | "gmeet"
-  | "fine_tune";
+  | "fine_tune"
+  | "pdf_signing";
 
 export interface AdapterSpec {
   key: AdapterKey;
@@ -42,6 +43,8 @@ export const ADAPTERS: Record<AdapterKey, AdapterSpec> = {
   gmeet: { key: "gmeet", requiredSecrets: ["GOOGLE_MEET_CLIENT_ID", "GOOGLE_MEET_CLIENT_SECRET"], hasHealthCheck: false },
   // Separate from the RAG assistant. Stays off until the client confirms fine-tuning is required (recorded approval).
   fine_tune: { key: "fine_tune", requiredSecrets: ["FINE_TUNE_PROVIDER_URL", "FINE_TUNE_API_KEY"], requiresApproval: true, hasHealthCheck: false },
+  // Cryptographic PDF signing (PAdES) — not supported yet; certificates carry signature IMAGES only.
+  pdf_signing: { key: "pdf_signing", requiredSecrets: ["SIGNING_CERT_P12", "SIGNING_CERT_PASSWORD"], requiresApproval: true, hasHealthCheck: false },
 };
 
 export interface StatusCheckInput {
