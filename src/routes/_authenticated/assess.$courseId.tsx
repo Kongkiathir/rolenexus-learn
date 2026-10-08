@@ -7,6 +7,7 @@ import { QuizManager } from "@/components/assess/QuizManager";
 import { AssignmentManager } from "@/components/assess/AssignmentManager";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
+import { GbStatusBadge } from "@/components/grades/gb-shared";
 
 export const Route = createFileRoute("/_authenticated/assess/$courseId")({
   head: () => ({
@@ -51,11 +52,41 @@ function AssessPage() {
           <TabsTrigger value="bank">{th ? "คลังข้อสอบ" : "Question bank"}</TabsTrigger>
           <TabsTrigger value="quizzes">{th ? "แบบทดสอบ" : "Quizzes"}</TabsTrigger>
           <TabsTrigger value="assignments">{th ? "งานมอบหมาย" : "Assignments"}</TabsTrigger>
+          <TabsTrigger value="gradebook">{th ? "สมุดคะแนน" : "Gradebook"}</TabsTrigger>
         </TabsList>
         <TabsContent value="bank" className="mt-4"><QuestionBank courseId={courseId} /></TabsContent>
         <TabsContent value="quizzes" className="mt-4"><QuizManager courseId={courseId} /></TabsContent>
         <TabsContent value="assignments" className="mt-4"><AssignmentManager courseId={courseId} /></TabsContent>
+        <TabsContent value="gradebook" className="mt-4"><RunGradebooks courseId={courseId} th={th} /></TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+function RunGradebooks({ courseId, th }: { courseId: string; th: boolean }) {
+  const q = useQuery({
+    queryKey: ["run-gradebooks", courseId],
+    queryFn: async () => {
+      const r = await supabase.from("course_runs").select("id, term, status, is_demo, gradebooks(status)").eq("course_id", courseId).order("starts_on", { ascending: false });
+      if (r.error) throw r.error;
+      return r.data;
+    },
+  });
+  if (q.isLoading) return <LoadingState />;
+  if (q.error) return <ErrorState message={q.error.message} onRetry={() => q.refetch()} />;
+  if (!q.data?.length) return <EmptyState message={th ? "ยังไม่มีรอบการสอน" : "No course runs"} />;
+  return (
+    <ul className="divide-y rounded-xl border bg-card">
+      {q.data.map((r) => {
+        const gb = Array.isArray(r.gradebooks) ? r.gradebooks[0] : r.gradebooks;
+        return (
+          <li key={r.id} className="flex flex-wrap items-center gap-3 p-4">
+            <span className="font-medium">{r.term}</span>
+            <GbStatusBadge status={gb?.status ?? "draft"} th={th} />
+            <Link to="/grades/$runId" params={{ runId: r.id }} className="ml-auto text-sm text-primary hover:underline">{th ? "เปิดสมุดคะแนน →" : "Open gradebook →"}</Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
