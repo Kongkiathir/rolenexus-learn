@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { useI18n } from "@/lib/i18n";
 import { profileSchema } from "@/lib/validation";
+import { NotificationPrefs } from "@/components/comms/NotificationPrefs";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
