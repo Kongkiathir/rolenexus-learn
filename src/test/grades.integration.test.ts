@@ -59,13 +59,14 @@ describe.skipIf(!run)("gradebook (live)", () => {
     const r = await fad.c.from("course_runs").insert({ course_id: course, term: "1/2702", starts_on: "2027-06-01", ends_on: "2027-09-30", status: "open", access: "free", price: 0 } as any).select("id").single();
     if (r.error) throw r.error;
     runId = r.data.id;
+    await admin.from("course_runs").update({ is_demo: true }).eq("id", runId);
     for (const u of [a, b, c]) { const e = await u.c.rpc("enroll_in_run", { _run: runId }); if (e.error) throw e.error; }
   }, 180_000);
 
   afterAll(async () => {
     if (runId) {
       for (const t of ["grade_change_requests", "grade_appeals", "grade_jobs", "grade_results", "grade_components", "gradebooks", "run_enrollments"]) await admin.from(t as any).delete().eq("run_id", runId);
-      // official_grades are immutable by trigger; cascade from the run removes test rows
+      await admin.from("official_grades").delete().eq("run_id", runId); // allowed only because the test run is DEMO
       await admin.from("course_runs").delete().eq("id", runId);
     }
     if (course) { await admin.from("user_roles").delete().eq("course_id", course); await admin.from("courses").delete().eq("id", course); }
@@ -126,8 +127,8 @@ describe.skipIf(!run)("gradebook (live)", () => {
     await save(3);
     const p = (await inst.c.rpc("gb_preview", { _run: runId })).data as any;
     const by = Object.fromEntries(p.rows.map((r: any) => [r.user_id, r.letter]));
-    // mean 65, sd≈18.81 → a z≈1.01 (A), b z≈0.37 (B), c z≈-1.38 (C)
-    expect([by[a.id], by[b.id], by[c.id]]).toEqual(["A", "B", "C"]);
+    // totals 84/72/39 → mean 65, sd = √362 ≈ 19.03 → z: a 0.998 (B+, < 1), b 0.368 (B), c −1.366 (D+)
+    expect([by[a.id], by[b.id], by[c.id]]).toEqual(["B+", "B", "D+"]);
     expect((await inst.c.rpc("gb_save_settings", { _run: runId, _mode: "absolute", _scale: "letter", _cutoffs: { A: 50, "B+": 75, B: 70, "C+": 65, C: 60, "D+": 55, D: 50 }, _curve: { A: 1, "B+": 0.5, B: 0, "C+": -0.5, C: -1, "D+": -1.5, D: -2 }, _su_pass: 50, _curve_min_n: 10, _appeal_days: 14 })).error?.message).toContain("invalid_cutoffs");
     await save(10);
     await inst.c.rpc("gb_save_settings", { _run: runId, _mode: "absolute", _scale: "letter", _cutoffs: { A: 80, "B+": 75, B: 70, "C+": 65, C: 60, "D+": 55, D: 50 }, _curve: { A: 1.5, "B+": 1, B: 0.5, "C+": 0, C: -0.5, "D+": -1, D: -1.5 }, _su_pass: 50, _curve_min_n: 10, _appeal_days: 14 });
