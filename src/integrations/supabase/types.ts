@@ -740,6 +740,246 @@ export type Database = {
         }
         Relationships: []
       }
+      certificate_counters: {
+        Row: {
+          n: number
+          prefix: string
+          year: number
+        }
+        Insert: {
+          n?: number
+          prefix: string
+          year: number
+        }
+        Update: {
+          n?: number
+          prefix?: string
+          year?: number
+        }
+        Relationships: []
+      }
+      certificate_templates: {
+        Row: {
+          accent_color: string
+          active: boolean
+          body_th: string
+          course_id: string | null
+          created_at: string
+          created_by: string | null
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          kind: string
+          logo_path: string | null
+          name: string
+          number_prefix: string
+          primary_color: string
+          program_id: string | null
+          public_name_mode: string
+          signers: Json
+          title_en: string
+          title_th: string
+          updated_at: string
+        }
+        Insert: {
+          accent_color?: string
+          active?: boolean
+          body_th?: string
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          faculty_id: string
+          id?: string
+          is_demo?: boolean
+          kind: string
+          logo_path?: string | null
+          name: string
+          number_prefix?: string
+          primary_color?: string
+          program_id?: string | null
+          public_name_mode?: string
+          signers?: Json
+          title_en?: string
+          title_th?: string
+          updated_at?: string
+        }
+        Update: {
+          accent_color?: string
+          active?: boolean
+          body_th?: string
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          faculty_id?: string
+          id?: string
+          is_demo?: boolean
+          kind?: string
+          logo_path?: string | null
+          name?: string
+          number_prefix?: string
+          primary_color?: string
+          program_id?: string | null
+          public_name_mode?: string
+          signers?: Json
+          title_en?: string
+          title_th?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificate_templates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificate_templates_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificate_templates_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      certificates: {
+        Row: {
+          course_id: string | null
+          faculty_id: string
+          id: string
+          is_demo: boolean
+          issued_at: string
+          issued_by: string
+          kind: string
+          program_id: string | null
+          recipient_name: string
+          ref_id: string
+          replaces: string | null
+          run_id: string | null
+          serial: string
+          snapshot: Json
+          status: string
+          status_changed_at: string | null
+          status_changed_by: string | null
+          status_reason: string | null
+          superseded_by: string | null
+          template_id: string
+          title_en: string
+          title_th: string
+          user_id: string
+          verify_code: string
+        }
+        Insert: {
+          course_id?: string | null
+          faculty_id: string
+          id?: string
+          is_demo?: boolean
+          issued_at?: string
+          issued_by: string
+          kind: string
+          program_id?: string | null
+          recipient_name: string
+          ref_id: string
+          replaces?: string | null
+          run_id?: string | null
+          serial: string
+          snapshot: Json
+          status?: string
+          status_changed_at?: string | null
+          status_changed_by?: string | null
+          status_reason?: string | null
+          superseded_by?: string | null
+          template_id: string
+          title_en: string
+          title_th: string
+          user_id: string
+          verify_code: string
+        }
+        Update: {
+          course_id?: string | null
+          faculty_id?: string
+          id?: string
+          is_demo?: boolean
+          issued_at?: string
+          issued_by?: string
+          kind?: string
+          program_id?: string | null
+          recipient_name?: string
+          ref_id?: string
+          replaces?: string | null
+          run_id?: string | null
+          serial?: string
+          snapshot?: Json
+          status?: string
+          status_changed_at?: string | null
+          status_changed_by?: string | null
+          status_reason?: string | null
+          superseded_by?: string | null
+          template_id?: string
+          title_en?: string
+          title_th?: string
+          user_id?: string
+          verify_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_faculty_id_fkey"
+            columns: ["faculty_id"]
+            isOneToOne: false
+            referencedRelation: "faculties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_replaces_fkey"
+            columns: ["replaces"]
+            isOneToOne: false
+            referencedRelation: "certificates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "course_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: false
+            referencedRelation: "certificates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "certificate_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_members: {
         Row: {
           added_by: string | null
@@ -838,6 +1078,39 @@ export type Database = {
             columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collection_items: {
+        Row: {
+          certificate_id: string
+          collection_id: string
+          position: number
+        }
+        Insert: {
+          certificate_id: string
+          collection_id: string
+          position?: number
+        }
+        Update: {
+          certificate_id?: string
+          collection_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_items_certificate_id_fkey"
+            columns: ["certificate_id"]
+            isOneToOne: false
+            referencedRelation: "certificates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "credential_collections"
             referencedColumns: ["id"]
           },
         ]
@@ -1299,6 +1572,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      credential_collections: {
+        Row: {
+          created_at: string
+          id: string
+          is_public: boolean
+          slug: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          slug?: string
+          title: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          slug?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       enrollment_transfers: {
         Row: {
@@ -4775,6 +5075,41 @@ export type Database = {
           title_th: string
         }[]
       }
+      cert_can_manage: {
+        Args: { _faculty: string; _uid: string }
+        Returns: boolean
+      }
+      cert_course_pass: {
+        Args: { _course: string; _uid: string }
+        Returns: string
+      }
+      cert_create: {
+        Args: {
+          _actor: string
+          _kind: string
+          _ref: string
+          _replaces: string
+          _user: string
+        }
+        Returns: string
+      }
+      cert_pick_template: {
+        Args: {
+          _course: string
+          _faculty: string
+          _kind: string
+          _program: string
+        }
+        Returns: string
+      }
+      cert_program_pass: {
+        Args: { _program: string; _uid: string }
+        Returns: boolean
+      }
+      cert_public_name: {
+        Args: { _mode: string; _name: string }
+        Returns: string
+      }
       chat_create_room: {
         Args: { _course: string; _members: string[]; _name: string }
         Returns: string
@@ -5058,6 +5393,10 @@ export type Database = {
         Returns: boolean
       }
       is_observer_only: { Args: { _uid: string }; Returns: boolean }
+      issue_certificate: {
+        Args: { _kind: string; _ref: string; _user: string }
+        Returns: Json
+      }
       issue_receipt: { Args: { _order: string }; Returns: string }
       item_analysis: { Args: { _quiz: string }; Returns: Json }
       kpi: {
@@ -5123,6 +5462,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      my_certificate_eligibility: { Args: never; Returns: Json }
       my_course_access: { Args: { _course: string }; Returns: Json }
       my_enrollments: { Args: never; Returns: Json[] }
       my_quiz_attempts: { Args: { _quiz: string }; Returns: Json }
@@ -5221,6 +5561,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      public_collection: { Args: { _slug: string }; Returns: Json }
       publish_quiz_version: {
         Args: { _blueprint: Json; _quiz: string }
         Returns: number
@@ -5258,6 +5599,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      reissue_certificate: {
+        Args: { _id: string; _reason: string }
+        Returns: string
+      }
       request_refund: {
         Args: { _item: string; _reason: string }
         Returns: string
@@ -5279,6 +5624,10 @@ export type Database = {
       review_refund: {
         Args: { _approve: boolean; _note: string; _request: string }
         Returns: Json
+      }
+      revoke_certificate: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
       }
       run_course: { Args: { _run: string }; Returns: string }
       run_due_reports: { Args: never; Returns: number }
@@ -5373,6 +5722,7 @@ export type Database = {
         Args: { _id: string; d: Json }
         Returns: undefined
       }
+      verify_certificate: { Args: { _code: string }; Returns: Json }
       withdraw_enrollment: {
         Args: { _reason?: string; _run: string }
         Returns: Json

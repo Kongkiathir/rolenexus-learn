@@ -232,6 +232,13 @@
       "when": 1791431416341,
       "tag": "0032_ai_source_withdraw_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1791432015844,
+      "tag": "0033_certificates_badges",
+      "breakpoints": true
     }
   ]
 }
