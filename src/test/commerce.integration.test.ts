@@ -242,7 +242,7 @@ describe.skipIf(!run)("commerce (live)", () => {
       .reduce((s, x) => s + Number(x.credit) - Number(x.debit), 0);
     expect(Number(rev.toFixed(2))).toBe(0);
     expect((await admin.from("ledger_entries").update({ memo: "x" }).eq("order_id", orderId)).error?.message).toContain("ledger_immutable");
-  });
+  }, 30_000);
 
   it("reconciliation compares gateway statement with recorded payments", async () => {
     const c = mk(ANON!);
