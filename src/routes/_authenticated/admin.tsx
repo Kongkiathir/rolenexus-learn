@@ -19,6 +19,7 @@ import { platformLabel } from "@/lib/presentation-labels";
 import { listIntegrations, setAccountStatus, updateIntegrationStatus } from "@/lib/admin.functions";
 import { guestSettingsSchema, reasonSchema, roleAssignSchema, type AccountAction } from "@/lib/validation";
 import type { IntegrationStatus } from "@/lib/integrations";
+import { AuditLog } from "@/components/AuditLog";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -52,7 +53,7 @@ function AdminPage() {
         <TabsContent value="users"><UsersTab selfId={acc.data.user.id} /></TabsContent>
         <TabsContent value="settings"><SettingsTab /></TabsContent>
         <TabsContent value="integrations"><IntegrationsTab /></TabsContent>
-        <TabsContent value="audit"><AuditTab /></TabsContent>
+        <TabsContent value="audit"><AuditLog /></TabsContent>
       </Tabs>
     </div>
   );
@@ -349,37 +350,3 @@ function IntegrationsTab() {
   );
 }
 
-function AuditTab() {
-  const { locale } = useI18n();
-  const q = useQuery({
-    queryKey: ["audit"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("audit_logs").select("id, actor_id, action, table_name, record_id, reason, created_at").order("id", { ascending: false }).limit(100);
-      if (error) throw error;
-      return data;
-    },
-  });
-  if (q.isLoading) return <LoadingState />;
-  if (q.isError) return <ErrorState onRetry={() => q.refetch()} />;
-  if (!q.data?.length) return <div className="mt-4"><EmptyState message="—" /></div>;
-  return (
-    <div className="mt-4 overflow-x-auto rounded-xl border bg-card">
-      <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-2">#</th><th className="p-2">time</th><th className="p-2">action</th><th className="p-2">table</th><th className="p-2">record</th><th className="p-2">reason</th><th className="p-2">actor</th></tr></thead>
-        <tbody>
-          {q.data.map((r) => (
-            <tr key={r.id} className="border-t">
-              <td className="p-2">{r.id}</td>
-              <td className="whitespace-nowrap p-2">{new Date(r.created_at).toLocaleString(locale === "th" ? "th-TH" : "en-US")}</td>
-              <td className="p-2">{r.action}</td>
-              <td className="p-2">{r.table_name}</td>
-              <td className="max-w-32 truncate p-2 font-mono text-xs">{r.record_id}</td>
-              <td className="p-2">{platformLabel(r.reason ?? "", locale)}</td>
-              <td className="max-w-24 truncate p-2 font-mono text-xs">{r.actor_id ?? "system"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}

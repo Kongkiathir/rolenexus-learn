@@ -15,6 +15,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { AppHeader } from "@/components/AppHeader";
 import { BRAND } from "@/lib/brand";
 import { registerPwa } from "@/lib/pwa-register";
+import { captureTestSignIns } from "@/lib/audit.functions";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -135,7 +136,11 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "MFA_CHALLENGE_VERIFIED")) {
+        // Exit Auth's callback lock before the bearer attacher reads the session.
+        setTimeout(() => { void captureTestSignIns().catch(() => { /* retried when audit is opened */ }); }, 0);
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED" && event !== "MFA_CHALLENGE_VERIFIED") return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();

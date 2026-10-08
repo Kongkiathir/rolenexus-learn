@@ -14,6 +14,7 @@
 - Authorization = Postgres RLS + SECURITY DEFINER helpers (`session_ok`, `can_view_course`, `can_teach_course`, `is_faculty_admin`, `course_faculty`…); UI checks are cosmetic. Why: direct API calls must be blocked; helpers avoid RLS recursion.
 - Roles live in `user_roles` scoped by faculty_id OR course_id (faculty covers its courses). Why: no privilege data on profiles.
 - Account status only via `admin_set_account_status` (reason) + auth ban. Audit rows come from triggers (`auth.uid()`); service-role writes add their own audit row. Why: unforgeable audit.
+- Audit snapshots test actors, redacts secrets/keys and is immutable; sign-ins import real Auth sessions idempotently; uncovered writes use test-only triggers. Why: trustworthy test-account history.
 - Guest tables have no policies; reached only via server fns with hashed httpOnly cookie token. Why: never merge another session's history.
 - Integration status changes only via `checkStatusChange`; VERIFIED needs a real health check. Why: never claim unverified connections.
 - Demo/seed rows carry `is_demo` + DEMO badge and are the only rows exempt from retention/immutability; tests use `@test.invalid` users and clean up. Live tests: `src/test/*.integration.test.ts`.
