@@ -707,6 +707,65 @@ export type Database = {
         }
         Relationships: []
       }
+      backup_jobs: {
+        Row: {
+          agent_id: string
+          checksum: string | null
+          data_point_at: string | null
+          error: string | null
+          expires_at: string | null
+          external_id: string
+          finished_at: string | null
+          id: string
+          location: string | null
+          received_at: string
+          size_bytes: number | null
+          started_at: string
+          status: string
+          target: string
+        }
+        Insert: {
+          agent_id: string
+          checksum?: string | null
+          data_point_at?: string | null
+          error?: string | null
+          expires_at?: string | null
+          external_id: string
+          finished_at?: string | null
+          id?: string
+          location?: string | null
+          received_at?: string
+          size_bytes?: number | null
+          started_at: string
+          status: string
+          target: string
+        }
+        Update: {
+          agent_id?: string
+          checksum?: string | null
+          data_point_at?: string | null
+          error?: string | null
+          expires_at?: string | null
+          external_id?: string
+          finished_at?: string | null
+          id?: string
+          location?: string | null
+          received_at?: string
+          size_bytes?: number | null
+          started_at?: string
+          status?: string
+          target?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "backup_jobs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ops_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bundle_rules: {
         Row: {
           created_at: string
@@ -2929,6 +2988,78 @@ export type Database = {
           },
         ]
       }
+      load_test_runs: {
+        Row: {
+          cpu_peak_pct: number | null
+          created_at: string
+          duration_s: number | null
+          environment: string
+          error_rate: number | null
+          id: string
+          max_vus: number | null
+          mem_peak_pct: number | null
+          p50_ms: number | null
+          p95_ms: number | null
+          p99_ms: number | null
+          raw_summary: Json
+          requests: number | null
+          rps: number | null
+          scenario: string
+          started_at: string | null
+          target_users: number
+          thresholds_passed: boolean | null
+          tier: string | null
+          tool: string
+          uploaded_by: string
+        }
+        Insert: {
+          cpu_peak_pct?: number | null
+          created_at?: string
+          duration_s?: number | null
+          environment: string
+          error_rate?: number | null
+          id?: string
+          max_vus?: number | null
+          mem_peak_pct?: number | null
+          p50_ms?: number | null
+          p95_ms?: number | null
+          p99_ms?: number | null
+          raw_summary: Json
+          requests?: number | null
+          rps?: number | null
+          scenario: string
+          started_at?: string | null
+          target_users: number
+          thresholds_passed?: boolean | null
+          tier?: string | null
+          tool?: string
+          uploaded_by?: string
+        }
+        Update: {
+          cpu_peak_pct?: number | null
+          created_at?: string
+          duration_s?: number | null
+          environment?: string
+          error_rate?: number | null
+          id?: string
+          max_vus?: number | null
+          mem_peak_pct?: number | null
+          p50_ms?: number | null
+          p95_ms?: number | null
+          p99_ms?: number | null
+          raw_summary?: Json
+          requests?: number | null
+          rps?: number | null
+          scenario?: string
+          started_at?: string | null
+          target_users?: number
+          thresholds_passed?: boolean | null
+          tier?: string | null
+          tool?: string
+          uploaded_by?: string
+        }
+        Relationships: []
+      }
       media_assets: {
         Row: {
           course_id: string
@@ -3171,6 +3302,193 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ops_agents: {
+        Row: {
+          agent_version: string | null
+          created_at: string
+          created_by: string | null
+          hostname: string | null
+          id: string
+          last_seen_at: string | null
+          name: string
+          revoked_at: string | null
+          role: string
+          token_hash: string
+          token_hint: string
+        }
+        Insert: {
+          agent_version?: string | null
+          created_at?: string
+          created_by?: string | null
+          hostname?: string | null
+          id?: string
+          last_seen_at?: string | null
+          name: string
+          revoked_at?: string | null
+          role?: string
+          token_hash: string
+          token_hint: string
+        }
+        Update: {
+          agent_version?: string | null
+          created_at?: string
+          created_by?: string | null
+          hostname?: string | null
+          id?: string
+          last_seen_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          role?: string
+          token_hash?: string
+          token_hint?: string
+        }
+        Relationships: []
+      }
+      ops_alerts: {
+        Row: {
+          agent_id: string | null
+          attempts: number
+          created_at: string
+          dedupe_key: string
+          email_status: string
+          id: string
+          kind: string
+          last_error: string | null
+          line_status: string
+          message: string
+          resolved_at: string | null
+          severity: string
+        }
+        Insert: {
+          agent_id?: string | null
+          attempts?: number
+          created_at?: string
+          dedupe_key: string
+          email_status?: string
+          id?: string
+          kind: string
+          last_error?: string | null
+          line_status?: string
+          message: string
+          resolved_at?: string | null
+          severity: string
+        }
+        Update: {
+          agent_id?: string | null
+          attempts?: number
+          created_at?: string
+          dedupe_key?: string
+          email_status?: string
+          id?: string
+          kind?: string
+          last_error?: string | null
+          line_status?: string
+          message?: string
+          resolved_at?: string | null
+          severity?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_alerts_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ops_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ops_metrics: {
+        Row: {
+          agent_id: string
+          collected_at: string
+          cpu_pct: number | null
+          disk_pct: number | null
+          id: number
+          load1: number | null
+          mem_pct: number | null
+          queue_depth: number | null
+          received_at: string
+          services: Json
+        }
+        Insert: {
+          agent_id: string
+          collected_at: string
+          cpu_pct?: number | null
+          disk_pct?: number | null
+          id?: never
+          load1?: number | null
+          mem_pct?: number | null
+          queue_depth?: number | null
+          received_at?: string
+          services?: Json
+        }
+        Update: {
+          agent_id?: string
+          collected_at?: string
+          cpu_pct?: number | null
+          disk_pct?: number | null
+          id?: never
+          load1?: number | null
+          mem_pct?: number | null
+          queue_depth?: number | null
+          received_at?: string
+          services?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_metrics_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ops_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ops_settings: {
+        Row: {
+          backup_retention_days: number
+          cpu_alert_pct: number
+          disk_alert_pct: number
+          id: boolean
+          line_target: string | null
+          log_retention_days: number
+          mem_alert_pct: number
+          queue_alert: number
+          rpo_minutes: number
+          rto_minutes: number
+          stale_minutes: number
+          updated_at: string
+        }
+        Insert: {
+          backup_retention_days?: number
+          cpu_alert_pct?: number
+          disk_alert_pct?: number
+          id?: boolean
+          line_target?: string | null
+          log_retention_days?: number
+          mem_alert_pct?: number
+          queue_alert?: number
+          rpo_minutes?: number
+          rto_minutes?: number
+          stale_minutes?: number
+          updated_at?: string
+        }
+        Update: {
+          backup_retention_days?: number
+          cpu_alert_pct?: number
+          disk_alert_pct?: number
+          id?: boolean
+          line_target?: string | null
+          log_retention_days?: number
+          mem_alert_pct?: number
+          queue_alert?: number
+          rpo_minutes?: number
+          rto_minutes?: number
+          stale_minutes?: number
+          updated_at?: string
+        }
+        Relationships: []
       }
       order_items: {
         Row: {
@@ -4458,6 +4776,65 @@ export type Database = {
         }
         Relationships: []
       }
+      restore_drills: {
+        Row: {
+          backup_job_id: string | null
+          created_at: string
+          environment: string
+          evidence_paths: string[]
+          finished_at: string
+          id: string
+          incident_at: string
+          performed_by: string
+          result: string
+          rpo_minutes: number | null
+          rto_minutes: number | null
+          started_at: string
+          target: string
+          verification: string
+        }
+        Insert: {
+          backup_job_id?: string | null
+          created_at?: string
+          environment: string
+          evidence_paths?: string[]
+          finished_at: string
+          id?: string
+          incident_at: string
+          performed_by?: string
+          result: string
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          started_at: string
+          target: string
+          verification: string
+        }
+        Update: {
+          backup_job_id?: string | null
+          created_at?: string
+          environment?: string
+          evidence_paths?: string[]
+          finished_at?: string
+          id?: string
+          incident_at?: string
+          performed_by?: string
+          result?: string
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          started_at?: string
+          target?: string
+          verification?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "restore_drills_backup_job_id_fkey"
+            columns: ["backup_job_id"]
+            isOneToOne: false
+            referencedRelation: "backup_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       revenue_allocation_rules: {
         Row: {
           course_id: string
@@ -4774,6 +5151,47 @@ export type Database = {
             columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      system_logs: {
+        Row: {
+          agent_id: string | null
+          created_at: string
+          dedupe_key: string | null
+          detail: Json
+          id: number
+          level: string
+          message: string
+          source: string
+        }
+        Insert: {
+          agent_id?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          detail?: Json
+          id?: never
+          level: string
+          message: string
+          source: string
+        }
+        Update: {
+          agent_id?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          detail?: Json
+          id?: never
+          level?: string
+          message?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "system_logs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ops_agents"
             referencedColumns: ["id"]
           },
         ]
@@ -5497,6 +5915,9 @@ export type Database = {
           title: string
         }[]
       }
+      ops_evaluate: { Args: never; Returns: number }
+      ops_ingest: { Args: { _agent: string; _p: Json }; Returns: Json }
+      ops_purge: { Args: never; Returns: number }
       order_owner: { Args: { _order: string }; Returns: string }
       order_payment_confirm: {
         Args: {
@@ -5601,6 +6022,20 @@ export type Database = {
         Returns: Json
       }
       record_learning_events: { Args: { _events: Json }; Returns: Json }
+      record_restore_drill: {
+        Args: {
+          _backup: string
+          _env: string
+          _evidence: string[]
+          _finished: string
+          _incident: string
+          _result: string
+          _started: string
+          _target: string
+          _verification: string
+        }
+        Returns: string
+      }
       refund_quote: { Args: { _item: string }; Returns: Json }
       refund_record_attempt: {
         Args: {

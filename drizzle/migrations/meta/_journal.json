@@ -253,6 +253,34 @@
       "when": 1791432544898,
       "tag": "0035_offline_package_expiry_key",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1791433450567,
+      "tag": "0036_ops_console",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1791433739020,
+      "tag": "0037_ops_logs_test_rows",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1791433763524,
+      "tag": "0038_ops_logs_guard_refine",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1791433987548,
+      "tag": "0039_ops_drill_log_demo_key",
+      "breakpoints": true
     }
   ]
 }

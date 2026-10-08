@@ -25,6 +25,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticated/finance'
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedMyGradesRouteImport } from './routes/_authenticated/my-grades'
+import { Route as AuthenticatedOpsRouteImport } from './routes/_authenticated/ops'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as CSlugRouteImport } from './routes/c.$slug'
@@ -44,6 +45,7 @@ import { Route as AuthenticatedReceiptsReceiptIdRouteImport } from './routes/_au
 import { Route as AuthenticatedRequestsIndexRouteImport } from './routes/_authenticated/requests.index'
 import { Route as AuthenticatedRequestsRequestIdRouteImport } from './routes/_authenticated/requests.$requestId'
 import { Route as AuthenticatedWorkspaceCourseIdRouteImport } from './routes/_authenticated/workspace.$courseId'
+import { Route as ApiPublicOpsIngestRouteImport } from './routes/api/public/ops/ingest'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicPaymentsOrdersGatewayRouteImport } from './routes/api/public/payments/orders/$gateway'
 import { Route as ApiPublicScormTokenSplatRouteImport } from './routes/api/public/scorm/$token/$'
@@ -127,6 +129,11 @@ const AuthenticatedManageRoute = AuthenticatedManageRouteImport.update({
 const AuthenticatedMyGradesRoute = AuthenticatedMyGradesRouteImport.update({
   id: '/my-grades',
   path: '/my-grades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOpsRoute = AuthenticatedOpsRouteImport.update({
+  id: '/ops',
+  path: '/ops',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
@@ -238,6 +245,11 @@ const AuthenticatedWorkspaceCourseIdRoute =
     path: '/workspace/$courseId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicOpsIngestRoute = ApiPublicOpsIngestRouteImport.update({
+  id: '/api/public/ops/ingest',
+  path: '/api/public/ops/ingest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -273,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
+  '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/c/$slug': typeof CSlugRoute
@@ -292,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
   '/requests/': typeof AuthenticatedRequestsIndexRoute
+  '/api/public/ops/ingest': typeof ApiPublicOpsIngestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
   '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
@@ -312,6 +326,7 @@ export interface FileRoutesByTo {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
+  '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/c/$slug': typeof CSlugRoute
@@ -331,6 +346,7 @@ export interface FileRoutesByTo {
   '/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
   '/requests': typeof AuthenticatedRequestsIndexRoute
+  '/api/public/ops/ingest': typeof ApiPublicOpsIngestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
   '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
@@ -353,6 +369,7 @@ export interface FileRoutesById {
   '/_authenticated/finance': typeof AuthenticatedFinanceRoute
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/my-grades': typeof AuthenticatedMyGradesRoute
+  '/_authenticated/ops': typeof AuthenticatedOpsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/c/$slug': typeof CSlugRoute
@@ -372,6 +389,7 @@ export interface FileRoutesById {
   '/_authenticated/workspace/$courseId': typeof AuthenticatedWorkspaceCourseIdRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
   '/_authenticated/requests/': typeof AuthenticatedRequestsIndexRoute
+  '/api/public/ops/ingest': typeof ApiPublicOpsIngestRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
   '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
@@ -394,6 +412,7 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/my-grades'
+    | '/ops'
     | '/profile'
     | '/reports'
     | '/c/$slug'
@@ -413,6 +432,7 @@ export interface FileRouteTypes {
     | '/workspace/$courseId'
     | '/orders/'
     | '/requests/'
+    | '/api/public/ops/ingest'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
     | '/api/public/scorm/$token/$'
@@ -433,6 +453,7 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/my-grades'
+    | '/ops'
     | '/profile'
     | '/reports'
     | '/c/$slug'
@@ -452,6 +473,7 @@ export interface FileRouteTypes {
     | '/workspace/$courseId'
     | '/orders'
     | '/requests'
+    | '/api/public/ops/ingest'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
     | '/api/public/scorm/$token/$'
@@ -473,6 +495,7 @@ export interface FileRouteTypes {
     | '/_authenticated/finance'
     | '/_authenticated/manage'
     | '/_authenticated/my-grades'
+    | '/_authenticated/ops'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
     | '/c/$slug'
@@ -492,6 +515,7 @@ export interface FileRouteTypes {
     | '/_authenticated/workspace/$courseId'
     | '/_authenticated/orders/'
     | '/_authenticated/requests/'
+    | '/api/public/ops/ingest'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
     | '/api/public/scorm/$token/$'
@@ -506,6 +530,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   CSlugRoute: typeof CSlugRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
+  ApiPublicOpsIngestRoute: typeof ApiPublicOpsIngestRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicPaymentsOrdersGatewayRoute: typeof ApiPublicPaymentsOrdersGatewayRoute
   ApiPublicScormTokenSplatRoute: typeof ApiPublicScormTokenSplatRoute
@@ -623,6 +648,13 @@ declare module '@tanstack/react-router' {
       path: '/my-grades'
       fullPath: '/my-grades'
       preLoaderRoute: typeof AuthenticatedMyGradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ops': {
+      id: '/_authenticated/ops'
+      path: '/ops'
+      fullPath: '/ops'
+      preLoaderRoute: typeof AuthenticatedOpsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/profile': {
@@ -758,6 +790,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkspaceCourseIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/ops/ingest': {
+      id: '/api/public/ops/ingest'
+      path: '/api/public/ops/ingest'
+      fullPath: '/api/public/ops/ingest'
+      preLoaderRoute: typeof ApiPublicOpsIngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -793,6 +832,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFinanceRoute: typeof AuthenticatedFinanceRoute
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedMyGradesRoute: typeof AuthenticatedMyGradesRoute
+  AuthenticatedOpsRoute: typeof AuthenticatedOpsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedAssessCourseIdRoute: typeof AuthenticatedAssessCourseIdRoute
@@ -823,6 +863,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFinanceRoute: AuthenticatedFinanceRoute,
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedMyGradesRoute: AuthenticatedMyGradesRoute,
+  AuthenticatedOpsRoute: AuthenticatedOpsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedAssessCourseIdRoute: AuthenticatedAssessCourseIdRoute,
@@ -855,6 +896,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   CSlugRoute: CSlugRoute,
   VerifyCodeRoute: VerifyCodeRoute,
+  ApiPublicOpsIngestRoute: ApiPublicOpsIngestRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicPaymentsOrdersGatewayRoute: ApiPublicPaymentsOrdersGatewayRoute,
   ApiPublicScormTokenSplatRoute: ApiPublicScormTokenSplatRoute,
