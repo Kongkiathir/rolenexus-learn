@@ -169,6 +169,13 @@
       "when": 1791428863096,
       "tag": "0023_official_grades_demo_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1791428932074,
+      "tag": "0024_gradebook_compute_safe_delete",
+      "breakpoints": true
     }
   ]
 }
