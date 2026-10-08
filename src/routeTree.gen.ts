@@ -30,6 +30,7 @@ import { Route as AuthenticatedRequestsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedRequestsRequestIdRouteImport } from './routes/_authenticated/requests.$requestId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicPaymentsOrdersGatewayRouteImport } from './routes/api/public/payments/orders/$gateway'
+import { Route as ApiPublicScormTokenSplatRouteImport } from './routes/api/public/scorm/$token/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -144,6 +145,12 @@ const ApiPublicPaymentsOrdersGatewayRoute =
     path: '/api/public/payments/orders/$gateway',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicScormTokenSplatRoute =
+  ApiPublicScormTokenSplatRouteImport.update({
+    id: '/api/public/scorm/$token/$',
+    path: '/api/public/scorm/$token/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -188,6 +196,7 @@ export interface FileRoutesByTo {
   '/requests': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -212,6 +221,7 @@ export interface FileRoutesById {
   '/_authenticated/requests/': typeof AuthenticatedRequestsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/payments/orders/$gateway': typeof ApiPublicPaymentsOrdersGatewayRoute
+  '/api/public/scorm/$token/$': typeof ApiPublicScormTokenSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/requests/'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/requests'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   id:
     | '__root__'
     | '/'
@@ -281,6 +293,7 @@ export interface FileRouteTypes {
     | '/_authenticated/requests/'
     | '/api/public/payments/webhook'
     | '/api/public/payments/orders/$gateway'
+    | '/api/public/scorm/$token/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -291,6 +304,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicPaymentsOrdersGatewayRoute: typeof ApiPublicPaymentsOrdersGatewayRoute
+  ApiPublicScormTokenSplatRoute: typeof ApiPublicScormTokenSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -442,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsOrdersGatewayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/scorm/$token/$': {
+      id: '/api/public/scorm/$token/$'
+      path: '/api/public/scorm/$token/$'
+      fullPath: '/api/public/scorm/$token/$'
+      preLoaderRoute: typeof ApiPublicScormTokenSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -490,6 +511,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicPaymentsOrdersGatewayRoute: ApiPublicPaymentsOrdersGatewayRoute,
+  ApiPublicScormTokenSplatRoute: ApiPublicScormTokenSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
