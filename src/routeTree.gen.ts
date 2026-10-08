@@ -25,6 +25,7 @@ import { Route as AuthenticatedAssessCourseIdRouteImport } from './routes/_authe
 import { Route as AuthenticatedAssignmentAssignmentIdRouteImport } from './routes/_authenticated/assignment.$assignmentId'
 import { Route as AuthenticatedAttemptAttemptIdRouteImport } from './routes/_authenticated/attempt.$attemptId'
 import { Route as AuthenticatedCoursesCourseIdRouteImport } from './routes/_authenticated/courses.$courseId'
+import { Route as AuthenticatedGradesRunIdRouteImport } from './routes/_authenticated/grades.$runId'
 import { Route as AuthenticatedLearnLessonIdRouteImport } from './routes/_authenticated/learn.$lessonId'
 import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders.index'
 import { Route as AuthenticatedOrdersOrderIdRouteImport } from './routes/_authenticated/orders.$orderId'
@@ -121,6 +122,12 @@ const AuthenticatedCoursesCourseIdRoute =
     path: '/courses/$courseId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGradesRunIdRoute =
+  AuthenticatedGradesRunIdRouteImport.update({
+    id: '/grades/$runId',
+    path: '/grades/$runId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedLearnLessonIdRoute =
   AuthenticatedLearnLessonIdRouteImport.update({
     id: '/learn/$lessonId',
@@ -209,6 +216,7 @@ export interface FileRoutesByFullPath {
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/grades/$runId': typeof AuthenticatedGradesRunIdRoute
   '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
@@ -238,6 +246,7 @@ export interface FileRoutesByTo {
   '/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/grades/$runId': typeof AuthenticatedGradesRunIdRoute
   '/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
@@ -269,6 +278,7 @@ export interface FileRoutesById {
   '/_authenticated/assignment/$assignmentId': typeof AuthenticatedAssignmentAssignmentIdRoute
   '/_authenticated/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
   '/_authenticated/courses/$courseId': typeof AuthenticatedCoursesCourseIdRoute
+  '/_authenticated/grades/$runId': typeof AuthenticatedGradesRunIdRoute
   '/_authenticated/learn/$lessonId': typeof AuthenticatedLearnLessonIdRoute
   '/_authenticated/orders/$orderId': typeof AuthenticatedOrdersOrderIdRoute
   '/_authenticated/programs/$programId': typeof AuthenticatedProgramsProgramIdRoute
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
     | '/courses/$courseId'
+    | '/grades/$runId'
     | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
@@ -329,6 +340,7 @@ export interface FileRouteTypes {
     | '/assignment/$assignmentId'
     | '/attempt/$attemptId'
     | '/courses/$courseId'
+    | '/grades/$runId'
     | '/learn/$lessonId'
     | '/orders/$orderId'
     | '/programs/$programId'
@@ -359,6 +371,7 @@ export interface FileRouteTypes {
     | '/_authenticated/assignment/$assignmentId'
     | '/_authenticated/attempt/$attemptId'
     | '/_authenticated/courses/$courseId'
+    | '/_authenticated/grades/$runId'
     | '/_authenticated/learn/$lessonId'
     | '/_authenticated/orders/$orderId'
     | '/_authenticated/programs/$programId'
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCoursesCourseIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grades/$runId': {
+      id: '/_authenticated/grades/$runId'
+      path: '/grades/$runId'
+      fullPath: '/grades/$runId'
+      preLoaderRoute: typeof AuthenticatedGradesRunIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/learn/$lessonId': {
       id: '/_authenticated/learn/$lessonId'
       path: '/learn/$lessonId'
@@ -597,6 +617,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssignmentAssignmentIdRoute: typeof AuthenticatedAssignmentAssignmentIdRoute
   AuthenticatedAttemptAttemptIdRoute: typeof AuthenticatedAttemptAttemptIdRoute
   AuthenticatedCoursesCourseIdRoute: typeof AuthenticatedCoursesCourseIdRoute
+  AuthenticatedGradesRunIdRoute: typeof AuthenticatedGradesRunIdRoute
   AuthenticatedLearnLessonIdRoute: typeof AuthenticatedLearnLessonIdRoute
   AuthenticatedOrdersOrderIdRoute: typeof AuthenticatedOrdersOrderIdRoute
   AuthenticatedProgramsProgramIdRoute: typeof AuthenticatedProgramsProgramIdRoute
@@ -621,6 +642,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAssignmentAssignmentIdRoute,
   AuthenticatedAttemptAttemptIdRoute: AuthenticatedAttemptAttemptIdRoute,
   AuthenticatedCoursesCourseIdRoute: AuthenticatedCoursesCourseIdRoute,
+  AuthenticatedGradesRunIdRoute: AuthenticatedGradesRunIdRoute,
   AuthenticatedLearnLessonIdRoute: AuthenticatedLearnLessonIdRoute,
   AuthenticatedOrdersOrderIdRoute: AuthenticatedOrdersOrderIdRoute,
   AuthenticatedProgramsProgramIdRoute: AuthenticatedProgramsProgramIdRoute,
