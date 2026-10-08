@@ -2,9 +2,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const url = process.env.SUPABASE_URL;
-const anon = process.env.SUPABASE_PUBLISHABLE_KEY;
-const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const url = process.env["SUPABASE_URL"];
+const anon = process.env["SUPABASE_PUBLISHABLE_KEY"];
+const service = process.env["SUPABASE_SERVICE_ROLE_KEY"];
 const run = !!(url && anon && service);
 function client(key: string) {
   return createClient(url!, key, {
