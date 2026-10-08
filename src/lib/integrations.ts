@@ -11,7 +11,11 @@ export type AdapterKey =
   | "line"
   | "ai"
   | "thaid"
-  | "captcha";
+  | "captcha"
+  | "transcoder"
+  | "xapi_lrs"
+  | "zoom"
+  | "gmeet";
 
 export interface AdapterSpec {
   key: AdapterKey;
@@ -31,6 +35,10 @@ export const ADAPTERS: Record<AdapterKey, AdapterSpec> = {
   ai: { key: "ai", requiredSecrets: ["LOVABLE_API_KEY"], hasHealthCheck: false },
   thaid: { key: "thaid", requiredSecrets: ["THAID_CLIENT_ID", "THAID_CLIENT_SECRET", "THAID_REDIRECT_URI"], requiresApproval: true, hasHealthCheck: false },
   captcha: { key: "captcha", requiredSecrets: ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY"], hasHealthCheck: false },
+  transcoder: { key: "transcoder", requiredSecrets: ["TRANSCODER_API_URL", "TRANSCODER_API_KEY"], hasHealthCheck: false },
+  xapi_lrs: { key: "xapi_lrs", requiredSecrets: ["XAPI_LRS_ENDPOINT", "XAPI_LRS_KEY", "XAPI_LRS_SECRET"], hasHealthCheck: false },
+  zoom: { key: "zoom", requiredSecrets: ["ZOOM_ACCOUNT_ID", "ZOOM_CLIENT_ID", "ZOOM_CLIENT_SECRET"], hasHealthCheck: false },
+  gmeet: { key: "gmeet", requiredSecrets: ["GOOGLE_MEET_CLIENT_ID", "GOOGLE_MEET_CLIENT_SECRET"], hasHealthCheck: false },
 };
 
 export interface StatusCheckInput {
