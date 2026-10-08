@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## Committee test admin account
+- [ ] Create a dedicated DEMO root admin account with a generated password using the existing authorization model; record provisioning audit.
+- [ ] Verify real password sign-in, admin access, sign-out and invalid-password rejection; provide private credentials.
+
 ## Remove external learning-platform name from presentation
 - [x] Replace Thai/English visible references, metadata, help text and dynamic service labels without changing integrations or permissions.
 - [x] Check public screens and help tabs, inspect authenticated presentation paths, and run relevant regression tests.
