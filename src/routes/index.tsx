@@ -38,7 +38,7 @@ function Index() {
   return (
     <div>
       <section className="relative isolate overflow-hidden border-b bg-background text-foreground">
-        <img src={homepageImage.url} alt="" aria-hidden="true" width={1920} height={1288} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-20" />
+        <img src={homepageImage.url} alt="" aria-hidden="true" width={1920} height={1288} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-32" />
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
           <div className="mb-6 flex items-center gap-4">
             <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={56} height={100} className="h-24 w-auto object-contain" />
