@@ -47,6 +47,7 @@ export function AppHeader() {
       <Link to="/certificates" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
       <Link to="/profile" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("profile")}</Link>
       <Link to="/help" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+      <Link to="/og-check" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ตรวจ OG" : "OG check"}</Link>
       {account.isAdmin && (
         <>
           <Link to="/admin" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("admin")}</Link>
