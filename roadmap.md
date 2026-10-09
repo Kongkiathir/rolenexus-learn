@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## Published OG inspector
+- [ ] Add a signed-in inspection page for published project URLs with metadata, image preview and actionable errors.
+- [ ] Verify real published fetch, invalid URLs, metadata validation and navigation; distinguish checks from platform previews.
+
 ## Uploaded homepage and share image
 - [x] Use the supplied image for the homepage background and a 1200×630 social rendition; preserve existing text and official navigation emblem.
 - [x] Check image delivery, matching OG/Twitter metadata, and homepage readability (20% background opacity, image HTTP 200, routing test passed, zero browser errors, build OK); changes reach live site on next publish.
