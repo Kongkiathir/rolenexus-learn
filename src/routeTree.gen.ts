@@ -26,6 +26,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticated/finance'
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedMyGradesRouteImport } from './routes/_authenticated/my-grades'
+import { Route as AuthenticatedOgCheckRouteImport } from './routes/_authenticated/og-check'
 import { Route as AuthenticatedOpsRouteImport } from './routes/_authenticated/ops'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
@@ -136,6 +137,11 @@ const AuthenticatedManageRoute = AuthenticatedManageRouteImport.update({
 const AuthenticatedMyGradesRoute = AuthenticatedMyGradesRouteImport.update({
   id: '/my-grades',
   path: '/my-grades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOgCheckRoute = AuthenticatedOgCheckRouteImport.update({
+  id: '/og-check',
+  path: '/og-check',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedOpsRoute = AuthenticatedOpsRouteImport.update({
@@ -298,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
+  '/og-check': typeof AuthenticatedOgCheckRoute
   '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -341,6 +348,7 @@ export interface FileRoutesByTo {
   '/finance': typeof AuthenticatedFinanceRoute
   '/manage': typeof AuthenticatedManageRoute
   '/my-grades': typeof AuthenticatedMyGradesRoute
+  '/og-check': typeof AuthenticatedOgCheckRoute
   '/ops': typeof AuthenticatedOpsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -386,6 +394,7 @@ export interface FileRoutesById {
   '/_authenticated/finance': typeof AuthenticatedFinanceRoute
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/my-grades': typeof AuthenticatedMyGradesRoute
+  '/_authenticated/og-check': typeof AuthenticatedOgCheckRoute
   '/_authenticated/ops': typeof AuthenticatedOpsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
@@ -431,6 +440,7 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/my-grades'
+    | '/og-check'
     | '/ops'
     | '/profile'
     | '/reports'
@@ -474,6 +484,7 @@ export interface FileRouteTypes {
     | '/finance'
     | '/manage'
     | '/my-grades'
+    | '/og-check'
     | '/ops'
     | '/profile'
     | '/reports'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/_authenticated/finance'
     | '/_authenticated/manage'
     | '/_authenticated/my-grades'
+    | '/_authenticated/og-check'
     | '/_authenticated/ops'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
@@ -680,6 +692,13 @@ declare module '@tanstack/react-router' {
       path: '/my-grades'
       fullPath: '/my-grades'
       preLoaderRoute: typeof AuthenticatedMyGradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/og-check': {
+      id: '/_authenticated/og-check'
+      path: '/og-check'
+      fullPath: '/og-check'
+      preLoaderRoute: typeof AuthenticatedOgCheckRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/ops': {
@@ -871,6 +890,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFinanceRoute: typeof AuthenticatedFinanceRoute
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedMyGradesRoute: typeof AuthenticatedMyGradesRoute
+  AuthenticatedOgCheckRoute: typeof AuthenticatedOgCheckRoute
   AuthenticatedOpsRoute: typeof AuthenticatedOpsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
@@ -903,6 +923,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFinanceRoute: AuthenticatedFinanceRoute,
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedMyGradesRoute: AuthenticatedMyGradesRoute,
+  AuthenticatedOgCheckRoute: AuthenticatedOgCheckRoute,
   AuthenticatedOpsRoute: AuthenticatedOpsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
