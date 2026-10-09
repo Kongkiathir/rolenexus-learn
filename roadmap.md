@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## Uploaded homepage and share image
+- [ ] Use the supplied image for the homepage background and a 1200×630 social rendition; preserve existing text and official navigation emblem.
+- [ ] Check image delivery, matching OG/Twitter metadata, and homepage readability; note publishing requirement.
+
 ## Social share image and browser icon
 - [x] Compose a 1200×630 university-branded OG image with unchanged official emblem and Sarabun; wire homepage social metadata and refresh browser icons (78 KB JPEG, 64px PNG plus multi-size ICO).
 - [x] Inspect image clarity, verify delivered metadata/assets in the browser and note publishing requirement (homepage OG/Twitter match, assets HTTP 200, no root image override, zero browser errors; live site requires next publish).
