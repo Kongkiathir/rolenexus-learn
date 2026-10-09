@@ -37,7 +37,7 @@ function OgCheckPage() {
   const failure = ['invalid_url', 'project_url_only', 'fragment_url'].includes(check.error?.message || '')
     ? pick('ใช้ URL แบบเต็ม HTTPS ของ rus-edx.site, www.rus-edx.site หรือ rolenexus-learn.lovable.app โดยไม่มี # หรือข้อมูลเข้าสู่ระบบ', 'Use a full HTTPS URL on rus-edx.site, www.rus-edx.site or rolenexus-learn.lovable.app without fragments or credentials.')
     : pick('ตรวจเว็บไซต์ไม่สำเร็จ กรุณาตรวจว่าเผยแพร่แล้ว เปิดอ่านได้โดยไม่เข้าสู่ระบบ และลองอีกครั้ง', 'Could not inspect the website. Confirm it is published and publicly accessible, then try again.');
-  return <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
+  return <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
     <header className="space-y-2"><p className="text-sm font-semibold text-muted-foreground">RUS-EdX</p><h1 className="text-3xl font-bold text-brand-ink">{pick('ตรวจสอบ OG หลัง Publish', 'Published OG inspector')}</h1></header>
     <form className="space-y-3 border-y py-6" onSubmit={e => { e.preventDefault(); check.reset(); setImageFailed(false); check.mutate(url.trim()); }}>
       <Label htmlFor="og-url">{pick('URL เว็บไซต์ที่เผยแพร่แล้ว', 'Published page URL')}</Label>
@@ -65,5 +65,5 @@ function OgCheckPage() {
         </section>
       </div>
     </>}
-  </main>;
+  </div>;
 }
