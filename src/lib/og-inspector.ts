@@ -21,10 +21,10 @@ export function parseOg(html: string): OgMetadata {
       if (!inHead) return;
       if (name === 'title') inTitle = true;
       if (name === 'meta') {
-        const key = (attrs.property || attrs.name || '').toLowerCase();
-        if (key) add(key, attrs.content || '');
+        const key = (attrs['property'] || attrs['name'] || '').toLowerCase();
+        if (key) add(key, attrs['content'] || '');
       }
-      if (name === 'link' && (attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical')) add('canonical', attrs.href || '');
+      if (name === 'link' && (attrs['rel'] || '').toLowerCase().split(/\s+/).includes('canonical')) add('canonical', attrs['href'] || '');
     },
     ontext(text) { if (inHead && inTitle) title += text; },
     onclosetag(name) { if (name === 'title' && inHead) { add('title', title); title = ''; inTitle = false; } if (name === 'head') inHead = false; },
@@ -37,7 +37,7 @@ export function validateOg(meta: OgMetadata, finalUrl: string, image: ImageCheck
   const add = (level: OgIssue['level'], th: string, en: string) => issues.push({ level, th, en });
   if (status !== 200) add('error', `หน้าเว็บตอบกลับ HTTP ${status}`, `Page returned HTTP ${status}.`);
   for (const [label, value] of [['title', meta.title], ['description', meta.description], ['og:title', meta.ogTitle], ['og:description', meta.ogDescription], ['og:url', meta.ogUrl], ['og:image', meta.image], ['og:type', meta.ogType]]) {
-    if (!value.trim()) add('error', `ไม่พบ ${label}`, `Missing ${label}.`);
+    if (!value?.trim()) add('error', `ไม่พบ ${label}`, `Missing ${label}.`);
   }
   const absolute = (value: string) => { try { return new URL(value).protocol === 'https:'; } catch { return false; } };
   for (const [label, value] of [['og:url', meta.ogUrl], ['canonical', meta.canonical]]) {
