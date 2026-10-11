@@ -1,5 +1,8 @@
 # RUS-EdX Roadmap
 
+## Responsive course covers
+- [ ] Stabilize 16:9 covers and verify mobile/tablet listings, details and image forms.
+
 ## Cover permission regression
 - [x] Test upload handler rejection and live storage/course permission matrix with isolated fixtures: 33/33 tests passed; temporary users, courses and files removed.
 
