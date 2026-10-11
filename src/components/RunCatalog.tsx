@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { FacultyMark } from "@/components/catalog-ui";
+import { CourseThumbnail } from './CourseThumbnail';
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
 import { ENROLLMENT_STATUS_LABEL, REASON_LABEL, isActive, minutesLeft, type MyEnrollment } from "@/lib/enrollment-rules";
@@ -142,6 +143,7 @@ export function RunCatalog() {
             const embed = videoEmbedUrl(r.preview_video_url);
             return (
               <article key={r.id} className="flex flex-col rounded-xl border bg-card p-5 shadow-card">
+                <CourseThumbnail url={c?.thumbnail_url} title={c ? pick(c.title_th, c.title_en) : (th ? 'ภาพรายวิชา' : 'Course image')} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
                 <div className="flex items-center gap-2">
                   {fac && <FacultyMark color={fac.color} logo={fac.logo_url} name={fac.name_th} />}
                   <span className="font-mono text-xs text-muted-foreground">{c?.code} · {r.term}</span>

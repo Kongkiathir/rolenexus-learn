@@ -17,6 +17,7 @@ import { CourseOutline } from "@/components/CourseOutline";
 import { CourseAssessments } from "@/components/CourseAssessments";
 import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
 import { CourseAiManage } from "@/components/ai/CourseAiManage";
+import { CourseThumbnail } from '@/components/CourseThumbnail';
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -43,7 +44,7 @@ function CoursePage() {
       const { data: u } = await supabase.auth.getUser();
       const uid = u.user!.id;
       const [course, teach, submit] = await Promise.all([
-        supabase.from("courses").select("id, code, title_th, title_en, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
+        supabase.from("courses").select("id, code, title_th, title_en, thumbnail_url, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
                 supabase.rpc("can_teach_course", { _uid: uid, _course: courseId }),
         supabase.rpc("can_submit_course", { _uid: uid, _course: courseId }),
       ]);
@@ -83,6 +84,7 @@ function CoursePage() {
 
   return (
     <div className="mx-auto min-w-0 max-w-5xl px-4 py-10 [overflow-wrap:anywhere]">
+      <CourseThumbnail url={course.thumbnail_url} title={pick(course.title_th, course.title_en)} className="mb-6 rounded-xl" />
       <div className="flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm text-muted-foreground">{course.code}</span>
         {course.is_demo && <DemoBadge />}

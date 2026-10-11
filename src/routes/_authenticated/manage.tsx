@@ -13,6 +13,8 @@ import { AccessBadge, FacultyMark, KindLabel, RequirementLabel } from "@/compone
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { RunAdminPanel } from "@/components/RunAdminPanel";
+import { CourseThumbnail } from '@/components/CourseThumbnail';
+import { CourseThumbnailInput } from '@/components/CourseThumbnailInput';
 import { friendlyError, useI18n } from "@/lib/i18n";
 import { courseDefSchema, courseRunSchema, facultySchema, learningPathSchema, programSchema } from "@/lib/validation";
 import type { ZodError } from "zod";
@@ -205,8 +207,10 @@ function FacultiesTab({ data, manageable, isAdmin }: { data: Data; manageable: s
 // ---------------- Courses & runs ----------------
 function CoursesTab({ data, faculties }: { data: Data; faculties: Data["faculties"] }) {
   const { locale, pick } = useI18n();
-  const emptyC = { faculty_id: faculties[0]?.id ?? "", code: "", title_th: "", title_en: "", description: "", credits: "3" };
+  const emptyC = { faculty_id: faculties[0]?.id ?? "", code: "", title_th: "", title_en: "", description: "", credits: "3", thumbnail_url: null as string | null };
   const [c, setC] = useState(emptyC);
+  const [editCourseId, setEditCourseId] = useState<string | null>(null);
+  const [coverBusy, setCoverBusy] = useState(false);
   const emptyR = { course_id: "", term: "", starts_on: "", ends_on: "", status: "draft", access: "free", price: "0", restricted_faculty_id: "", capacity: "" };
   const [r, setR] = useState(emptyR);
   const facIds = new Set(faculties.map((f) => f.id));
@@ -215,9 +219,12 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
   const saveCourse = useSave(async () => {
     const p = courseDefSchema.safeParse({ ...c, credits: Number(c.credits) });
     if (!p.success) throw new Error(zodMsg(p.error, locale));
-    const { error } = await supabase.from("courses").insert(p.data);
+    if (coverBusy) throw new Error(locale === 'th' ? 'กรุณารออัปโหลดภาพ' : 'Wait for the image upload');
+    const { error } = editCourseId
+      ? await supabase.from('courses').update(p.data).eq('id', editCourseId)
+      : await supabase.from("courses").insert(p.data);
     if (error) throw error;
-  }, () => setC(emptyC));
+  }, () => { setC(emptyC); setEditCourseId(null); });
   const saveRun = useSave(async () => {
     const p = courseRunSchema.safeParse({
       ...r, price: Number(r.price), capacity: r.capacity ? Number(r.capacity) : null,
@@ -240,7 +247,9 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
         {!myCourses.length && <EmptyState message={locale === "th" ? "ยังไม่มีรายวิชา" : "No courses"} />}
         {myCourses.map((x) => (
           <div key={x.id} className="rounded-xl border bg-card p-4">
+            <CourseThumbnail url={x.thumbnail_url} title={pick(x.title_th, x.title_en)} className="mb-3 rounded-lg" />
             <p className="font-medium">{x.code} · {pick(x.title_th, x.title_en)} {x.is_demo && <DemoBadge className="ml-1" />}</p>
+            <Button size="sm" variant="outline" className="mt-2" disabled={coverBusy || saveCourse.isPending} onClick={() => { setEditCourseId(x.id); setC({ faculty_id: x.faculty_id, code: x.code, title_th: x.title_th, title_en: x.title_en, description: x.description ?? '', credits: String(x.credits), thumbnail_url: x.thumbnail_url }); }}>{locale === 'th' ? 'แก้ไขรายวิชา / ภาพหน้าปก' : 'Edit course / thumbnail'}</Button>
             <p className="text-xs text-muted-foreground">{x.credits} {locale === "th" ? "หน่วยกิต" : "credits"} · Course Definition</p>
             <ul className="mt-2 space-y-1">
               {data.runs.filter((run) => run.course_id === x.id).map((run) => (
@@ -256,7 +265,7 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
         ))}
       </div>
       <div className="space-y-6">
-        <Card title={locale === "th" ? "เพิ่มรายวิชา (Course Definition)" : "New course definition"}>
+        <Card title={editCourseId ? (locale === 'th' ? 'แก้ไขรายวิชา' : 'Edit course') : locale === "th" ? "เพิ่มรายวิชา (Course Definition)" : "New course definition"}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveCourse.mutate(); }}>
             <Field label={locale === "th" ? "คณะ" : "Faculty"}>
               <select className={sel} value={c.faculty_id} onChange={(e) => setC({ ...c, faculty_id: e.target.value })}>
@@ -268,7 +277,9 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
             <Field label="Title (English)"><Input value={c.title_en} onChange={(e) => setC({ ...c, title_en: e.target.value })} /></Field>
             <Field label={locale === "th" ? "หน่วยกิต" : "Credits"}><Input type="number" step="0.5" value={c.credits} onChange={(e) => setC({ ...c, credits: e.target.value })} /></Field>
             <Field label={locale === "th" ? "คำอธิบาย" : "Description"}><Textarea value={c.description} onChange={(e) => setC({ ...c, description: e.target.value })} /></Field>
-            <Button type="submit" disabled={saveCourse.isPending}>{locale === "th" ? "บันทึก" : "Save"}</Button>
+            <CourseThumbnailInput value={c.thumbnail_url} onChange={url => setC(v => ({ ...v, thumbnail_url: url }))} onBusy={setCoverBusy} disabled={saveCourse.isPending} />
+            <Button type="submit" disabled={saveCourse.isPending || coverBusy}>{locale === "th" ? "บันทึก" : "Save"}</Button>
+            {editCourseId && <Button type="button" variant="outline" className="ml-2" disabled={coverBusy || saveCourse.isPending} onClick={() => { setC(emptyC); setEditCourseId(null); }}>{locale === 'th' ? 'ยกเลิก' : 'Cancel'}</Button>}
           </form>
         </Card>
         <Card title={locale === "th" ? "เปิดรอบการสอน (Course Run)" : "New course run"}>
