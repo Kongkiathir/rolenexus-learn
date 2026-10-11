@@ -90,7 +90,8 @@ describe.skipIf(!run)("catalog module (live)", () => {
     const visible = await c.learner.rpc('catalog_course_thumbnails');
     expect(visible.error).toBeNull();
     expect(visible.data?.some((v: { id: string; thumbnail_url: string }) => v.id === ENG101 && !!v.thumbnail_url)).toBe(true);
-    expect(visible.data?.some((v: { id: string }) => v.id === ENG202)).toBe(false);
+    const catalog = await c.learner.rpc('catalog_courses');
+    expect(visible.data?.map((v: { id: string }) => v.id).sort()).toEqual(catalog.data?.map((v: { id: string }) => v.id).sort());
     const anonymous = await mk(ANON!).rpc('catalog_course_thumbnails');
     expect(anonymous.error).not.toBeNull();
   });
