@@ -10,9 +10,9 @@ import { clearUserData } from "@/lib/offline/store";
 import { Button } from "@/components/ui/button";
 
 const pill =
-  "inline-flex shrink-0 items-center rounded-full border border-transparent px-3.5 py-2 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink";
+  "inline-flex min-h-11 shrink-0 items-center rounded-full border border-transparent px-3.5 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink 2xl:min-h-9 2xl:px-2.5";
 const pillActive =
-  "inline-flex shrink-0 items-center rounded-full border border-transparent bg-soft-gold px-3.5 py-2 font-semibold text-brand-ink";
+  "inline-flex min-h-11 shrink-0 items-center rounded-full border border-transparent bg-soft-gold px-3.5 font-semibold text-brand-ink 2xl:min-h-9 2xl:px-2.5";
 const activeProps = { className: pillActive };
 
 export function AppHeader() {
@@ -60,7 +60,7 @@ export function AppHeader() {
       )}
       <button
         onClick={signOut}
-        className="inline-flex shrink-0 items-center rounded-full border border-transparent px-3.5 py-2 text-destructive hover:bg-accent sm:hidden"
+        className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-transparent px-3.5 text-destructive hover:bg-accent sm:hidden 2xl:min-h-9 2xl:px-2.5"
       >
         {t("sign_out")}
       </button>
