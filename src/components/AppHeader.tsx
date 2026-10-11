@@ -30,36 +30,36 @@ export function AppHeader() {
 
   const links = account ? (
     <>
-      <Link to="/dashboard" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("dashboard")}</Link>
-      <Link to="/catalog" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "แคตตาล็อก" : "Catalog"}</Link>
+      <Link to="/dashboard" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{t("dashboard")}</Link>
+      <Link to="/catalog" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "แคตตาล็อก" : "Catalog"}</Link>
       {account.canManage && (
-        <Link to="/manage" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
+        <Link to="/manage" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "จัดการหลักสูตร" : "Manage"}</Link>
       )}
-      <Link to="/requests" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
-      <Link to="/my-grades" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ผลการเรียน" : "Grades"}</Link>
-      <Link to="/orders" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "คำสั่งซื้อ" : "Orders"}</Link>
+      <Link to="/requests" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "คำขอเปิดวิชา" : "Requests"}</Link>
+      <Link to="/my-grades" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "ผลการเรียน" : "Grades"}</Link>
+      <Link to="/orders" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "คำสั่งซื้อ" : "Orders"}</Link>
       {account.canManage && (
-        <Link to="/finance" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "การเงิน" : "Finance"}</Link>
+        <Link to="/finance" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "การเงิน" : "Finance"}</Link>
       )}
-      <Link to="/announcements" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ประกาศ" : "News"}</Link>
-      <Link to="/analytics" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "วิเคราะห์" : "Analytics"}</Link>
-      <Link to="/reports" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "รายงาน" : "Reports"}</Link>
-      <Link to="/certificates" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
-      <Link to="/profile" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("profile")}</Link>
-      <Link to="/help" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
-      <Link to="/og-check" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "ตรวจ OG" : "OG check"}</Link>
+      <Link to="/announcements" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "ประกาศ" : "News"}</Link>
+      <Link to="/analytics" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "วิเคราะห์" : "Analytics"}</Link>
+      <Link to="/reports" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "รายงาน" : "Reports"}</Link>
+      <Link to="/certificates" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "ใบรับรอง" : "Certificates"}</Link>
+      <Link to="/profile" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{t("profile")}</Link>
+      <Link to="/help" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+      <Link to="/og-check" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "ตรวจ OG" : "OG check"}</Link>
       {account.isAdmin && (
         <>
-          <Link to="/admin" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{t("admin")}</Link>
-          <Link to="/ops" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>Ops</Link>
-          <Link to="/training" className="hover:text-brand-ink" activeProps={{ className: "text-brand-ink font-semibold" }}>{locale === "th" ? "อบรม/TOR" : "Training/TOR"}</Link>
+          <Link to="/admin" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{t("admin")}</Link>
+          <Link to="/ops" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>Ops</Link>
+          <Link to="/training" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink" activeProps={{ className: "rounded-full border border-transparent bg-soft-gold px-2.5 py-1 font-semibold text-brand-ink" }}>{locale === "th" ? "อบรม/TOR" : "Training/TOR"}</Link>
         </>
       )}
     </>
   ) : (
     <>
-      <Link to="/preview" className="hover:text-brand-ink">{t("try_preview")}</Link>
-      <Link to="/help" className="hover:text-brand-ink">{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
+      <Link to="/preview" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink">{t("try_preview")}</Link>
+      <Link to="/help" className="rounded-full border border-transparent px-2.5 py-1 text-foreground/80 transition-colors hover:bg-accent hover:text-brand-ink">{locale === "th" ? "ช่วยเหลือ" : "Help"}</Link>
     </>
   );
 
@@ -74,7 +74,7 @@ export function AppHeader() {
             <span className="block w-fit rounded bg-soft-gold px-1.5 text-xs font-semibold text-brand-ink">{BRAND.system}</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-1 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
+        <nav className="hidden items-center gap-1.5 whitespace-nowrap text-sm 2xl:flex">{links}</nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setLocale(locale === "th" ? "en" : "th")} aria-label={t("language")}>
             {locale === "th" ? "EN" : "ไทย"}
