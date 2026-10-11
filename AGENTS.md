@@ -12,7 +12,7 @@
 ## Architecture rules
 - Display aliases: presentation-labels.ts; retain IDs. Why: preserve history.
 - OG: auth, HTTPS allowlist, checked redirects, bounded fetches, no credentials. Why: prevent SSRF.
-- Covers: shared CourseThumbnail, fixed ratio, absolute object-cover. Why: prevent mobile distortion.
+- Covers: shared frame, validated focus via course RLS/revision snapshots. Why: consistent safe crop.
 - Authorization = Postgres RLS + SECURITY DEFINER helpers (`session_ok`, `can_view_course`, `can_teach_course`, `is_faculty_admin`, `course_faculty`…); UI checks are cosmetic. Why: direct API calls must be blocked; helpers avoid RLS recursion.
 - Roles live in `user_roles` scoped by faculty_id OR course_id (faculty covers its courses). Why: no privilege data on profiles.
 - Account status only via `admin_set_account_status` (reason) + auth ban. Audit rows come from triggers (`auth.uid()`); service-role writes add their own audit row. Why: unforgeable audit.

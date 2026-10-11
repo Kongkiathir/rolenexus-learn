@@ -58,6 +58,22 @@ describe.skipIf(!enabled)('cover permissions (live server enforcement)', () => {
     for (const user of users.values()) { const removed = await admin.auth.admin.deleteUser(user.id); expect(removed.error).toBeNull(); }
   }, 120_000);
 
+  it('stores all nine focus positions and rejects invalid values on the server', async () => {
+    for (const thumbnail_focus of ['top-left','top','top-right','left','center','right','bottom-left','bottom','bottom-right']) {
+      const write = await actor('instructor').client.from('courses').update({ thumbnail_focus }).eq('id', course(0)).select('thumbnail_focus').single();
+      expect(write.error).toBeNull(); expect(write.data?.thumbnail_focus).toBe(thumbnail_focus);
+      const read = await actor('instructor').client.from('courses').select('thumbnail_focus').eq('id', course(0)).single();
+      expect(read.data?.thumbnail_focus).toBe(thumbnail_focus);
+    }
+    const invalid = await actor('instructor').client.from('courses').update({ thumbnail_focus: 'invalid' }).eq('id', course(0));
+    expect(invalid.error?.code).toBe('23514');
+    const reset = await admin.from('courses').update({ thumbnail_focus: 'center' }).eq('id', course(0)); expect(reset.error).toBeNull();
+  });
+  it.each(['learner','observer','unassigned','pending','suspended','other_instructor'])('%s cannot change focus through the direct API', async name => {
+    const write = await actor(name).client.from('courses').update({ thumbnail_focus: 'bottom' }).eq('id', course(0)).select('id');
+    expect(write.data ?? []).toEqual([]);
+    const read = await admin.from('courses').select('thumbnail_focus').eq('id', course(0)).single(); expect(read.data?.thumbnail_focus).toBe('center');
+  });
   it.each(['root', 'faculty', 'instructor'])('%s can upload an image to their own storage folder', async name => {
     const user = actor(name); const path = `${user.id}/${crypto.randomUUID()}.png`; files.push(path);
     const bytes = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64'));
