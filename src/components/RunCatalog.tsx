@@ -143,7 +143,7 @@ export function RunCatalog() {
             const pre = d!.prereqs.filter((p) => p.course_id === r.course_id);
             const embed = videoEmbedUrl(r.preview_video_url);
             return (
-              <article key={r.id} className="flex flex-col rounded-xl border bg-card p-5 shadow-card">
+              <article key={r.id} className="flex min-w-0 flex-col rounded-xl border bg-card p-5 shadow-card">
                 <CourseThumbnail url={c?.thumbnail_url} title={c ? pick(c.title_th, c.title_en) : (th ? 'ภาพรายวิชา' : 'Course image')} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
                 <div className="flex items-center gap-2">
                   {fac && <FacultyMark color={fac.color} logo={fac.logo_url} name={fac.name_th} />}

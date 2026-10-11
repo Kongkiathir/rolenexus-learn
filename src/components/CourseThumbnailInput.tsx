@@ -25,7 +25,7 @@ export function CourseThumbnailInput({ value, onChange, onBusy, disabled = false
   return <div className="space-y-2">
     <Label htmlFor={id}>{th ? 'ภาพหน้าปกรายวิชา' : 'Course thumbnail'}</Label>
     {value && <CourseThumbnail url={value} title={th ? 'ภาพหน้าปกรายวิชา' : 'Course thumbnail'} className="rounded-md" />}
-    <Input id={id} type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled || busy} onChange={e => { const f = e.target.files?.[0]; if (f) void select(f); e.target.value = ''; }} />
+    <Input id={id} className="min-w-0 max-w-full" type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled || busy} onChange={e => { const f = e.target.files?.[0]; if (f) void select(f); e.target.value = ''; }} />
     {value && !disabled && <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => onChange(null)}>{th ? 'นำภาพออก' : 'Remove image'}</Button>}
     <p className="text-xs text-muted-foreground">{th ? 'JPG, PNG หรือ WebP ไม่เกิน 5 MB · แนะนำสัดส่วน 16:9 · ภาพนี้แสดงต่อผู้มีสิทธิ์ดูรายวิชา จึงไม่ควรมีข้อมูลส่วนบุคคล' : 'JPG, PNG or WebP up to 5 MB · Recommended 16:9 · Avoid personal information in public covers'}</p>
     {busy && <p role="status" className="text-sm text-muted-foreground">{th ? 'กำลังอัปโหลดภาพ…' : 'Uploading image…'}</p>}
