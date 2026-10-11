@@ -1,7 +1,7 @@
 # RUS-EdX Roadmap
 
 ## Cover permission regression
-- [ ] Test authenticated upload handler rejection and live storage/course permission matrix with isolated fixtures.
+- [x] Test upload handler rejection and live storage/course permission matrix with isolated fixtures: 33/33 tests passed; temporary users, courses and files removed.
 
 ## Course thumbnails
 - [x] Generate and persist subject-specific covers for all four existing courses.
