@@ -309,6 +309,13 @@
       "when": 1791461206897,
       "tag": "0043_capture_test_auth_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1791708297244,
+      "tag": "0044_course_thumbnail_support",
+      "breakpoints": true
     }
   ]
 }
