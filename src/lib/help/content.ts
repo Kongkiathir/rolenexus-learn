@@ -35,6 +35,14 @@ export const HELP: Record<HelpRole, RoleHelp> = {
         l("ผู้รับรองเกรดต้องเป็นคนละคนกับผู้ส่ง แก้เกรดหลังประกาศต้องมีเหตุผลและผู้อนุมัติ", "The certifier must differ from the submitter; post-publication changes need a reason and approver"),
         l("ถอน/ออกใหม่ประกาศนียบัตรต้องระบุเหตุผล ฉบับเดิมเปลี่ยนเป็น revoked/superseded", "Revoke/reissue needs a reason; the old copy becomes revoked/superseded"),
       ] },
+      { title: l("บันทึกการตรวจสอบบัญชีทดสอบ", "Test-account audit log"), body: [
+        l("แท็บ บันทึกการตรวจสอบ ในหน้า ผู้ดูแลระบบ แสดงการเข้าสู่ระบบและการเปลี่ยนแปลงข้อมูลของบัญชีทดสอบ (ตัวกรองตั้งต้นคือเฉพาะบัญชีทดสอบ) ดูข้อมูลก่อน/หลังแก้ไขได้", "The Audit tab in Admin lists sign-ins and data changes made by test accounts (filtered to test accounts by default) with before/after details"),
+        l("รหัสผ่าน โทเคน และกุญแจเฉลยถูกปกปิดเป็น [REDACTED] และแก้ไขหรือลบบันทึกไม่ได้", "Passwords, tokens and answer keys are shown as [REDACTED]; entries cannot be edited or deleted"),
+      ] },
+      { title: l("ตรวจ OG ก่อนแชร์ลิงก์", "OG check before sharing"), body: [
+        l("เมนู ตรวจ OG อ่านชื่อ คำอธิบาย URL และภาพตัวอย่างจากเว็บที่เผยแพร่แล้ว พร้อมแจ้งข้อผิดพลาดของ metadata", "The OG check menu reads the title, description, URL and preview image of the published site and reports metadata problems"),
+        l("รับเฉพาะโดเมนของโครงการ ผลเป็นตัวอย่างจากข้อมูลที่อ่านได้ ไม่ใช่การยืนยันจาก Facebook, LINE, LinkedIn, X หรือ WhatsApp", "Only project domains are accepted; the result is a preview from readable data, not confirmation from any social platform"),
+      ] },
       { title: l("การอบรมและ TOR", "Training and TOR"), body: [
         l("ทะเบียนอบรมบันทึกการเข้าอบรม แบบประเมิน และแบบทดสอบได้หลังเริ่มอบรมจริงเท่านั้น", "Attendance, evaluations and quizzes can only be recorded after a session has actually started"),
         l("TOR Matrix: สถานะ Verified ต้องมีผลทดสอบและหลักฐานจริง", "TOR matrix: Verified requires a real test result and evidence"),
@@ -60,6 +68,12 @@ export const HELP: Record<HelpRole, RoleHelp> = {
         l("บทเรียนมีสถานะ ร่าง/เผยแพร่ ตั้งเวลาเปิดและบทเรียนก่อนหน้าได้", "Lessons are Draft/Published with release time and prerequisites"),
         l("ถ้าวิชาใช้ระบบจัดการเนื้อหาเป็นต้นทาง ให้แก้โครงสร้างที่ต้นทางแล้วซิงก์", "If an external content system owns the course, edit structure there and sync"),
         l("เลือกได้ว่าบทเรียนใดอนุญาตให้เก็บไว้เรียนออฟไลน์", "Choose which lessons may be saved for offline study"),
+      ] },
+      { title: l("ภาพปกรายวิชา", "Course cover"), body: [
+        l("อัปโหลดภาพปก (JPG/PNG/WebP ไม่เกิน 5 MB) ตอนเพิ่มหรือแก้ไขรายวิชา ภาพแสดงในกรอบ 16:9 เท่ากันทุกหน้า", "Upload a cover (JPG/PNG/WebP, up to 5 MB) when adding or editing a course; it shows in a consistent 16:9 frame"),
+        l("เลือกจุดโฟกัส 9 ตำแหน่งเพื่อให้เนื้อหาสำคัญอยู่ในกรอบ", "Choose one of 9 focus positions to keep the key content in frame"),
+        l("กรอกคำอธิบายภาพปก (ไม่เกิน 500 ตัวอักษร) ใช้เป็น alt text สำหรับโปรแกรมอ่านหน้าจอ ถ้าเว้นว่างจะใช้ชื่อวิชา", "Add a cover description (max 500 chars) used as alt text for screen readers; blank falls back to the course title"),
+        l("เฉพาะผู้ดูแลและผู้สอนของวิชานั้นเปลี่ยนภาพได้ ตรวจสิทธิ์ที่เซิร์ฟเวอร์", "Only admins and that course's instructors can change it; enforced server-side"),
       ] },
       { title: l("การสอบ", "Exams"), body: [
         l("ข้อสอบ 5 แบบ: ปรนัย ถูก/ผิด เติมคำ เติมช่องว่าง จับคู่ ผู้เรียนไม่เห็นเฉลยจนกว่าจะอนุญาต", "Five types: MCQ, T/F, short answer, fill-in, matching; learners never see keys early"),
