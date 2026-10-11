@@ -21,7 +21,7 @@ function fixture(roles: string[], fail = false) {
   return { context, storage, upload, file: new File([bytes], 'cover.png', { type: 'image/png' }) };
 }
 describe('course thumbnail upload server handler', () => {
-  it.each([['learner'], ['observer'], []])('rejects non-manager roles %j before writing storage', async roles => {
+  it.each([{ roles: ['learner'] }, { roles: ['observer'] }, { roles: [] }])('rejects non-manager roles $roles before writing storage', async ({ roles }) => {
     const f = fixture(roles);
     await expect(handler({ data: f.file, context: f.context })).rejects.toThrow('forbidden');
     expect(f.storage).not.toHaveBeenCalled(); expect(f.upload).not.toHaveBeenCalled();

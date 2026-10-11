@@ -103,7 +103,7 @@ describe.skipIf(!enabled)('cover permissions (live server enforcement)', () => {
   });
   it('anonymous cannot change a course cover', async () => {
     const write = await anonymous.from('courses').update({ thumbnail_url: replacement }).eq('id', course(0)).select('id');
-    expect(write.error).not.toBeNull();
+    expect(write.data ?? []).toEqual([]);
     const read = await admin.from('courses').select('thumbnail_url').eq('id', course(0)).single(); expect(read.data?.thumbnail_url).toBe(original);
   });
 });
