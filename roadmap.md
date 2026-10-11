@@ -1,9 +1,9 @@
 # RUS-EdX Roadmap
 
 ## Course thumbnails
-- [ ] Generate and persist subject-specific covers for existing courses.
-- [ ] Add thumbnail upload to course creation/editing and show covers in course listings/details.
-- [ ] Verify authenticated save/readback, upload validation, permissions and relevant tests.
+- [x] Generate and persist subject-specific covers for all four existing courses.
+- [x] Add thumbnail upload to course creation/editing, request drafts and instructor course details; show covers in listings/details.
+- [x] Verify authenticated save/readback, image validation, learner/anonymous restrictions and targeted tests. Two unrelated legacy catalog tests failed (restricted enrollment and direct passed-status update); see docs/course-thumbnails.md.
 
 ## Published OG inspector
 - [x] Add a signed-in inspection page for published project URLs with metadata, image preview and actionable errors.
