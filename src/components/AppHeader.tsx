@@ -74,7 +74,7 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1800px] flex-col gap-1.5 px-4 py-2 2xl:min-h-16 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-4">
+      <div className="mx-auto flex max-w-[1800px] flex-col gap-1.5 px-4 py-2">
         <div className="flex min-w-0 items-center justify-between gap-2">
           <Link to="/" className="flex min-w-0 items-center gap-2.5" title={`${BRAND.nameTh} — ${BRAND.system}`}>
             <img src={BRAND.emblemUrl} alt={BRAND.emblemAlt} width={28} height={50} className="h-11 w-auto shrink-0 object-contain" />
