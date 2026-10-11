@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## Course cover focus
+- [ ] Persist validated cover focus with existing course permissions and immutable request revisions.
+- [ ] Add nine-position focus selector and live 16:9 preview across upload/edit surfaces and all covers.
+- [ ] Verify save/readback, invalid and unauthorized changes, mobile/tablet previews and targeted tests.
+
 ## Responsive course covers
 - [x] Stabilize 16:9 covers; verified loaded images and no overflow on dashboard, catalog, course detail/edit preview and management form at 375/768/1280px (12 views, zero page errors); 5 targeted tests passed.
 
