@@ -1,5 +1,8 @@
 # RUS-EdX Roadmap
 
+## Cover permission regression
+- [ ] Test authenticated upload handler rejection and live storage/course permission matrix with isolated fixtures.
+
 ## Course thumbnails
 - [x] Generate and persist subject-specific covers for all four existing courses.
 - [x] Add thumbnail upload to course creation/editing, request drafts and instructor course details; show covers in listings/details.
