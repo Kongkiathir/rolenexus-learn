@@ -323,6 +323,13 @@
       "when": 1791708379166,
       "tag": "0045_validate_and_propagate_course_thumbnails",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1791709380874,
+      "tag": "0046_course_cover_focus",
+      "breakpoints": true
     }
   ]
 }
