@@ -30,7 +30,7 @@ export function RunCatalog() {
   const q = useQuery({
     queryKey: ["run-catalog"],
     queryFn: async () => {
-      const [courses, runs, faculties, mine, interests, prereqs, covers, focus] = await Promise.all([
+      const [courses, runs, faculties, mine, interests, prereqs, covers, focus, descriptions] = await Promise.all([
         supabase.rpc("catalog_courses"),
         supabase.from("course_runs").select("*").in("status", ["open", "suspended"]).order("starts_on"),
         supabase.from("faculties").select("id, code, name_th, name_en, color, logo_url").order("code"),
@@ -39,11 +39,12 @@ export function RunCatalog() {
         supabase.from("course_prerequisites").select("course_id, prereq_course_id"),
         supabase.rpc('catalog_course_thumbnails'),
         supabase.rpc('catalog_course_cover_focus'),
+        supabase.rpc('catalog_course_cover_alt'),
       ]);
-      const err = [courses, runs, faculties, mine, interests, prereqs, covers, focus].find((r) => r.error)?.error;
+      const err = [courses, runs, faculties, mine, interests, prereqs, covers, focus, descriptions].find((r) => r.error)?.error;
       if (err) throw err;
       return {
-        courses: (courses.data ?? []).map(c => ({ ...c, thumbnail_url: covers.data?.find(v => v.id === c.id)?.thumbnail_url ?? null, thumbnail_focus: focus.data?.find(v => v.id === c.id)?.thumbnail_focus ?? 'center' })), runs: runs.data ?? [], faculties: faculties.data ?? [],
+        courses: (courses.data ?? []).map(c => ({ ...c, thumbnail_url: covers.data?.find(v => v.id === c.id)?.thumbnail_url ?? null, thumbnail_alt: descriptions.data?.find(v => v.id === c.id)?.thumbnail_alt ?? '', thumbnail_focus: focus.data?.find(v => v.id === c.id)?.thumbnail_focus ?? 'center' })), runs: runs.data ?? [], faculties: faculties.data ?? [],
         mine: new Map(((mine.data ?? []) as unknown as MyEnrollment[]).map((e) => [e.run_id, e])),
         interested: new Set((interests.data ?? []).map((r) => r.run_id)),
         prereqs: prereqs.data ?? [],
@@ -145,7 +146,7 @@ export function RunCatalog() {
             const embed = videoEmbedUrl(r.preview_video_url);
             return (
               <article key={r.id} className="flex min-w-0 flex-col rounded-xl border bg-card p-5 shadow-card">
-                <CourseThumbnail url={c?.thumbnail_url} focus={c?.thumbnail_focus} title={c ? pick(c.title_th, c.title_en) : (th ? 'ภาพรายวิชา' : 'Course image')} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
+                <CourseThumbnail alt={c?.thumbnail_alt} url={c?.thumbnail_url} focus={c?.thumbnail_focus} title={c ? pick(c.title_th, c.title_en) : (th ? 'ภาพรายวิชา' : 'Course image')} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
                 <div className="flex items-center gap-2">
                   {fac && <FacultyMark color={fac.color} logo={fac.logo_url} name={fac.name_th} />}
                   <span className="font-mono text-xs text-muted-foreground">{c?.code} · {r.term}</span>

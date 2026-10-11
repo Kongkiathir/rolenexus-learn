@@ -19,7 +19,7 @@ import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
 import { CourseAiManage } from "@/components/ai/CourseAiManage";
 import { CourseThumbnail } from '@/components/CourseThumbnail';
 import { CourseThumbnailInput } from '@/components/CourseThumbnailInput';
-import { thumbnailFocusSchema } from '@/lib/course-thumbnail-rules';
+import { thumbnailFocusSchema, thumbnailAltSchema } from '@/lib/course-thumbnail-rules';
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -46,7 +46,7 @@ function CoursePage() {
       const { data: u } = await supabase.auth.getUser();
       const uid = u.user!.id;
       const [course, teach, submit] = await Promise.all([
-        supabase.from("courses").select("id, code, title_th, title_en, thumbnail_url, thumbnail_focus, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
+        supabase.from("courses").select("id, code, title_th, title_en, thumbnail_url, thumbnail_focus, thumbnail_alt, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
                 supabase.rpc("can_teach_course", { _uid: uid, _course: courseId }),
         supabase.rpc("can_submit_course", { _uid: uid, _course: courseId }),
       ]);
@@ -67,9 +67,9 @@ function CoursePage() {
   const [content, setContent] = useState("");
   const [formErr, setFormErr] = useState<string | null>(null);
   const cover = useMutation({
-    mutationFn: async ({ url, focus }: { url: string | null; focus: string }) => {
+    mutationFn: async ({ url, focus, alt }: { url: string | null; focus: string; alt: string }) => {
       const thumbnail_focus = thumbnailFocusSchema.parse(focus);
-      const { error } = await supabase.from('courses').update({ thumbnail_url: url, thumbnail_focus }).eq('id', courseId);
+      const { error } = await supabase.from('courses').update({ thumbnail_url: url, thumbnail_focus, thumbnail_alt: thumbnailAltSchema.parse(alt) }).eq('id', courseId);
       if (error) throw error;
     },
     onSuccess: () => { toast.success(t('saved')); qc.invalidateQueries({ queryKey: ['course', courseId] }); qc.invalidateQueries({ queryKey: ['my-courses'] }); qc.invalidateQueries({ queryKey: ['run-catalog'] }); },
@@ -95,7 +95,7 @@ function CoursePage() {
 
   return (
     <div className="mx-auto min-w-0 max-w-5xl px-4 py-10 [overflow-wrap:anywhere]">
-      <CourseThumbnail url={course.thumbnail_url} focus={course.thumbnail_focus} title={pick(course.title_th, course.title_en)} className="mb-6 rounded-xl" />
+      <CourseThumbnail alt={course.thumbnail_alt} url={course.thumbnail_url} focus={course.thumbnail_focus} title={pick(course.title_th, course.title_en)} className="mb-6 rounded-xl" />
       <div className="flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm text-muted-foreground">{course.code}</span>
         {course.is_demo && <DemoBadge />}
@@ -104,7 +104,7 @@ function CoursePage() {
       <a href={`/community/${courseId}`} className="mt-2 inline-block text-sm font-medium text-brand-ink underline">ประกาศ · ถาม-ตอบ · แชต</a>
       {readOnly && <p className="mt-4 rounded-md border border-info/40 bg-info/10 p-3 text-sm">{t("observer_note")}</p>}
       {formErr && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{formErr}</p>}
-      {canTeach && <details className="mt-4 rounded-lg border bg-card p-4"><summary className="cursor-pointer text-sm font-medium">{locale === 'th' ? 'แก้ไขภาพหน้าปกรายวิชา' : 'Edit course thumbnail'}</summary><div className="mt-3 max-w-md"><CourseThumbnailInput value={course.thumbnail_url} focus={course.thumbnail_focus} onFocusChange={focus => cover.mutate({ url: course.thumbnail_url, focus })} onChange={url => cover.mutate({ url, focus: course.thumbnail_focus })} disabled={cover.isPending} /></div></details>}
+      {canTeach && <details className="mt-4 rounded-lg border bg-card p-4"><summary className="cursor-pointer text-sm font-medium">{locale === 'th' ? 'แก้ไขภาพหน้าปกรายวิชา' : 'Edit course thumbnail'}</summary><div className="mt-3 max-w-md"><CourseThumbnailInput alt={course.thumbnail_alt} onAltSave={alt => cover.mutate({ url: course.thumbnail_url, focus: course.thumbnail_focus, alt })} value={course.thumbnail_url} focus={course.thumbnail_focus} onFocusChange={focus => cover.mutate({ url: course.thumbnail_url, focus, alt: course.thumbnail_alt })} onChange={url => cover.mutate({ url, focus: course.thumbnail_focus, alt: course.thumbnail_alt })} disabled={cover.isPending} /></div></details>}
 
       <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 

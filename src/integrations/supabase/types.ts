@@ -1594,6 +1594,7 @@ export type Database = {
           last_synced_at: string | null
           lifecycle: string
           sync_error: string | null
+          thumbnail_alt: string
           thumbnail_focus: string
           thumbnail_url: string | null
           title_en: string
@@ -1613,6 +1614,7 @@ export type Database = {
           last_synced_at?: string | null
           lifecycle?: string
           sync_error?: string | null
+          thumbnail_alt?: string
           thumbnail_focus?: string
           thumbnail_url?: string | null
           title_en: string
@@ -1632,6 +1634,7 @@ export type Database = {
           last_synced_at?: string | null
           lifecycle?: string
           sync_error?: string | null
+          thumbnail_alt?: string
           thumbnail_focus?: string
           thumbnail_url?: string | null
           title_en?: string
@@ -5738,6 +5741,13 @@ export type Database = {
       }
       cancel_order: { Args: { _order: string }; Returns: undefined }
       capture_test_signins: { Args: never; Returns: number }
+      catalog_course_cover_alt: {
+        Args: never
+        Returns: {
+          id: string
+          thumbnail_alt: string
+        }[]
+      }
       catalog_course_cover_focus: {
         Args: never
         Returns: {

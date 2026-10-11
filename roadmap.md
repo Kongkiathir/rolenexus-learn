@@ -110,3 +110,7 @@
 - [x] Module 9: gradebook (components 100%, A–F/S/U, absolute/curve), Excel import with validation, certification workflow, published-only learner view, versioned post-publish changes with approver, appeals with evidence/timeline, registrar CSV/Excel export, import/export jobs
 - [ ] Registrar API push — blocked: registrar URL/key and official file spec
 - [ ] Confirm grading cutoffs / appeal window / student ID field — blocked: university regulations
+
+## Course cover descriptions
+- [x] Persist descriptions with existing course permissions and request revisions.
+- [x] Add editing fields, alt text on all covers; 63 tests passed, authenticated save/reload and dashboard/catalog verified; original restored.
