@@ -30,18 +30,19 @@ export function RunCatalog() {
   const q = useQuery({
     queryKey: ["run-catalog"],
     queryFn: async () => {
-      const [courses, runs, faculties, mine, interests, prereqs] = await Promise.all([
+      const [courses, runs, faculties, mine, interests, prereqs, covers] = await Promise.all([
         supabase.rpc("catalog_courses"),
         supabase.from("course_runs").select("*").in("status", ["open", "suspended"]).order("starts_on"),
         supabase.from("faculties").select("id, code, name_th, name_en, color, logo_url").order("code"),
         supabase.rpc("my_enrollments"),
         supabase.from("run_interests").select("run_id"),
         supabase.from("course_prerequisites").select("course_id, prereq_course_id"),
+        supabase.rpc('catalog_course_thumbnails'),
       ]);
-      const err = [courses, runs, faculties, mine, interests, prereqs].find((r) => r.error)?.error;
+      const err = [courses, runs, faculties, mine, interests, prereqs, covers].find((r) => r.error)?.error;
       if (err) throw err;
       return {
-        courses: courses.data ?? [], runs: runs.data ?? [], faculties: faculties.data ?? [],
+        courses: (courses.data ?? []).map(c => ({ ...c, thumbnail_url: covers.data?.find(v => v.id === c.id)?.thumbnail_url ?? null })), runs: runs.data ?? [], faculties: faculties.data ?? [],
         mine: new Map(((mine.data ?? []) as unknown as MyEnrollment[]).map((e) => [e.run_id, e])),
         interested: new Set((interests.data ?? []).map((r) => r.run_id)),
         prereqs: prereqs.data ?? [],

@@ -220,9 +220,10 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
     const p = courseDefSchema.safeParse({ ...c, credits: Number(c.credits) });
     if (!p.success) throw new Error(zodMsg(p.error, locale));
     if (coverBusy) throw new Error(locale === 'th' ? 'กรุณารออัปโหลดภาพ' : 'Wait for the image upload');
+    const payload = { ...p.data, thumbnail_url: p.data.thumbnail_url ?? null };
     const { error } = editCourseId
-      ? await supabase.from('courses').update(p.data).eq('id', editCourseId)
-      : await supabase.from("courses").insert(p.data);
+      ? await supabase.from('courses').update(payload).eq('id', editCourseId)
+      : await supabase.from("courses").insert(payload);
     if (error) throw error;
   }, () => { setC(emptyC); setEditCourseId(null); });
   const saveRun = useSave(async () => {
