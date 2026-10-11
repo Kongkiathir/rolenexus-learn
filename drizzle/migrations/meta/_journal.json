@@ -330,6 +330,13 @@
       "when": 1791709380874,
       "tag": "0046_course_cover_focus",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1791709703168,
+      "tag": "0047_course_cover_alt",
+      "breakpoints": true
     }
   ]
 }
