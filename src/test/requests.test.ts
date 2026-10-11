@@ -9,6 +9,11 @@ const valid = {
 };
 
 describe("request form validation", () => {
+  it('preserves submitted focus and rejects unrecognised positions', () => {
+    expect(requestDataSchema.parse({ ...valid, thumbnail_focus: 'bottom-right' }).thumbnail_focus).toBe('bottom-right');
+    expect(requestDataSchema.parse(valid).thumbnail_focus).toBe('center');
+    expect(requestDataSchema.safeParse({ ...valid, thumbnail_focus: 'invalid' }).success).toBe(false);
+  });
   it("accepts a complete request", () => expect(requestDataSchema.safeParse(valid).success).toBe(true));
   it("rejects end date before start date", () => expect(requestDataSchema.safeParse({ ...valid, end_date: "2027-05-01" }).success).toBe(false));
   it("rejects zero capacity", () => expect(requestDataSchema.safeParse({ ...valid, capacity: 0 }).success).toBe(false));

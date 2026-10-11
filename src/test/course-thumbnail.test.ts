@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { checkThumbnail, thumbnailUrlSchema, MAX_THUMBNAIL_BYTES } from '@/lib/course-thumbnail-rules';
+import { checkThumbnail, thumbnailUrlSchema, MAX_THUMBNAIL_BYTES, thumbnailFocusSchema, thumbnailFocus, THUMBNAIL_FOCUS } from '@/lib/course-thumbnail-rules';
 import { courseDefSchema } from '@/lib/validation';
 describe('course thumbnail rules', () => {
+  it('accepts only nine predefined focus positions and defaults existing covers to center', () => {
+    expect(THUMBNAIL_FOCUS).toHaveLength(9);
+    for (const position of THUMBNAIL_FOCUS) expect(thumbnailFocusSchema.parse(position)).toBe(position);
+    for (const position of ['invalid', '50% 50%', null, 100]) expect(thumbnailFocusSchema.safeParse(position).success).toBe(false);
+    expect(thumbnailFocus(undefined)).toBe('center');
+  });
   it('accepts supported non-empty images', () => {
     for (const type of ['image/jpeg', 'image/png', 'image/webp']) expect(checkThumbnail({ type, size: 100 })).toBeNull();
   });

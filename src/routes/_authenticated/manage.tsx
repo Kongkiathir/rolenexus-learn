@@ -207,7 +207,7 @@ function FacultiesTab({ data, manageable, isAdmin }: { data: Data; manageable: s
 // ---------------- Courses & runs ----------------
 function CoursesTab({ data, faculties }: { data: Data; faculties: Data["faculties"] }) {
   const { locale, pick } = useI18n();
-  const emptyC = { faculty_id: faculties[0]?.id ?? "", code: "", title_th: "", title_en: "", description: "", credits: "3", thumbnail_url: null as string | null };
+  const emptyC = { faculty_id: faculties[0]?.id ?? "", code: "", title_th: "", title_en: "", description: "", credits: "3", thumbnail_url: null as string | null, thumbnail_focus: 'center' };
   const [c, setC] = useState(emptyC);
   const [editCourseId, setEditCourseId] = useState<string | null>(null);
   const [coverBusy, setCoverBusy] = useState(false);
@@ -248,9 +248,9 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
         {!myCourses.length && <EmptyState message={locale === "th" ? "ยังไม่มีรายวิชา" : "No courses"} />}
         {myCourses.map((x) => (
           <div key={x.id} className="rounded-xl border bg-card p-4">
-            <CourseThumbnail url={x.thumbnail_url} title={pick(x.title_th, x.title_en)} className="mb-3 rounded-lg" />
+            <CourseThumbnail url={x.thumbnail_url} focus={x.thumbnail_focus} title={pick(x.title_th, x.title_en)} className="mb-3 rounded-lg" />
             <p className="font-medium">{x.code} · {pick(x.title_th, x.title_en)} {x.is_demo && <DemoBadge className="ml-1" />}</p>
-            <Button size="sm" variant="outline" className="mt-2" disabled={coverBusy || saveCourse.isPending} onClick={() => { setEditCourseId(x.id); setC({ faculty_id: x.faculty_id, code: x.code, title_th: x.title_th, title_en: x.title_en, description: x.description ?? '', credits: String(x.credits), thumbnail_url: x.thumbnail_url }); }}>{locale === 'th' ? 'แก้ไขรายวิชา / ภาพหน้าปก' : 'Edit course / thumbnail'}</Button>
+            <Button size="sm" variant="outline" className="mt-2" disabled={coverBusy || saveCourse.isPending} onClick={() => { setEditCourseId(x.id); setC({ faculty_id: x.faculty_id, code: x.code, title_th: x.title_th, title_en: x.title_en, description: x.description ?? '', credits: String(x.credits), thumbnail_url: x.thumbnail_url, thumbnail_focus: x.thumbnail_focus }); }}>{locale === 'th' ? 'แก้ไขรายวิชา / ภาพหน้าปก' : 'Edit course / thumbnail'}</Button>
             <p className="text-xs text-muted-foreground">{x.credits} {locale === "th" ? "หน่วยกิต" : "credits"} · Course Definition</p>
             <ul className="mt-2 space-y-1">
               {data.runs.filter((run) => run.course_id === x.id).map((run) => (
@@ -278,7 +278,7 @@ function CoursesTab({ data, faculties }: { data: Data; faculties: Data["facultie
             <Field label="Title (English)"><Input value={c.title_en} onChange={(e) => setC({ ...c, title_en: e.target.value })} /></Field>
             <Field label={locale === "th" ? "หน่วยกิต" : "Credits"}><Input type="number" step="0.5" value={c.credits} onChange={(e) => setC({ ...c, credits: e.target.value })} /></Field>
             <Field label={locale === "th" ? "คำอธิบาย" : "Description"}><Textarea value={c.description} onChange={(e) => setC({ ...c, description: e.target.value })} /></Field>
-            <CourseThumbnailInput value={c.thumbnail_url} onChange={url => setC(v => ({ ...v, thumbnail_url: url }))} onBusy={setCoverBusy} disabled={saveCourse.isPending} />
+            <CourseThumbnailInput value={c.thumbnail_url} focus={c.thumbnail_focus} onFocusChange={focus => setC(v => ({ ...v, thumbnail_focus: focus }))} onChange={url => setC(v => ({ ...v, thumbnail_url: url }))} onBusy={setCoverBusy} disabled={saveCourse.isPending} />
             <Button type="submit" disabled={saveCourse.isPending || coverBusy}>{locale === "th" ? "บันทึก" : "Save"}</Button>
             {editCourseId && <Button type="button" variant="outline" className="ml-2" disabled={coverBusy || saveCourse.isPending} onClick={() => { setC(emptyC); setEditCourseId(null); }}>{locale === 'th' ? 'ยกเลิก' : 'Cancel'}</Button>}
           </form>

@@ -29,7 +29,7 @@ function Dashboard() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("courses")
-        .select("id, code, title_th, title_en, thumbnail_url, is_demo, faculties(name_th, name_en)")
+        .select("id, code, title_th, title_en, thumbnail_url, thumbnail_focus, is_demo, faculties(name_th, name_en)")
         .order("code");
       if (error) throw error;
       return data;
@@ -65,7 +65,7 @@ function Dashboard() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {courses.data.map((c) => (
               <Link key={c.id} to="/courses/$courseId" params={{ courseId: c.id }} className="min-w-0 rounded-xl border bg-card p-5 shadow-card transition hover:border-primary">
-                <CourseThumbnail url={c.thumbnail_url} title={pick(c.title_th, c.title_en)} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
+                <CourseThumbnail url={c.thumbnail_url} focus={c.thumbnail_focus} title={pick(c.title_th, c.title_en)} className="-mx-5 -mt-5 mb-4 rounded-t-xl" />
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-mono text-muted-foreground">{c.code}</span>
                   {c.is_demo && <DemoBadge />}
