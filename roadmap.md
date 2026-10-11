@@ -112,5 +112,5 @@
 - [ ] Confirm grading cutoffs / appeal window / student ID field — blocked: university regulations
 
 ## Course cover descriptions
-- [ ] Persist descriptions with existing course permissions and request revisions.
-- [ ] Add editing fields, alt text on all covers, and verify saves and tests.
+- [x] Persist descriptions with existing course permissions and request revisions.
+- [x] Add editing fields, alt text on all covers; 63 tests passed, authenticated save/reload and dashboard/catalog verified; original restored.
