@@ -1,0 +1,8 @@
+ALTER TABLE public.courses ADD COLUMN thumbnail_url text;
+COMMENT ON COLUMN public.courses.thumbnail_url IS 'Course cover image: managed course-thumbnails storage URL or project asset URL';
+CREATE POLICY "course thumbnail uploader insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'course-thumbnails' AND public.session_ok(auth.uid()) AND (storage.foldername(name))[1] = auth.uid()::text AND name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.(jpg|png|webp)$' AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = auth.uid() AND r.role IN ('admin','faculty_admin','instructor')));
+CREATE POLICY "course thumbnail owner read" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'course-thumbnails' AND (storage.foldername(name))[1] = auth.uid()::text AND public.session_ok(auth.uid()));
+CREATE POLICY "course thumbnail owner delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'course-thumbnails' AND (storage.foldername(name))[1] = auth.uid()::text AND public.session_ok(auth.uid()));
+CREATE OR REPLACE FUNCTION public.catalog_course_thumbnails() RETURNS TABLE(id uuid, thumbnail_url text) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT c.id, c.thumbnail_url FROM public.courses c JOIN public.catalog_courses() v ON v.id = c.id $$;
+REVOKE ALL ON FUNCTION public.catalog_course_thumbnails() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.catalog_course_thumbnails() TO authenticated;

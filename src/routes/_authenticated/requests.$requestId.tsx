@@ -19,6 +19,7 @@ import {
 } from "@/lib/request-rules";
 import { runProvisioning } from "@/lib/provisioning.functions";
 import { StatusBadge } from "@/components/request-ui";
+import { CourseThumbnailInput } from '@/components/CourseThumbnailInput';
 
 export const Route = createFileRoute("/_authenticated/requests/$requestId")({
   head: () => ({
@@ -57,6 +58,7 @@ function RequestDetail() {
   const [form, setForm] = useState<Draft>({});
   const [comment, setComment] = useState("");
   const [fieldErr, setFieldErr] = useState<string | null>(null);
+  const [coverBusy, setCoverBusy] = useState(false);
 
   const q = useQuery({
     queryKey: ["request", requestId],
@@ -207,6 +209,7 @@ function RequestDetail() {
                 value={Array.isArray(form.lessons) ? form.lessons.join("\n") : ""} onChange={(e) => set("lessons", e.target.value.split("\n"))} />
             ))}</div>
           </fieldset>
+          <CourseThumbnailInput value={form.thumbnail_url ?? null} onChange={url => set('thumbnail_url', url)} onBusy={setCoverBusy} disabled={!editable || save.isPending || act.isPending || upload.isPending} />
           <div className="space-y-2">
             <Label>{FIELD_LABEL.syllabus_path[locale]}</Label>
             <div className="flex flex-wrap items-center gap-2">
@@ -222,7 +225,7 @@ function RequestDetail() {
           </div>
           {editable && (
             <div className="flex flex-wrap gap-2 border-t pt-4">
-              <Button variant="outline" onClick={() => save.mutate()} disabled={save.isPending}>{th ? "บันทึกฉบับร่าง" : "Save draft"}</Button>
+              <Button variant="outline" onClick={() => save.mutate()} disabled={save.isPending || coverBusy}>{th ? "บันทึกฉบับร่าง" : "Save draft"}</Button>
             </div>
           )}
         </section>
@@ -235,7 +238,7 @@ function RequestDetail() {
                 placeholder={th ? "ความเห็น (จำเป็นเมื่อส่งกลับ/ไม่อนุมัติ)" : "Comment (required to return/reject)"} />
               <div className="flex flex-col gap-2">
                 {actions.map((a) => (
-                  <Button key={a} disabled={act.isPending} variant={a === "reject" ? "destructive" : a === "return" ? "outline" : "default"} onClick={() => act.mutate(a)}>
+                  <Button key={a} disabled={act.isPending || coverBusy} variant={a === "reject" ? "destructive" : a === "return" ? "outline" : "default"} onClick={() => act.mutate(a)}>
                     {ACTION_LABEL[a][locale]}
                   </Button>
                 ))}

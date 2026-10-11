@@ -75,6 +75,30 @@ describe.skipIf(!run)("catalog module (live)", () => {
     const { error } = await c.fadmin.from("courses").insert({ faculty_id: ENG, code: `T${tag}A`, title_th: "วิชาทดสอบ", title_en: "Test course" });
     expect(error).toBeNull();
   });
+  it('thumbnail persists in own faculty and rejects invalid URLs', async () => {
+    const thumbnail_url = '/__l5e/assets-v1/6053d058-7c13-46d8-94a3-aebb208f1d05/assessment.jpg';
+    const { data, error } = await c.fadmin.from('courses').insert({ faculty_id: ENG, code: `T${tag}COVER`, title_th: 'ภาพทดสอบ', title_en: 'Cover test', thumbnail_url, is_demo: true }).select('id, thumbnail_url').single();
+    expect(error).toBeNull(); expect(data?.thumbnail_url).toBe(thumbnail_url);
+    const learner = await c.learner.from('courses').update({ thumbnail_url: null }).eq('id', data!.id).select('id');
+    expect(learner.data ?? []).toEqual([]);
+    const invalid = await c.fadmin.from('courses').update({ thumbnail_url: 'javascript:alert(1)' }).eq('id', data!.id);
+    expect(invalid.error).not.toBeNull();
+    const read = await c.fadmin.from('courses').select('thumbnail_url').eq('id', data!.id).single();
+    expect(read.data?.thumbnail_url).toBe(thumbnail_url);
+  });
+  it('thumbnail catalog respects signed-in visibility', async () => {
+    const visible = await c.learner.rpc('catalog_course_thumbnails');
+    expect(visible.error).toBeNull();
+    expect(visible.data?.some((v: { id: string; thumbnail_url: string }) => v.id === ENG101 && !!v.thumbnail_url)).toBe(true);
+    const catalog = await c.learner.rpc('catalog_courses');
+    expect(visible.data?.map((v: { id: string }) => v.id).sort()).toEqual(catalog.data?.map((v: { id: string }) => v.id).sort());
+    const anonymous = await mk(ANON!).rpc('catalog_course_thumbnails');
+    expect(anonymous.error).not.toBeNull();
+  });
+  it('thumbnail storage blocks learner upload', async () => {
+    const response = await c.learner.storage.from('course-thumbnails').upload(`${ids.learner}/${crypto.randomUUID()}.png`, new Uint8Array([1,2,3]), { contentType: 'image/png' });
+    expect(response.error).not.toBeNull();
+  });
   it("faculty admin cannot create a course in another faculty", async () => {
     const { error } = await c.fadmin.from("courses").insert({ faculty_id: BUS, code: `T${tag}B`, title_th: "ข้ามคณะ", title_en: "Cross" });
     expect(error).not.toBeNull();

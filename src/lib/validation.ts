@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { thumbnailUrlSchema } from './course-thumbnail-rules';
 
 export const emailSchema = z.string().trim().email().max(255);
 export const passwordSchema = z
@@ -77,6 +78,7 @@ export const facultySchema = z.object({
 });
 
 export const courseDefSchema = z.object({
+  thumbnail_url: thumbnailUrlSchema.nullable().optional(),
   faculty_id: z.string().uuid(),
   code: z.string().trim().regex(/^[A-Z0-9-]{2,20}$/, "code_format"),
   title_th: z.string().trim().min(2).max(200),
