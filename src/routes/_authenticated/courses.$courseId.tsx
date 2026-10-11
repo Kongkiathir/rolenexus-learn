@@ -18,6 +18,7 @@ import { CourseAssessments } from "@/components/CourseAssessments";
 import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
 import { CourseAiManage } from "@/components/ai/CourseAiManage";
 import { CourseThumbnail } from '@/components/CourseThumbnail';
+import { CourseThumbnailInput } from '@/components/CourseThumbnailInput';
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -64,6 +65,14 @@ function CoursePage() {
 
   const [content, setContent] = useState("");
   const [formErr, setFormErr] = useState<string | null>(null);
+  const cover = useMutation({
+    mutationFn: async (url: string | null) => {
+      const { error } = await supabase.from('courses').update({ thumbnail_url: url }).eq('id', courseId);
+      if (error) throw error;
+    },
+    onSuccess: () => { toast.success(t('saved')); qc.invalidateQueries({ queryKey: ['course', courseId] }); qc.invalidateQueries({ queryKey: ['my-courses'] }); qc.invalidateQueries({ queryKey: ['run-catalog'] }); },
+    onError: (e) => setFormErr(e.message),
+  });
 
   const submitWork = useMutation({
     mutationFn: async () => {
@@ -93,6 +102,7 @@ function CoursePage() {
       <a href={`/community/${courseId}`} className="mt-2 inline-block text-sm font-medium text-brand-ink underline">ประกาศ · ถาม-ตอบ · แชต</a>
       {readOnly && <p className="mt-4 rounded-md border border-info/40 bg-info/10 p-3 text-sm">{t("observer_note")}</p>}
       {formErr && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{formErr}</p>}
+      {canTeach && <details className="mt-4 rounded-lg border bg-card p-4"><summary className="cursor-pointer text-sm font-medium">{locale === 'th' ? 'แก้ไขภาพหน้าปกรายวิชา' : 'Edit course thumbnail'}</summary><div className="mt-3 max-w-md"><CourseThumbnailInput value={course.thumbnail_url} onChange={url => cover.mutate(url)} disabled={cover.isPending} /></div></details>}
 
       <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 
