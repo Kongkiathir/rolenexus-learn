@@ -1,7 +1,7 @@
 # RUS-EdX Roadmap
 
 ## Responsive course covers
-- [ ] Stabilize 16:9 covers and verify mobile/tablet listings, details and image forms.
+- [x] Stabilize 16:9 covers; verified loaded images and no overflow on dashboard, catalog, course detail/edit preview and management form at 375/768/1280px (12 views, zero page errors); 5 targeted tests passed.
 
 ## Cover permission regression
 - [x] Test upload handler rejection and live storage/course permission matrix with isolated fixtures: 33/33 tests passed; temporary users, courses and files removed.
