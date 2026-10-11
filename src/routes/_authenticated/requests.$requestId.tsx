@@ -209,7 +209,7 @@ function RequestDetail() {
                 value={Array.isArray(form.lessons) ? form.lessons.join("\n") : ""} onChange={(e) => set("lessons", e.target.value.split("\n"))} />
             ))}</div>
           </fieldset>
-          <CourseThumbnailInput value={form.thumbnail_url ?? null} focus={form.thumbnail_focus} onFocusChange={focus => set('thumbnail_focus', focus)} onChange={url => set('thumbnail_url', url)} onBusy={setCoverBusy} disabled={!editable || save.isPending || act.isPending || upload.isPending} />
+          <CourseThumbnailInput alt={form.thumbnail_alt} onAltChange={alt => set('thumbnail_alt', alt)} value={form.thumbnail_url ?? null} focus={form.thumbnail_focus} onFocusChange={focus => set('thumbnail_focus', focus)} onChange={url => set('thumbnail_url', url)} onBusy={setCoverBusy} disabled={!editable || save.isPending || act.isPending || upload.isPending} />
           <div className="space-y-2">
             <Label>{FIELD_LABEL.syllabus_path[locale]}</Label>
             <div className="flex flex-wrap items-center gap-2">

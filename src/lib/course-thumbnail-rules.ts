@@ -1,4 +1,6 @@
 import { z } from 'zod';
+export const thumbnailAltSchema = z.string().trim().max(500).default('');
+export function thumbnailAlt(value: string | null | undefined, title: string) { return value?.trim() || title; }
 export const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024;
 export const THUMBNAIL_FOCUS = ['top-left', 'top', 'top-right', 'left', 'center', 'right', 'bottom-left', 'bottom', 'bottom-right'] as const;
 export const thumbnailFocusSchema = z.enum(THUMBNAIL_FOCUS);

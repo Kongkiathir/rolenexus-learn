@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { checkThumbnail, thumbnailUrlSchema, MAX_THUMBNAIL_BYTES, thumbnailFocusSchema, thumbnailFocus, THUMBNAIL_FOCUS } from '@/lib/course-thumbnail-rules';
+import { checkThumbnail, thumbnailUrlSchema, MAX_THUMBNAIL_BYTES, thumbnailAltSchema, thumbnailAlt, thumbnailFocusSchema, thumbnailFocus, THUMBNAIL_FOCUS } from '@/lib/course-thumbnail-rules';
 import { courseDefSchema } from '@/lib/validation';
 describe('course thumbnail rules', () => {
+  it('preserves a cover description and falls back to the course title when absent', () => {
+    expect(thumbnailAlt('ผู้เรียนกำลังประกอบวงจร', 'วงจรไฟฟ้า')).toBe('ผู้เรียนกำลังประกอบวงจร');
+    expect(thumbnailAlt(' ', 'วงจรไฟฟ้า')).toBe('วงจรไฟฟ้า');
+    expect(thumbnailAltSchema.parse(' คำอธิบาย ')).toBe('คำอธิบาย');
+    expect(thumbnailAltSchema.safeParse('ก'.repeat(501)).success).toBe(false);
+  });
   it('accepts only nine predefined focus positions and defaults existing covers to center', () => {
     expect(THUMBNAIL_FOCUS).toHaveLength(9);
     for (const position of THUMBNAIL_FOCUS) expect(thumbnailFocusSchema.parse(position)).toBe(position);

@@ -58,6 +58,20 @@ describe.skipIf(!enabled)('cover permissions (live server enforcement)', () => {
     for (const user of users.values()) { const removed = await admin.auth.admin.deleteUser(user.id); expect(removed.error).toBeNull(); }
   }, 120_000);
 
+  it('persists descriptions and rejects oversized descriptions on the server', async () => {
+    const write = await actor('instructor').client.from('courses').update({ thumbnail_alt: 'ผู้เรียนประกอบวงจรไฟฟ้า' }).eq('id', course(0)).select('thumbnail_alt').single();
+    expect(write.error).toBeNull(); expect(write.data?.thumbnail_alt).toBe('ผู้เรียนประกอบวงจรไฟฟ้า');
+    const read = await actor('instructor').client.from('courses').select('thumbnail_alt').eq('id', course(0)).single();
+    expect(read.data?.thumbnail_alt).toBe('ผู้เรียนประกอบวงจรไฟฟ้า');
+    const invalid = await actor('instructor').client.from('courses').update({ thumbnail_alt: 'ก'.repeat(501) }).eq('id', course(0));
+    expect(invalid.error?.code).toBe('23514');
+  });
+  it.each(['learner','observer','unassigned','pending','suspended','other_instructor'])('%s cannot change descriptions through the direct API', async name => {
+    const write = await actor(name).client.from('courses').update({ thumbnail_alt: 'Unauthorized' }).eq('id', course(0)).select('id');
+    expect(write.data ?? []).toEqual([]);
+    const read = await admin.from('courses').select('thumbnail_alt').eq('id', course(0)).single();
+    expect(read.data?.thumbnail_alt).toBe('ผู้เรียนประกอบวงจรไฟฟ้า');
+  });
   it('stores all nine focus positions and rejects invalid values on the server', async () => {
     for (const thumbnail_focus of ['top-left','top','top-right','left','center','right','bottom-left','bottom','bottom-right']) {
       const write = await actor('instructor').client.from('courses').update({ thumbnail_focus }).eq('id', course(0)).select('thumbnail_focus').single();

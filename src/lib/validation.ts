@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { thumbnailUrlSchema, thumbnailFocusSchema } from './course-thumbnail-rules';
+import { thumbnailUrlSchema, thumbnailFocusSchema, thumbnailAltSchema } from './course-thumbnail-rules';
 
 export const emailSchema = z.string().trim().email().max(255);
 export const passwordSchema = z
@@ -78,7 +78,8 @@ export const facultySchema = z.object({
 });
 
 export const courseDefSchema = z.object({
-  thumbnail_focus: thumbnailFocusSchema.default('center'),
+  thumbnail_alt: thumbnailAltSchema,
+    thumbnail_focus: thumbnailFocusSchema.default('center'),
   thumbnail_url: thumbnailUrlSchema.nullable().optional(),
   faculty_id: z.string().uuid(),
   code: z.string().trim().regex(/^[A-Z0-9-]{2,20}$/, "code_format"),

@@ -1,7 +1,7 @@
 // Pure rules for course-opening requests. UI hints only; the database function
 // request_transition() is the single authority on who may do what.
 import { z } from "zod";
-import { thumbnailUrlSchema, thumbnailFocusSchema } from './course-thumbnail-rules';
+import { thumbnailUrlSchema, thumbnailFocusSchema, thumbnailAltSchema } from './course-thumbnail-rules';
 
 export type RequestStatus = "draft" | "submitted" | "faculty_review" | "central_review" | "approved" | "returned" | "rejected";
 export type RequestAction = "submit" | "start_review" | "faculty_approve" | "central_approve" | "return" | "reject";
@@ -26,6 +26,7 @@ export const COURSE_TYPE_LABEL: Record<(typeof COURSE_TYPES)[number], { th: stri
 
 export const requestDataSchema = z
   .object({
+    thumbnail_alt: thumbnailAltSchema,
     thumbnail_focus: thumbnailFocusSchema.default('center'),
     thumbnail_url: thumbnailUrlSchema.nullable().optional(),
     code: z.string().trim().regex(/^[A-Z0-9-]{2,20}$/, "code"),
@@ -46,6 +47,7 @@ export const requestDataSchema = z
 export type RequestData = z.infer<typeof requestDataSchema>;
 
 export const FIELD_LABEL: Record<keyof RequestData, { th: string; en: string }> = {
+  thumbnail_alt: { th: 'คำอธิบายภาพปก', en: 'Cover description' },
   thumbnail_focus: { th: 'จุดโฟกัสภาพ', en: 'Image focus' },
   thumbnail_url: { th: 'ภาพหน้าปกรายวิชา', en: 'Course thumbnail' },
   code: { th: "รหัสวิชา", en: "Code" },
