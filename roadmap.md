@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## Video resume and lesson progress
+- [x] Added private per-user/lesson resume position and merged watched ranges; authenticated functions and authorized RPCs enforce isolation, validation and observer read-only access with test-account audit.
+- [x] Restore playback and show watched percentage under video and beside lesson entries; save every 10 seconds, on pause/seek and best-effort on navigation. Seeking alone adds no watched coverage; existing completion rules are unchanged.
+- [x] 20 targeted tests passed including live persistence, invalid data, isolated reads, observer/anonymous denial and direct-write protection. Signed-in browser played a 30-second WebM, saved at 6.52 seconds/20%, reloaded to the same position and displayed 20% in the outline with zero page errors. DLTV H264 playback remains subject to the previously recorded sandbox codec limitation.
+
 ## DLTV lesson 67029
 - [x] Imported original metadata, speaker attribution, cover still and original DLTV HLS into non-demo DLTV-67029; published lesson and free open 1/2569 run (2026-10-29 through 2027-10-29, matching previous imports).
 - [x] Verified authenticated course/lesson readback, enrollment RPC, cover and HLS HTTP 200, decoded video frame and playback error state; 12 player/content tests passed. Actual browser playback remains unverified because sandbox Chromium lacks H264/AAC.

@@ -24,12 +24,23 @@ export function CourseOutline({ courseId, canTeach, contentSource, isDemo }: { c
         supabase.rpc("my_course_access", { _course: courseId }),
       ]);
       if (o.error) throw o.error;
-      return { rows: (o.data ?? []) as OutlineRow[], chapters: ch.data ?? [], access: acc.data as { active: boolean; expires_at: string | null } | null };
+      const rows = (o.data ?? []) as OutlineRow[];
+      const ids = rows.filter((r) => r.lesson_kind === "video" && !r.lock_reason).map((r) => r.lesson_id);
+      const progress = ids.length ? await supabase.from("video_lesson_progress").select("lesson_id, duration_seconds, watched_ranges").in("lesson_id", ids) : null;
+      if (progress?.error) throw progress.error;
+      const percentages = new Map<string, number>();
+      for (const p of progress?.data ?? []) {
+        const ranges = String(p.watched_ranges).matchAll(/\[(\d+),(\d+)\)/g);
+        let watched = 0;
+        for (const match of ranges) watched += Number(match[2]) - Number(match[1]);
+        percentages.set(p.lesson_id, p.duration_seconds >= 1 ? Math.min(100, Math.round(watched * 1000 / Math.floor(p.duration_seconds)) / 10) : 0);
+      }
+      return { rows, percentages, chapters: ch.data ?? [], access: acc.data as { active: boolean; expires_at: string | null } | null };
     },
   });
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={friendlyError(q.error, locale)} onRetry={() => q.refetch()} />;
-  const { rows, chapters, access } = q.data!;
+  const { rows, chapters, access, percentages } = q.data!;
   const groups = [...chapters.map((c) => ({ id: c.id as string | null, title: th ? c.title_th : c.title_en || c.title_th, status: c.status })), { id: null, title: th ? "บทเรียนอื่น" : "Other lessons", status: "published" }]
     .map((g) => ({ ...g, rows: rows.filter((r) => r.chapter === g.id) })).filter((g) => g.rows.length);
   return (
@@ -56,6 +67,7 @@ export function CourseOutline({ courseId, canTeach, contentSource, isDemo }: { c
                 {r.lesson_status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง" : "Draft"}</Badge>}
               </span>
               <span className="text-xs text-muted-foreground">
+                {!r.lock_reason && percentages.has(r.lesson_id) && <span>{th ? "ดูแล้ว" : "Watched"} {percentages.get(r.lesson_id)?.toFixed(1)}% · </span>}
                 {r.lock_reason && (LOCK_LABEL[r.lock_reason]?.[locale] ?? r.lock_reason)}
                 {r.lock_reason === "not_released" && r.release_time ? ` · ${fmtBangkok(r.release_time, locale)}` : ""}
                 {!r.lock_reason && r.release_time ? `${th ? "ปล่อย" : "Released"} ${fmtBangkok(r.release_time, locale)}` : ""}

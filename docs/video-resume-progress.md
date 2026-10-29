@@ -1,0 +1,9 @@
+# Video resume and progress
+
+Learner-owned state lives in `video_lesson_progress` keyed by user and lesson. Reads use owner RLS and current lesson access; writes only through `save_video_progress`, which verifies access, non-observer status, published video kind, finite bounded times, and watched ranges. A row lock merges coverage without double counting. Authenticated server functions use the existing bearer middleware. Test-account writes use the existing audit trigger.
+
+The player restores the last position after metadata loads, saves every 10 seconds and on pause/seek, and attempts a final save on visibility/navigation. Abrupt termination or loss of connectivity may lose the latest unsaved seconds; errors provide a retry. No new offline storage or offline active-time credit is introduced. Position is separate from watched coverage, and seeking does not mark skipped seconds as watched. Completion/grading rules are unchanged; watch percentage is not proof of attention. Finished playback saves restart position zero while retaining watched coverage.
+
+Watched percentage appears below the video and in the course lesson list; account-specific query keys prevent reuse of another learner's state. Existing learners start with zero watched coverage because older analytics milestones do not contain exact watched ranges.
+
+Verification: 20 targeted tests passed, including six live persistence/authorization tests. Authenticated browser played real WebM media, paused at 6.52 seconds with 20% coverage, reloaded and resumed at 6.52 seconds; course outline read back 20%. No page errors. Temporary test users/courses were cleaned up. DLTV H264/AAC playback is still not verifiable with sandbox Chromium; the resume flow was verified using compatible WebM.

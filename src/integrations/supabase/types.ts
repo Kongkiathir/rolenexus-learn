@@ -5573,6 +5573,48 @@ export type Database = {
           },
         ]
       }
+      video_lesson_progress: {
+        Row: {
+          duration_seconds: number
+          lesson_id: string
+          position_seconds: number
+          updated_at: string
+          user_id: string
+          watched_ranges: unknown
+        }
+        Insert: {
+          duration_seconds?: number
+          lesson_id: string
+          position_seconds?: number
+          updated_at?: string
+          user_id: string
+          watched_ranges?: unknown
+        }
+        Update: {
+          duration_seconds?: number
+          lesson_id?: string
+          position_seconds?: number
+          updated_at?: string
+          user_id?: string
+          watched_ranges?: unknown
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_lesson_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_lesson_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       xapi_statements: {
         Row: {
           attempts: number
@@ -6397,6 +6439,15 @@ export type Database = {
         }
         Returns: string
       }
+      save_video_progress: {
+        Args: {
+          _duration: number
+          _lesson: string
+          _position: number
+          _ranges: Json
+        }
+        Returns: Json
+      }
       scorm_commit: { Args: { _cmi: Json; _lesson: string }; Returns: Json }
       scorm_get_attempt: { Args: { _lesson: string }; Returns: Json }
       seats_taken: { Args: { _run: string }; Returns: number }
@@ -6450,6 +6501,7 @@ export type Database = {
         Returns: undefined
       }
       verify_certificate: { Args: { _code: string }; Returns: Json }
+      video_progress_state: { Args: { _lesson: string }; Returns: Json }
       withdraw_enrollment: {
         Args: { _reason?: string; _run: string }
         Returns: Json

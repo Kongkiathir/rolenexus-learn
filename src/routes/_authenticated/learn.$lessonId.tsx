@@ -101,9 +101,9 @@ function LearnPage() {
       {l.status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง (เห็นเฉพาะผู้สอน)" : "Draft (staff only)"}</Badge>}
 
       {l.kind === "video" && (
-        l.video_url ? <VideoPlayer lessonId={l.id} src={l.video_url} isHls={/\.m3u8(\?|$)/.test(l.video_url)} readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
+        l.video_url ? <VideoPlayer key={l.id} lessonId={l.id} src={l.video_url} isHls={/\.m3u8(\?|$)/.test(l.video_url)} readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
           onPlaying={tracker.setPlaying} onProgress={(pct) => { for (const m of [25, 50, 75, TRACKING.videoCompletePct]) if (pct >= m) tracker.track("video_progress", { pct: m }, "v" + m); }} />
-        : asset?.status === "ready" && asset.stream_path ? <VideoPlayer lessonId={l.id} src={asset.stream_path} isHls readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
+        : asset?.status === "ready" && asset.stream_path ? <VideoPlayer key={l.id} lessonId={l.id} src={asset.stream_path} isHls readOnly={readOnly} onEnded={() => !readOnly && !completed && complete.mutate("video")}
           onPlaying={tracker.setPlaying} onProgress={(pct) => { for (const m of [25, 50, 75, TRACKING.videoCompletePct]) if (pct >= m) tracker.track("video_progress", { pct: m }, "v" + m); }} />
         : <div className="rounded-lg border bg-muted p-6 text-sm">{th ? "วิดีโอยังไม่พร้อมสำหรับการสตรีม" : "Video is not ready for streaming"} — <Badge variant="secondary">{MEDIA_STATUS_LABEL[asset?.status ?? "queued"]?.[locale]}</Badge>{asset?.error && <p className="mt-2 text-destructive">{asset.error}</p>}</div>
       )}

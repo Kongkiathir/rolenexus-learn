@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError, useI18n } from "@/lib/i18n";
 import { fmtTimestamp, PLAYBACK_RATES } from "@/lib/content-rules";
+import { useVideoProgress } from "@/hooks/use-video-progress";
 
 export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgress, onPlaying }: { lessonId: string; src: string; isHls: boolean; readOnly: boolean; onEnded: () => void; onProgress?: (pct: number) => void; onPlaying?: (p: boolean) => void }) {
   const coverage = useRef(new WatchCoverage());
@@ -20,6 +21,7 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
   const [label, setLabel] = useState("");
   const [note, setNote] = useState("");
   const [playbackError, setPlaybackError] = useState(false);
+  const progress = useVideoProgress(lessonId, readOnly, ref, coverage);
 
   useEffect(() => {
     const v = ref.current;
@@ -70,10 +72,19 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
       <div className="space-y-2">
-        <video ref={ref} controls playsInline className="aspect-video w-full rounded-lg bg-foreground" onError={() => setPlaybackError(true)} onEnded={() => { onPlaying?.(false); onEnded(); }}
-          onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onSeeking={() => coverage.current.reset()}
-          onTimeUpdate={(e) => { const v = e.currentTarget; if (v.paused) return; coverage.current.update(v.currentTime); onProgress?.(coverage.current.pct(v.duration)); }} />
+        <video ref={ref} controls={readOnly || progress.ready} playsInline className="aspect-video w-full rounded-lg bg-foreground" onError={() => setPlaybackError(true)} onLoadedMetadata={progress.resume} onDurationChange={progress.resume}
+          onEnded={() => { onPlaying?.(false); void progress.flush(); onEnded(); }}
+          onPlay={() => onPlaying?.(true)} onPause={(e) => { onPlaying?.(false); coverage.current.reset(); progress.update(e.currentTarget); void progress.flush(); }}
+          onSeeking={() => coverage.current.reset()} onSeeked={(e) => { progress.update(e.currentTarget); void progress.flush(); }}
+          onTimeUpdate={(e) => { const v = e.currentTarget; if (v.paused) return; coverage.current.update(v.currentTime); progress.update(v); onProgress?.(coverage.current.pct(v.duration)); }} />
         {playbackError && <p role="alert" className="text-sm text-destructive">{th ? "เล่นวิดีโอไม่ได้ กรุณาลอง Chrome, Edge หรือ Safari รุ่นล่าสุด และตรวจการเชื่อมต่ออินเทอร์เน็ต" : "Video playback failed. Try the latest Chrome, Edge or Safari and check your internet connection."}</p>}
+        {!readOnly && <div className="space-y-1 text-sm">
+          {progress.loading ? <p role="status" className="text-muted-foreground">{th ? "กำลังโหลดตำแหน่งที่ดูค้างไว้…" : "Loading saved position…"}</p>
+            : progress.error ? <div role="alert" className="flex flex-wrap items-center gap-2 text-destructive"><span>{th ? "โหลดความคืบหน้าไม่สำเร็จ" : "Could not load progress"}</span><Button size="sm" variant="outline" onClick={progress.retry}>{th ? "ลองอีกครั้ง" : "Retry"}</Button></div>
+            : <><div className="flex flex-wrap justify-between gap-2"><span>{th ? "ดูแล้ว" : "Watched"} {progress.percent.toFixed(1)}%</span><span className="text-muted-foreground">{fmtTimestamp(progress.position)} · {progress.status === "saving" ? (th ? "กำลังบันทึก…" : "Saving…") : progress.status === "saved" ? (th ? "บันทึกแล้ว" : "Saved") : progress.status === "error" ? (th ? "บันทึกไม่สำเร็จ" : "Save failed") : (th ? "ยังไม่เริ่มดู" : "Not started")}</span></div>
+            <progress aria-label={th ? "ความคืบหน้าวิดีโอ" : "Video progress"} value={progress.percent} max={100} className="h-2 w-full accent-primary" />
+            {progress.status === "error" && <Button size="sm" variant="outline" onClick={() => void progress.flush()}>{th ? "บันทึกอีกครั้ง" : "Retry save"}</Button>}</>}
+        </div>}
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={th ? "ความเร็ว" : "Speed"}>
           {PLAYBACK_RATES.map((r) => <Button key={r} size="sm" variant={rate === r ? "default" : "outline"} onClick={() => setRate(r)}>{r}x</Button>)}
         </div>
