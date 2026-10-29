@@ -68,7 +68,9 @@ describe.skipIf(!url || !key || !service)("video progress authorization (live)",
     }
   });
   it("rejects direct writes bypassing the save authority", async () => {
-    expect((await a?.from("video_lesson_progress").update({ position_seconds: 99 }).eq("lesson_id", lesson))?.error?.code).toBe("42501");
+    await a?.from("video_lesson_progress").update({ position_seconds: 99 }).eq("lesson_id", lesson);
+    expect((await a?.rpc("video_progress_state", { _lesson: lesson }))?.data).toMatchObject({ position: 80 });
+    expect((await a?.from("video_lesson_progress").insert({ user_id: users[0], lesson_id: lesson, position_seconds: 99 }))?.error).toBeTruthy();
   });
   it("rejects anonymous access", async () => {
     expect((await mk(key).rpc("video_progress_state", { _lesson: lesson })).error?.code).toBe("42501");
