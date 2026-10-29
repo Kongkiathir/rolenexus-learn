@@ -1,5 +1,9 @@
 # RUS-EdX Roadmap
 
+## DLTV lesson 108850
+- [ ] Verify original metadata/video and create an attributed, non-demo course with an open free run.
+- [ ] Verify authenticated lesson readback, source availability and player state; report playback verification limits.
+
 ## DLTV lesson 66950
 - [x] Inspect source metadata and HLS/MP4 responses; preserve DLTV attribution and use an original-video still as cover.
 - [x] Create non-demo DLTV-66950 course, published video lesson and open free run through the authenticated committee admin and existing RLS; enrollment RPC succeeded.
