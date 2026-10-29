@@ -22,7 +22,7 @@ describe.skipIf(!url || !key || !service)("video progress authorization (live)",
     if (c.error) throw c.error; course = c.data.id;
     const l = await admin.from("lessons").insert({ course_id: course, title_th: "วิดีโอทดสอบ", title_en: "Video test", kind: "video", status: "published", is_demo: true }).select("id").single();
     if (l.error) throw l.error; lesson = l.data.id;
-    const r = await admin.from("course_runs").insert({ course_id: course, term: `T-${tag}`, starts_on: "2026-10-29", ends_on: "2027-10-29", status: "open", access: "free", is_demo: true }).select("id").single();
+    const r = await admin.from("course_runs").insert({ course_id: course, term: "1/2569", starts_on: "2026-10-29", ends_on: "2027-10-29", status: "open", access: "free", is_demo: true }).select("id").single();
     if (r.error) throw r.error; run = r.data.id;
     for (const [i, client] of [a, b, obs].entries()) {
       const email = `test-vp-${tag}-${i}@test.invalid`; const password = crypto.randomUUID();

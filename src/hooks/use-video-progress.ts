@@ -20,6 +20,7 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
   const dirty = useRef(false);
   const saving = useRef(false);
   const mounted = useRef(true);
+  const snapshot = useRef<{ position: number; duration: number; ranges: number[][] } | null>(null);
   const resume = useCallback(() => {
     const v = video.current;
     if (readOnly || restored.current || !q.data || !v || !Number.isFinite(v.duration) || v.duration < 1) return;
@@ -35,8 +36,9 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
 
   const flush = useCallback(async () => {
     const v = video.current;
-    if (readOnly || !restored.current || !dirty.current || saving.current || !v || !Number.isFinite(v.duration) || v.duration < 1) return;
-    const payload = { lessonId, position: v.ended ? 0 : v.currentTime, duration: v.duration, ranges: coverage.current.ranges() };
+    if (v && Number.isFinite(v.duration) && v.duration >= 1) snapshot.current = { position: v.ended ? 0 : v.currentTime, duration: v.duration, ranges: coverage.current.ranges() };
+    if (readOnly || !restored.current || !dirty.current || saving.current || !snapshot.current) return;
+    const payload = { lessonId, ...snapshot.current };
     dirty.current = false;
     saving.current = true;
     if (mounted.current) setStatus("saving");
@@ -55,19 +57,21 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
     mounted.current = true;
     const interval = window.setInterval(() => void latestFlush.current(), 10000);
     const hide = () => { if (document.visibilityState === "hidden") void latestFlush.current(); };
+    const leave = () => void latestFlush.current();
     document.addEventListener("visibilitychange", hide);
-    window.addEventListener("pagehide", hide);
+    window.addEventListener("pagehide", leave);
     return () => {
       void latestFlush.current();
       mounted.current = false;
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", hide);
-      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pagehide", leave);
     };
   }, []);
   const update = (v: HTMLVideoElement) => {
     if (readOnly || !restored.current) return;
     dirty.current = true;
+    if (Number.isFinite(v.duration) && v.duration >= 1) snapshot.current = { position: v.ended ? 0 : v.currentTime, duration: v.duration, ranges: coverage.current.ranges() };
     setPosition(v.currentTime);
     setPercent(coverage.current.pct(v.duration));
   };
