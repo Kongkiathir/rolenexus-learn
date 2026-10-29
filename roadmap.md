@@ -1,8 +1,8 @@
 # RUS-EdX Roadmap
 
 ## DLTV lesson 58989
-- [ ] Import source metadata, attributed video and cover into a real course with an open free run.
-- [ ] Verify authenticated readback and video source; report actual playback verification limits.
+- [x] Imported original metadata, speaker attribution, extracted cover and original DLTV HLS into non-demo DLTV-58989; published lesson and open free 1/2569 run with the previous imports' one-year dates. Authenticated RLS writes and enrollment RPC succeeded.
+- [x] Verified signed-in course/lesson readback, cover and stream HTTP 200, video frame decoding and unsupported-codec error state. Actual browser playback remains unverified because sandbox Chromium lacks H264/AAC.
 
 ## DLTV lesson 108850
 - [x] Imported original metadata, speaker attribution, extracted cover and DLTV HLS link into non-demo DLTV-108850; published lesson and open free 1/2569 run, same one-year dates as the previous import. Authenticated RLS writes and enrollment RPC succeeded.
