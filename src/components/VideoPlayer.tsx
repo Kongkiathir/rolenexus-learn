@@ -24,10 +24,11 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
     const v = ref.current;
     if (!v) return;
     let hls: { destroy: () => void } | null = null;
+    let disposed = false;
     if (isHls && !v.canPlayType("application/vnd.apple.mpegurl")) {
-      void import("hls.js").then(({ default: Hls }) => { if (Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); hls = h; } });
+      void import("hls.js").then(({ default: Hls }) => { if (!disposed && Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); hls = h; } });
     } else v.src = src;
-    return () => hls?.destroy();
+    return () => { disposed = true; hls?.destroy(); };
   }, [src, isHls]);
   useEffect(() => { if (ref.current) ref.current.playbackRate = rate; }, [rate]);
 
