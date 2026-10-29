@@ -19,14 +19,22 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
   const [rate, setRate] = useState(1);
   const [label, setLabel] = useState("");
   const [note, setNote] = useState("");
+  const [playbackError, setPlaybackError] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    setPlaybackError(false);
     let hls: { destroy: () => void } | null = null;
     let disposed = false;
     if (isHls && !v.canPlayType("application/vnd.apple.mpegurl")) {
-      void import("hls.js").then(({ default: Hls }) => { if (!disposed && Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); hls = h; } });
+      void import("hls.js").then(({ default: Hls }) => {
+        if (disposed) return;
+        if (!Hls.isSupported()) { setPlaybackError(true); return; }
+        const h = new Hls();
+        h.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal && !disposed) setPlaybackError(true); });
+        h.loadSource(src); h.attachMedia(v); hls = h;
+      }).catch(() => { if (!disposed) setPlaybackError(true); });
     } else v.src = src;
     return () => { disposed = true; hls?.destroy(); };
   }, [src, isHls]);
@@ -62,9 +70,10 @@ export function VideoPlayer({ lessonId, src, isHls, readOnly, onEnded, onProgres
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
       <div className="space-y-2">
-        <video ref={ref} controls playsInline className="aspect-video w-full rounded-lg bg-foreground" onEnded={() => { onPlaying?.(false); onEnded(); }}
+        <video ref={ref} controls playsInline className="aspect-video w-full rounded-lg bg-foreground" onError={() => setPlaybackError(true)} onEnded={() => { onPlaying?.(false); onEnded(); }}
           onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onSeeking={() => coverage.current.reset()}
           onTimeUpdate={(e) => { const v = e.currentTarget; if (v.paused) return; coverage.current.update(v.currentTime); onProgress?.(coverage.current.pct(v.duration)); }} />
+        {playbackError && <p role="alert" className="text-sm text-destructive">{th ? "เล่นวิดีโอไม่ได้ กรุณาลอง Chrome, Edge หรือ Safari รุ่นล่าสุด และตรวจการเชื่อมต่ออินเทอร์เน็ต" : "Video playback failed. Try the latest Chrome, Edge or Safari and check your internet connection."}</p>}
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={th ? "ความเร็ว" : "Speed"}>
           {PLAYBACK_RATES.map((r) => <Button key={r} size="sm" variant={rate === r ? "default" : "outline"} onClick={() => setRate(r)}>{r}x</Button>)}
         </div>
