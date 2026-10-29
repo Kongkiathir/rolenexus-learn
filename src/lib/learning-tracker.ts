@@ -24,6 +24,18 @@ export class WatchCoverage {
     this.last = t;
   }
   reset() { this.last = null; }
+  restore(ranges: number[][]) {
+    for (const [a, b] of ranges) for (let s = a; s < b; s++) this.seen.add(s);
+  }
+  ranges(): number[][] {
+    const result: number[][] = [];
+    for (const s of [...this.seen].sort((a, b) => a - b)) {
+      const last = result[result.length - 1];
+      if (last && last[1] === s) last[1] = s + 1;
+      else result.push([s, s + 1]);
+    }
+    return result;
+  }
   pct(duration: number) {
     if (!duration || !Number.isFinite(duration)) return 0;
     return Math.min(100, Math.round((this.seen.size / Math.floor(duration)) * 1000) / 10);
