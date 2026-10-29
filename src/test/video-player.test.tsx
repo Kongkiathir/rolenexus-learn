@@ -13,6 +13,7 @@ vi.mock('hls.js', () => ({ default: class {
 vi.mock('@/lib/i18n', () => ({ useI18n: () => ({ locale: 'th' }), friendlyError: String }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
 vi.mock('@/hooks/use-account', () => ({ useAccount: () => ({ data: null }) }));
+vi.mock('@/integrations/supabase/auth-middleware', () => ({ requireSupabaseAuth: {} }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn, createServerFn: () => ({ middleware() { return this; }, inputValidator() { return this; }, handler(fn: unknown) { return fn; } }) }));
 afterEach(() => { cleanup(); hls.instances.length = 0; });
 

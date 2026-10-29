@@ -18,9 +18,9 @@ describe.skipIf(!url || !key || !service)("video progress authorization (live)",
     if (!admin || !a || !b || !obs) return;
     const f = await admin.from("faculties").insert({ code: `VP-${tag}`, name_th: "ทดสอบวิดีโอ", name_en: "Video test", is_demo: true }).select("id").single();
     if (f.error) throw f.error; faculty = f.data.id;
-    const c = await admin.from("courses").insert({ faculty_id: faculty, code: `VP-${tag}`, title_th: "ทดสอบการเล่นต่อ", is_demo: true }).select("id").single();
+    const c = await admin.from("courses").insert({ faculty_id: faculty, code: `VP-${tag}`, title_th: "ทดสอบการเล่นต่อ", title_en: "Resume test", is_demo: true }).select("id").single();
     if (c.error) throw c.error; course = c.data.id;
-    const l = await admin.from("lessons").insert({ course_id: course, title_th: "วิดีโอทดสอบ", kind: "video", status: "published", is_demo: true }).select("id").single();
+    const l = await admin.from("lessons").insert({ course_id: course, title_th: "วิดีโอทดสอบ", title_en: "Video test", kind: "video", status: "published", is_demo: true }).select("id").single();
     if (l.error) throw l.error; lesson = l.data.id;
     const r = await admin.from("course_runs").insert({ course_id: course, term: `T-${tag}`, starts_on: "2026-10-29", ends_on: "2027-10-29", status: "open", access: "free", is_demo: true }).select("id").single();
     if (r.error) throw r.error; run = r.data.id;
