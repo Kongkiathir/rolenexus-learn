@@ -1,9 +1,9 @@
 # RUS-EdX Roadmap
 
 ## DLTV lesson 66950
-- [ ] Inspect source metadata and playable video; preserve DLTV attribution.
-- [ ] Create a real course and published lesson using existing authorization and content rules.
-- [ ] Verify signed-in course access and actual video playback; report source/provider blockers.
+- [x] Inspect source metadata and HLS/MP4 responses; preserve DLTV attribution and use an original-video still as cover.
+- [x] Create non-demo DLTV-66950 course, published video lesson and open free run through the authenticated committee admin and existing RLS; enrollment RPC succeeded.
+- [x] Verify signed-in course/lesson readback and error state; 22 tests passed including live permissions. Stream HTTP 200 and ffmpeg decoding confirmed. Actual browser playback remains unverified: sandbox Chromium lacks both H264 and AAC codecs (MediaSource reports false).
 
 ## Course cover focus
 - [x] Persist validated cover focus with existing course permissions and immutable request revisions (0046).
