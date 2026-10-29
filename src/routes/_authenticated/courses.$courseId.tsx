@@ -46,7 +46,7 @@ function CoursePage() {
       const { data: u } = await supabase.auth.getUser();
       const uid = u.user!.id;
       const [course, teach, submit] = await Promise.all([
-        supabase.from("courses").select("id, code, title_th, title_en, thumbnail_url, thumbnail_focus, thumbnail_alt, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
+        supabase.from("courses").select("id, code, title_th, title_en, description, thumbnail_url, thumbnail_focus, thumbnail_alt, is_demo, is_public_preview, content_source").eq("id", courseId).maybeSingle(),
                 supabase.rpc("can_teach_course", { _uid: uid, _course: courseId }),
         supabase.rpc("can_submit_course", { _uid: uid, _course: courseId }),
       ]);
@@ -101,6 +101,7 @@ function CoursePage() {
         {course.is_demo && <DemoBadge />}
       </div>
       <h1 className="mt-1 text-3xl font-bold text-brand-ink">{pick(course.title_th, course.title_en)}</h1>
+      {course.description && <p className="mt-3 whitespace-pre-wrap text-sm text-muted-foreground">{course.description}</p>}
       <a href={`/community/${courseId}`} className="mt-2 inline-block text-sm font-medium text-brand-ink underline">ประกาศ · ถาม-ตอบ · แชต</a>
       {readOnly && <p className="mt-4 rounded-md border border-info/40 bg-info/10 p-3 text-sm">{t("observer_note")}</p>}
       {formErr && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{formErr}</p>}
@@ -108,7 +109,7 @@ function CoursePage() {
 
       <CourseStructurePanel courseId={courseId} canTeach={canTeach} uid={q.data.uid} />
 
-      <CourseOutline courseId={courseId} canTeach={canTeach} contentSource={course.content_source} />
+      <CourseOutline courseId={courseId} canTeach={canTeach} contentSource={course.content_source} isDemo={course.is_demo} />
 
       <CourseAssessments courseId={courseId} canTeach={canTeach} />
 

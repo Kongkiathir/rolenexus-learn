@@ -12,7 +12,7 @@ import { KIND_LABEL, LOCK_LABEL } from "@/lib/content-rules";
 export type OutlineRow = { lesson_id: string; chapter: string | null; t_th: string; t_en: string; sort_order: number; lesson_kind: string; lesson_status: string;
   release_time: string | null; prereq: string | null; block: string | null; origin: string; lock_reason: string | null; completed: boolean };
 
-export function CourseOutline({ courseId, canTeach, contentSource }: { courseId: string; canTeach: boolean; contentSource: string }) {
+export function CourseOutline({ courseId, canTeach, contentSource, isDemo }: { courseId: string; canTeach: boolean; contentSource: string; isDemo: boolean }) {
   const { locale } = useI18n();
   const th = locale === "th";
   const q = useQuery({
@@ -37,8 +37,8 @@ export function CourseOutline({ courseId, canTeach, contentSource }: { courseId:
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold">{th ? "บทเรียน" : "Lessons"}</h2>
         <div className="flex items-center gap-2 text-sm">
-          {contentSource === "demo" ? <><DemoBadge /> <span className="text-muted-foreground">{th ? "เนื้อหาจำลอง (ยังไม่เชื่อมระบบจัดการเนื้อหา)" : "Demo content (content system not connected)"}</span></>
-            : <Badge>{th ? "ซิงก์จากระบบจัดการเนื้อหา" : "Synced from content system"}</Badge>}
+          {isDemo && <DemoBadge />}
+          <Badge variant="outline">{contentSource === "openedx" ? (th ? "ซิงก์จากระบบจัดการเนื้อหา" : "Synced from content system") : (th ? "บทเรียนในระบบ" : "Portal lessons")}</Badge>
           {canTeach && <Button asChild size="sm" variant="outline"><Link to="/workspace/$courseId" params={{ courseId }}>{th ? "Course Workspace" : "Course Workspace"}</Link></Button>}
         </div>
       </div>
