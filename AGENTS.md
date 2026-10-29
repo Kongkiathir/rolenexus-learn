@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Video resume is per-user/lesson through authenticated functions and authorized database RPCs; watched ranges are merged separately from the seek position and never alter grading/completion. Why: private cross-device resume without crediting skipped segments.
 - Display aliases: presentation-labels.ts; retain IDs. Why: preserve history.
 - OG: auth, HTTPS allowlist, checked redirects, bounded fetches, no credentials. Why: prevent SSRF.
 - Covers: shared frame, validated focus/alt via course RLS/revision snapshots. Why: consistent safe crop.
