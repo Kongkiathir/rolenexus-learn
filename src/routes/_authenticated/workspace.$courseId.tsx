@@ -61,7 +61,7 @@ function WorkspacePage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><Link to="/courses/$courseId" params={{ courseId }} className="text-sm text-muted-foreground hover:text-brand-ink">{c.code}</Link>
           <h1 className="font-display text-2xl font-bold text-brand-ink">Course Workspace · {th ? c.title_th : c.title_en}</h1></div>
-        <div className="flex items-center gap-2 text-sm">{studio ? <Badge>{th ? "ระบบจัดการเนื้อหา" : "Content system"}</Badge> : <><DemoBadge /> Demo Content Adapter</>}</div>
+        <div className="flex items-center gap-2 text-sm">{c.is_demo && <DemoBadge />}<Badge>{studio ? (th ? "ระบบจัดการเนื้อหา" : "Content system") : (th ? "บทเรียนในระบบ" : "Portal lessons")}</Badge></div>
       </div>
       {studio && <p className="rounded-md border bg-muted p-3 text-sm">{th ? "โครงสร้างและเนื้อหาเป็นของระบบต้นทาง (ซิงก์ทางเดียวเข้าพอร์ทัล) แก้ไขที่ต้นทางแล้วกดซิงก์ใหม่ พอร์ทัลเก็บเฉพาะข้อมูลของผู้เรียน (โน้ต bookmark annotation ความก้าวหน้า)" : "Structure and content are owned by the source system (one-way sync into the portal). Edit at the source and re-sync; the portal owns only learner data."}</p>}
       <Tabs defaultValue="structure">
