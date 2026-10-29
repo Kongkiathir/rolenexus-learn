@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## DLTV lesson 66950
+- [ ] Inspect source metadata and playable video; preserve DLTV attribution.
+- [ ] Create a real course and published lesson using existing authorization and content rules.
+- [ ] Verify signed-in course access and actual video playback; report source/provider blockers.
+
 ## Course cover focus
 - [x] Persist validated cover focus with existing course permissions and immutable request revisions (0046).
 - [x] Add nine-position focus selector and live 16:9 preview across upload/edit surfaces and all covers.
