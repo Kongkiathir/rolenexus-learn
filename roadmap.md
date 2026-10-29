@@ -1,5 +1,10 @@
 # RUS-EdX Roadmap
 
+## Video resume and lesson progress
+- [ ] Add private per-learner persistent video position and watched coverage with authorized saves.
+- [ ] Resume playback and show watched percentage without treating seeking as completion.
+- [ ] Test persistence, invalid input and permissions; verify signed-in UI.
+
 ## DLTV lesson 67029
 - [x] Imported original metadata, speaker attribution, cover still and original DLTV HLS into non-demo DLTV-67029; published lesson and free open 1/2569 run (2026-10-29 through 2027-10-29, matching previous imports).
 - [x] Verified authenticated course/lesson readback, enrollment RPC, cover and HLS HTTP 200, decoded video frame and playback error state; 12 player/content tests passed. Actual browser playback remains unverified because sandbox Chromium lacks H264/AAC.
