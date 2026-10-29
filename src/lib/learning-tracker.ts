@@ -25,7 +25,10 @@ export class WatchCoverage {
   }
   reset() { this.last = null; }
   restore(ranges: number[][]) {
-    for (const [a, b] of ranges) for (let s = a; s < b; s++) this.seen.add(s);
+    for (const [a, b] of ranges) {
+      if (a === undefined || b === undefined) continue;
+      for (let s = a; s < b; s++) this.seen.add(s);
+    }
   }
   ranges(): number[][] {
     const result: number[][] = [];
