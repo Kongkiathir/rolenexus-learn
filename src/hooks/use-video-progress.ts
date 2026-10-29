@@ -17,6 +17,7 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
   const [position, setPosition] = useState(0);
   const [status, setStatus] = useState<"saved" | "saving" | "error" | "idle">("idle");
   const restored = useRef(false);
+  const [ready, setReady] = useState(readOnly);
   const dirty = useRef(false);
   const saving = useRef(false);
   const mounted = useRef(true);
@@ -28,6 +29,7 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
     coverage.current.reset();
     v.currentTime = Math.min(q.data.position, Math.max(0, v.duration - 0.25));
     restored.current = true;
+    setReady(true);
     setPercent(coverage.current.pct(v.duration));
     setPosition(v.currentTime);
     setStatus(q.data.duration ? "saved" : "idle");
@@ -75,5 +77,5 @@ export function useVideoProgress(lessonId: string, readOnly: boolean, video: Ref
     setPosition(v.currentTime);
     setPercent(coverage.current.pct(v.duration));
   };
-  return { percent, position, status, ready: readOnly || restored.current, loading: !readOnly && (!uid || q.isPending), error: q.error, retry: () => q.refetch(), resume, update, flush };
+  return { percent, position, status, ready, loading: !readOnly && (!uid || q.isPending), error: q.error, retry: () => q.refetch(), resume, update, flush };
 }
