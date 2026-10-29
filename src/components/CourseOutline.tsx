@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, Lock } from "lucide-react";
+import { CheckCircle2, Lock, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DemoBadge, EmptyState, ErrorState, LoadingState } from "@/components/states";
@@ -59,15 +59,22 @@ export function CourseOutline({ courseId, canTeach, contentSource, isDemo }: { c
           <h3 className="border-b px-4 py-2 font-semibold">{g.title} {g.status !== "published" && <Badge variant="secondary">{th ? "ฉบับร่าง" : "Draft"}</Badge>}</h3>
           <ul className="divide-y">{g.rows.map((r) => (
             <li key={r.lesson_id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-              <span className="flex items-center gap-2">
+              <span className="flex flex-wrap items-center gap-2">
                 {r.completed ? <CheckCircle2 className="h-4 w-4 text-brand-ink" /> : r.lock_reason ? <Lock className="h-4 w-4 text-muted-foreground" /> : <span className="h-4 w-4" />}
                 {r.lock_reason ? <span className="text-muted-foreground">{th ? r.t_th : r.t_en || r.t_th}</span>
                   : <Link to="/learn/$lessonId" params={{ lessonId: r.lesson_id }} className="font-medium hover:text-brand-ink">{th ? r.t_th : r.t_en || r.t_th}</Link>}
                 <Badge variant="outline">{KIND_LABEL[r.lesson_kind]?.[locale] ?? r.lesson_kind}</Badge>
                 {r.lesson_status === "draft" && <Badge variant="secondary">{th ? "ฉบับร่าง" : "Draft"}</Badge>}
               </span>
-              <span className="text-xs text-muted-foreground">
-                {!r.lock_reason && percentages.has(r.lesson_id) && <span>{th ? "ดูแล้ว" : "Watched"} {percentages.get(r.lesson_id)?.toFixed(1)}% · </span>}
+              <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                {r.lesson_kind === "video" && !r.lock_reason && (
+                  <Button asChild size="sm" aria-label={th ? `เปิดวิดีโอ: ${r.t_th}` : `Watch video: ${r.t_en || r.t_th}`}>
+                    <Link to="/learn/$lessonId" params={{ lessonId: r.lesson_id }}>
+                      <Play className="h-4 w-4" aria-hidden="true" />{th ? "เปิดวิดีโอ" : "Watch video"}
+                    </Link>
+                  </Button>
+                )}
+                {!r.lock_reason && percentages.has(r.lesson_id) && <span>{th ? "ดูแล้ว" : "Watched"} {percentages.get(r.lesson_id)?.toFixed(1)}%{!r.lesson_kind.startsWith("video") ? " · " : ""}</span>}
                 {r.lock_reason && (LOCK_LABEL[r.lock_reason]?.[locale] ?? r.lock_reason)}
                 {r.lock_reason === "not_released" && r.release_time ? ` · ${fmtBangkok(r.release_time, locale)}` : ""}
                 {!r.lock_reason && r.release_time ? `${th ? "ปล่อย" : "Released"} ${fmtBangkok(r.release_time, locale)}` : ""}
