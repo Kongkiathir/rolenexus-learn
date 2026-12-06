@@ -7,6 +7,9 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 
+// Where the browser bundle ends up: Cloudflare build (Lovable) -> dist/client; Node server build (VPS) -> .output/public
+const clientOut = process.env.NITRO_PRESET === "node-server" ? ".output/public" : "dist/client";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -21,11 +24,11 @@ export default defineConfig({
         registerType: "autoUpdate",
         manifest: false, // public/manifest.webmanifest
         filename: "sw.js",
-        outDir: "dist/client", // the static (browser) output served at "/"
+        outDir: clientOut, // the static (browser) output served at "/"
         devOptions: { enabled: false },
         workbox: {
           // app shell only — personal data lives in per-account IndexedDB, never in these caches
-          globDirectory: "dist/client",
+          globDirectory: clientOut,
           globPatterns: ["**/*.{js,mjs,css,woff2,ttf,png,svg,ico,webmanifest}"],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: null,
