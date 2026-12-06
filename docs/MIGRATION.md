@@ -12,6 +12,9 @@
 สั่ง export ใหม่ได้วันละ 1 ครั้ง
 
 ## 2. สร้าง Supabase project ใหม่
+> ✅ สร้างแล้ว 6 ธ.ค. 2569: project `rus-edx` · ref `trwyvsotmdurvclldkll` · Southeast Asia (Singapore) · PostgreSQL 17.12 · extensions vector/pg_cron/pgcrypto พร้อมใช้
+> ✅ ตั้งแล้ว: Site URL `https://rus-edx.site`, Redirect URLs `https://rus-edx.site/**`, `https://www.rus-edx.site/**`, `http://localhost:3000/**`
+> ⚠️ Free plan: project จะถูก pause อัตโนมัติเมื่อไม่มีการใช้งานราว 1 สัปดาห์, Storage 1 GB, และ leaked-password protection ใช้ได้เฉพาะ Pro — ก่อนเปิดใช้งานจริงควรอัปเกรดเป็น Pro
 - supabase.com → New project → Region: Tokyo (ap-northeast-1) หรือ Singapore, Postgres 17
 - จดค่า: Project URL, anon/publishable key, service_role/secret key, รหัสผ่านฐานข้อมูล
 - Connection string: Connect → **Session pooler** (port 5432)
