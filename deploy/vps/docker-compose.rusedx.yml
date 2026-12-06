@@ -1,5 +1,5 @@
 # RUS-EdX overrides for the official self-hosted Supabase compose.
-# - Publish ports on 127.0.0.1 only: Docker-published ports bypass ufw, and Caddy is the only public entry.
+# - Publish ports on 127.0.0.1 only (54322/56543: this host already runs Postgres on 5432): Docker-published ports bypass ufw, and Caddy is the only public entry.
 # - Google sign-in and the leaked-password check (GOOGLE_* / values in .env).
 services:
   api-gw:
@@ -7,8 +7,8 @@ services:
       - "127.0.0.1:8000:8000/tcp"
   supavisor:
     ports: !override
-      - "127.0.0.1:5432:5432"
-      - "127.0.0.1:6543:6543"
+      - "127.0.0.1:54322:5432"
+      - "127.0.0.1:56543:6543"
   auth:
     environment:
       GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${GOOGLE_ENABLED}

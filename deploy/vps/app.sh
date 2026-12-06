@@ -6,7 +6,7 @@ set -euo pipefail
 DOMAIN="rus-edx.site"
 [ "${1:-}" = "--domain" ] && DOMAIN="$2"
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-SB=/srv/supabase
+SB=/srv/rus-edx/supabase
 cd "$REPO_DIR"
 sbenv() { grep "^$1=" "$SB/.env" | head -1 | cut -d= -f2-; }
 

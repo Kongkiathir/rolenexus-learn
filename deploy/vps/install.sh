@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
 # RUS-EdX — one-time VPS setup (Ubuntu 24.04, run as root from the repo checkout).
 #
-#   bash deploy/vps/install.sh [--domain rus-edx.site] [--data-disk /dev/vdb]
+#   bash deploy/vps/install.sh [--domain rus-edx.site]
 #
-# Installs: Docker + self-hosted Supabase (in /srv/supabase), Caddy (HTTPS), Node 22,
-# postgresql-client-17, ufw. Then builds and starts the app (deploy/vps/app.sh).
-#
-# --data-disk formats the given disk ONLY if it has no filesystem yet, then mounts it at /srv.
+# Safe on a shared server: installs only what is missing (Docker, Caddy, Node 22, postgresql-client-17),
+# puts self-hosted Supabase in /srv/rus-edx/supabase, adds ONE Caddy site file
+# (/etc/caddy/sites/rus-edx.caddy), never rewrites the main Caddyfile, never touches ufw or disks.
 set -euo pipefail
 
 DOMAIN="rus-edx.site"
-DATA_DISK=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --domain) DOMAIN="$2"; shift 2 ;;
-    --data-disk) DATA_DISK="$2"; shift 2 ;;
     *) echo "unknown option $1" >&2; exit 1 ;;
   esac
 done
@@ -22,33 +19,15 @@ done
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 
-# ---------------------------------------------------------------- 1. data disk
-if [ -n "$DATA_DISK" ]; then
-  log "Data disk $DATA_DISK -> /srv"
-  if findmnt -n /srv >/dev/null; then
-    echo "/srv is already mounted — skipping"
-  else
-    if [ -n "$(blkid -o value -s TYPE "$DATA_DISK" 2>/dev/null)" ]; then
-      echo "$DATA_DISK already has a filesystem — NOT formatting; mounting it as-is"
-    else
-      if lsblk -n -o NAME "$DATA_DISK" | tail -n +2 | grep -q .; then
-        echo "$DATA_DISK has partitions — refusing to format" >&2; exit 1
-      fi
-      mkfs.ext4 -L srv "$DATA_DISK"
-    fi
-    mkdir -p /srv
-    uuid="$(blkid -o value -s UUID "$DATA_DISK")"
-    grep -q "$uuid" /etc/fstab || echo "UUID=$uuid /srv ext4 defaults,nofail 0 2" >> /etc/fstab
-    mount /srv
-  fi
-fi
-mkdir -p /srv
+mkdir -p /srv/rus-edx
+avail_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
+[ "$avail_gb" -ge 10 ] || { echo "Need >=10 GB free on / (have ${avail_gb} GB)" >&2; exit 1; }
 
 # ---------------------------------------------------------------- 2. packages
 log "System packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q ca-certificates curl gnupg git jq openssl ufw debian-keyring debian-archive-keyring apt-transport-https
+apt-get install -y -q ca-certificates curl gnupg git jq openssl debian-keyring debian-archive-keyring apt-transport-https
 
 if ! command -v caddy >/dev/null; then
   curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
@@ -63,18 +42,19 @@ if ! command -v node >/dev/null || [ "$(node -v | cut -c2- | cut -d. -f1)" -lt 2
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 fi
 apt-get update -q
-apt-get install -y -q caddy postgresql-client-17 nodejs
+need=""; command -v caddy >/dev/null || need="$need caddy"
+command -v node >/dev/null || need="$need nodejs"
+dpkg -s postgresql-client-17 >/dev/null 2>&1 || need="$need postgresql-client-17"
+[ -n "$need" ] && apt-get install -y -q $need
+command -v docker >/dev/null || { curl -fsSL https://get.docker.com | sh; }
 
-# ---------------------------------------------------------------- 3. firewall
-log "Firewall: allow SSH, HTTP, HTTPS only"
-ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443 >/dev/null
-ufw --force enable
+# Firewall is left untouched (shared server). Supabase ports are bound to 127.0.0.1 only.
 
 # ---------------------------------------------------------------- 4. Supabase
-SB=/srv/supabase
+SB=/srv/rus-edx/supabase
 if [ ! -f "$SB/.env" ]; then
   log "Self-hosted Supabase (official setup.sh) -> $SB"
-  cd /srv
+  cd /srv/rus-edx
   curl -fsSL https://raw.githubusercontent.com/supabase/supabase/master/docker/setup.sh -o /tmp/supabase-setup.sh
   sh /tmp/supabase-setup.sh -y -p supabase
 fi
@@ -108,7 +88,12 @@ docker compose ps --format 'table {{.Name}}\t{{.Status}}'
 
 # ---------------------------------------------------------------- 5. Caddy
 log "Caddy reverse proxy"
-sed "s/__DOMAIN__/$DOMAIN/g" "$REPO_DIR/deploy/vps/Caddyfile" > /etc/caddy/Caddyfile
+mkdir -p /etc/caddy/sites
+grep -q 'import /etc/caddy/sites/\*' /etc/caddy/Caddyfile 2>/dev/null || {
+  [ -s /etc/caddy/Caddyfile ] && { echo "Main Caddyfile has no 'import /etc/caddy/sites/*' line — add it, then re-run" >&2; exit 1; }
+  echo 'import /etc/caddy/sites/*.caddy' > /etc/caddy/Caddyfile; }
+[ -f /etc/caddy/sites/rus-edx.caddy ] && cp /etc/caddy/sites/rus-edx.caddy "/etc/caddy/sites/rus-edx.caddy.bak-$(date +%Y%m%dT%H%M%S)" 2>/dev/null || true
+sed "s/__DOMAIN__/$DOMAIN/g" "$REPO_DIR/deploy/vps/rus-edx.caddy" > /etc/caddy/sites/rus-edx.caddy
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl enable --now caddy
 systemctl reload caddy

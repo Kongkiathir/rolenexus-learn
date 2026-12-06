@@ -1,6 +1,4 @@
-{
-	email admin@__DOMAIN__
-}
+# Imported by the main /etc/caddy/Caddyfile (import /etc/caddy/sites/*.caddy). No global options here.
 
 __DOMAIN__ {
 	encode zstd gzip
