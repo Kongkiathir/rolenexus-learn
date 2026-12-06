@@ -56,7 +56,7 @@ if [ ! -f "$SB/.env" ]; then
   log "Self-hosted Supabase (official setup.sh) -> $SB"
   cd /srv/rus-edx
   curl -fsSL https://raw.githubusercontent.com/supabase/supabase/master/docker/setup.sh -o /tmp/supabase-setup.sh
-  sh /tmp/supabase-setup.sh -y -p supabase
+  sh /tmp/supabase-setup.sh -y -p supabase | grep -avE 'KEY|SECRET|PASSWORD|TOKEN|JWT|"k":|"d":'
 fi
 cd "$SB"
 set_env() { # set_env KEY VALUE  (in $SB/.env)
