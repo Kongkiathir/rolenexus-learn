@@ -19,6 +19,7 @@ case "${1:-}" in
   rlog)    clear; grep -avE 'PASSWORD|postgresql://' /root/rus-edx-restore.log | tail -n 30;;
   scrub)   shred -u /root/rus-edx-install.log 2>/dev/null; echo "install log removed";;
   files)   bash deploy/vps/copy-storage-files.sh;;
+  assets)  bash deploy/vps/fetch-lovable-assets.sh --commit && bash deploy/vps/app.sh;;
   status)  clear; cd /srv/rus-edx/supabase 2>/dev/null && docker compose ps --format 'table {{.Name}}\t{{.Status}}'
            systemctl is-active rus-edx caddy; curl -s -o /dev/null -w "app %{http_code}\n" http://127.0.0.1:3000/;;
   *) sed -n 2,8p "$0";;
