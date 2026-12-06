@@ -32,8 +32,10 @@ SQL
       else echo "ok?  $name ($(stat -c %s "$dest")) no asset.json"; fi
       n=$((n+1))
     done
-    psqlx -c "delete from storage.objects where bucket_id='transfer'" -c "delete from storage.buckets where id='transfer'"
-    rm -rf /srv/rus-edx/supabase/volumes/storage/stub/stub/transfer 2>/dev/null || true
+    # cleanup through the Storage API (direct DELETE on storage tables is blocked); never fatal
+    curl -s -o /dev/null -X POST "http://127.0.0.1:8000/storage/v1/bucket/transfer/empty" -H "Authorization: Bearer $KEY" -H "apikey: $KEY" || true
+    sleep 2
+    curl -s -o /dev/null -X DELETE "http://127.0.0.1:8000/storage/v1/bucket/transfer" -H "Authorization: Bearer $KEY" -H "apikey: $KEY" || true
     echo "copied=$n mismatches=$bad; transfer bucket + policy removed"
     empty=$(find public/__l5e -type f -size 0 | wc -l); echo "empty files left: $empty"
     if [ "$bad" = 0 ] && [ "$empty" = 0 ]; then
