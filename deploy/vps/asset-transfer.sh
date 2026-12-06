@@ -20,9 +20,11 @@ SQL
     KEY="$(grep '^SERVICE_ROLE_KEY=' "$SB/.env" | cut -d= -f2-)"
     psqlx -c "drop policy if exists \"tmp transfer insert\" on storage.objects"
     n=0; bad=0
-    for name in $(psqlx -c "select name from storage.objects where bucket_id='transfer'"); do
+    # uploads land under transfer/x/<asset-id>/<file>; anything else (tests) is ignored
+    for obj in $(psqlx -c "select name from storage.objects where bucket_id='transfer' and name ~ '^x/[0-9a-f-]{36}/'"); do
+      name="${obj#x/}"
       dest="public/__l5e/assets-v1/$name"; mkdir -p "$(dirname "$dest")"
-      curl -fsS -o "$dest" "http://127.0.0.1:8000/storage/v1/object/transfer/$name" -H "Authorization: Bearer $KEY" -H "apikey: $KEY"
+      curl -fsS -o "$dest" "http://127.0.0.1:8000/storage/v1/object/transfer/$obj" -H "Authorization: Bearer $KEY" -H "apikey: $KEY"
       meta="$(grep -rl "assets-v1/$name\"" src/assets 2>/dev/null | head -1 || true)"
       if [ -n "$meta" ]; then
         want=$(grep -o '"size": [0-9]*' "$meta" | grep -o '[0-9]*'); got=$(stat -c %s "$dest")
