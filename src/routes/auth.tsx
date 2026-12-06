@@ -2,7 +2,7 @@ import { BRAND } from "@/lib/brand";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -57,6 +57,19 @@ function AuthPage() {
     }
     navigate({ to: "/dashboard" });
   }
+
+  // Returning from native Supabase Google OAuth: the client picks the session up from the URL.
+  useEffect(() => {
+    if (import.meta.env["VITE_AUTH_BROKER"] === "lovable") return;
+    const u = window.location;
+    if (!/[#&?](access_token|code)=/.test(u.hash + u.search)) return;
+    let done = false;
+    const go = () => { if (!done) { done = true; void finishSignIn(); } };
+    const { data } = supabase.auth.onAuthStateChange((ev, session) => { if (session && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION")) go(); });
+    void supabase.auth.getSession().then(({ data: d }) => { if (d.session) go(); });
+    return () => data.subscription.unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function onSignIn(e: React.FormEvent) {
     e.preventDefault();
@@ -121,6 +134,13 @@ function AuthPage() {
   }
 
   async function onGoogle() {
+    // Self-hosted Supabase: native Google OAuth (enable the Google provider in Supabase Auth).
+    // Set VITE_AUTH_BROKER=lovable only when running on Lovable Cloud's managed OAuth.
+    if (import.meta.env["VITE_AUTH_BROKER"] !== "lovable") {
+      const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + "/auth" } });
+      if (error) setError(friendlyError(error, locale));
+      return;
+    }
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
     if (r.error) return setError(friendlyError(r.error, locale));
     if (r.redirected) return;

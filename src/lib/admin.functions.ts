@@ -5,6 +5,8 @@ import { accountActionSchema, actionToStatus, signUpSchema } from "./validation"
 import { ADAPTERS, checkStatusChange, effectiveStatus, type AdapterKey, type IntegrationStatus } from "./integrations";
 
 function secretsPresent(key: AdapterKey) {
+  // AI works with either the Lovable gateway key or a self-hosted provider key (AI_API_KEY).
+  if (key === "ai") return !!(process.env["LOVABLE_API_KEY"] || process.env["AI_API_KEY"]);
   return ADAPTERS[key].requiredSecrets.every((n) => !!process.env[n]);
 }
 

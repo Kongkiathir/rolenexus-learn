@@ -1,5 +1,12 @@
 # RUS-EdX Roadmap
 
+## Standalone (off Lovable Cloud) — Dec 2026
+- [x] Google sign-in uses native Supabase OAuth (`VITE_AUTH_BROKER=lovable` keeps the old broker); Course AI provider configurable via `AI_*` env (Lovable gateway remains the fallback).
+- [x] `.env` untracked, `.env.example` added; migration scripts in `scripts/migrate/` (restore script smoke-tested on a local Postgres fixture); guide in docs/MIGRATION.md.
+- [x] Build passes outside Lovable (Nitro → Cloudflare Workers); 165/165 unit tests pass (added missing `@testing-library/dom` devDependency). Integration tests not run: need a staging Supabase.
+- [x] CLAUDE.md development guide and docs/tor/original-requirements.md (module requirements as originally specified).
+- [ ] Restore the database export into the new Supabase project, upload storage files, configure Auth/Google/SMTP, deploy, move rus-edx.site.
+
 ## Video resume and lesson progress
 - [x] Added private per-user/lesson resume position and merged watched ranges; authenticated functions and authorized RPCs enforce isolation, validation and observer read-only access with test-account audit.
 - [x] Restore playback and show watched percentage under video and beside lesson entries; save every 10 seconds, on pause/seek and best-effort on navigation. Seeking alone adds no watched coverage; existing completion rules are unchanged.

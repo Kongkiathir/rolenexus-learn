@@ -30,3 +30,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# local secrets
+.env
+.env.*
+!.env.example
+
+# migration artifacts and private files
+storage-export/
+*.backup
+*.dump
+docs/manuals/*Credentials*
+docs/manuals/*Login*

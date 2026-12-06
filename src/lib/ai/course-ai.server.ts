@@ -4,29 +4,37 @@ import { z } from "zod/v4";
 import { createLovableAiGatewayRunIdFetch } from "./run-id.server";
 import { AI_CHAT_MODEL, AI_EMBED_MODEL } from "./course-ai-rules";
 
-const GATEWAY = "https://ai.gateway.lovable.dev/v1";
+// Default: Lovable AI Gateway (LOVABLE_API_KEY). Outside Lovable, point these at any OpenAI-compatible
+// provider: AI_BASE_URL/AI_API_KEY/AI_CHAT_MODEL for chat (Responses API) and
+// AI_EMBED_BASE_URL/AI_EMBED_API_KEY/AI_EMBED_MODEL for embeddings (must return EMBED_DIMS-sized vectors).
+const LOVABLE_GATEWAY = "https://ai.gateway.lovable.dev/v1";
+const env = (n: string) => process.env[n]?.trim() || undefined;
+const chatBase = () => (env("AI_BASE_URL") ?? LOVABLE_GATEWAY).replace(/\/+$/, "");
+const embedBase = () => (env("AI_EMBED_BASE_URL") ?? env("AI_BASE_URL") ?? LOVABLE_GATEWAY).replace(/\/+$/, "");
+const chatModel = () => env("AI_CHAT_MODEL") ?? AI_CHAT_MODEL;
+const embedModel = () => env("AI_EMBED_MODEL") ?? AI_EMBED_MODEL;
 
 export class AiGatewayError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
 function apiKey() {
-  const k = process.env["LOVABLE_API_KEY"];
+  const k = env("AI_API_KEY") ?? env("LOVABLE_API_KEY");
   if (!k) throw new AiGatewayError(401, "ai_not_configured");
   return k;
 }
 
 /** Embed texts in bounded batches; vectors are re-ordered by returned index. */
 export async function embedTexts(texts: string[]): Promise<{ vectors: number[][]; tokens: number }> {
-  const key = apiKey();
+  const key = env("AI_EMBED_API_KEY") ?? apiKey();
   const vectors: number[][] = [];
   let tokens = 0;
   for (let i = 0; i < texts.length; i += 32) {
     const batch = texts.slice(i, i + 32);
-    const res = await fetch(`${GATEWAY}/embeddings`, {
+    const res = await fetch(`${embedBase()}/embeddings`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: AI_EMBED_MODEL, input: batch }),
+      body: JSON.stringify({ model: embedModel(), input: batch }),
     });
     if (!res.ok) throw new AiGatewayError(res.status, (await res.text()).slice(0, 300));
     const j = (await res.json()) as { data: { index: number; embedding: number[] }[]; usage?: { prompt_tokens?: number; total_tokens?: number } };
@@ -47,10 +55,12 @@ export const toPgVector = (v: number[]) => `[${v.join(",")}]`;
 export async function structuredCall<T extends z.ZodType>(schema: T, instructions: string, messages: ModelMessage[]): Promise<{ output: z.infer<T>; tokensIn: number; tokensOut: number }> {
   const key = apiKey();
   const runId = createLovableAiGatewayRunIdFetch();
-  const provider = createOpenAI({ baseURL: GATEWAY, apiKey: key, headers: { "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "vercel-ai-sdk" }, fetch: runId.fetch });
+  const base = chatBase();
+  const isLovable = base === LOVABLE_GATEWAY;
+  const provider = createOpenAI({ baseURL: base, apiKey: key, ...(isLovable ? { headers: { "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "vercel-ai-sdk" }, fetch: runId.fetch } : {}) });
   let failure: unknown = null;
   const result = streamText({
-    model: provider.responses(AI_CHAT_MODEL),
+    model: provider.responses(chatModel()),
     instructions,
     messages,
     output: Output.object({ schema }),
